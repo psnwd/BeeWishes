@@ -9,6 +9,70 @@ import { styledQrDataUrl } from '../lib/qrDesign';
 import { useSound } from '../lib/sound';
 import type { TreeData } from '../types';
 
+/* Share card / poster copy in each supported language (English is the fallback). */
+const SHARE_TITLES: Record<string, string> = {
+  es: 'Déjame un regalo\nen mi árbol.',
+  pt: 'Deixe um presente\nna minha árvore.',
+  fr: 'Laisse-moi un cadeau\nsur mon sapin.',
+  de: 'Hinterlass mir ein Geschenk\nan meinem Baum.',
+  it: 'Lasciami un regalo\nsul mio albero.',
+  ja: 'ツリーにプレゼントを\n残してね。',
+  zh: '在我的树上\n留下一份礼物吧。',
+  ko: '내 트리에 선물을\n남겨 주세요.',
+  hi: 'मेरे पेड़ पर एक उपहार\nछोड़ जाइए।',
+  ru: 'Оставьте мне подарок\nпод моей ёлкой.',
+  tr: 'Ağacıma bir hediye\nbırak.',
+  vi: 'Hãy để lại một món quà\ntrên cây của tôi.',
+  id: 'Tinggalkan hadiah\ndi pohonku.',
+};
+const SHARE_SUBTITLES: Record<string, string> = {
+  es: 'Se abre el 25 de diciembre.',
+  pt: 'Abre em 25 de dezembro.',
+  fr: 'Il s’ouvre le 25 décembre.',
+  de: 'Er öffnet am 25. Dezember.',
+  it: 'Si apre il 25 dicembre.',
+  ja: '12月25日に開きます。',
+  zh: '12月25日打开。',
+  ko: '12월 25일에 열립니다.',
+  hi: 'यह 25 दिसंबर को खुलता है।',
+  ru: 'Открывается 25 декабря.',
+  tr: '25 Aralık’ta açılır.',
+  vi: 'Mở vào ngày 25 tháng 12.',
+  id: 'Dibuka pada 25 Desember.',
+};
+function shareDaysLabel(days: number, locale: string): string | null {
+  switch (locale) {
+    case 'es':
+      return `Faltan ${days} días`;
+    case 'pt':
+      return `Faltam ${days} dias`;
+    case 'fr':
+      return `Encore ${days} jours`;
+    case 'de':
+      return `Noch ${days} Tage`;
+    case 'it':
+      return `Mancano ${days} giorni`;
+    case 'ja':
+      return `あと${days}日`;
+    case 'zh':
+      return `还有 ${days} 天`;
+    case 'ko':
+      return `${days}일 남음`;
+    case 'hi':
+      return `${days} दिन बाकी`;
+    case 'ru':
+      return `Осталось ${days} дн.`;
+    case 'tr':
+      return `${days} gün kaldı`;
+    case 'vi':
+      return `Còn ${days} ngày`;
+    case 'id':
+      return `${days} hari lagi`;
+    default:
+      return null;
+  }
+}
+
 export function ShareModal({
   open,
   onClose,
@@ -53,30 +117,12 @@ export function ShareModal({
         if (document.fonts?.ready) await document.fonts.ready;
         const snap = captureTreeSnapshot();
         const days = Math.max(0, Math.ceil((Date.parse(tree.unlockAt) - Date.now()) / 86400000));
-        const titles: Record<string, string> = {
-          es: 'Déjame un regalo\nen mi árbol.',
-          pt: 'Deixe um presente\nna minha árvore.',
-          fr: 'Laisse-moi un cadeau\nsur mon sapin.',
-          de: 'Hinterlass mir ein Geschenk\nan meinem Baum.',
-        };
-        const subtitles: Record<string, string> = {
-          es: 'Se abre el 25 de diciembre.',
-          pt: 'Abre em 25 de dezembro.',
-          fr: 'Il s’ouvre le 25 décembre.',
-          de: 'Er öffnet am 25. Dezember.',
-        };
-        const daysLabels: Record<string, string> = {
-          es: `Faltan ${days} días`,
-          pt: `Faltam ${days} dias`,
-          fr: `Encore ${days} jours`,
-          de: `Noch ${days} Tage`,
-        };
         const res = await generateStoryCard({
           treeName: tree.ownerName,
           link,
-          daysLabel: days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : daysLabels[locale] || `${days} days to go`,
-          title: titles[locale] || 'Leave me a gift\non my tree.',
-          subtitle: subtitles[locale] || 'It opens on December 25.',
+          daysLabel: days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : shareDaysLabel(days, locale) || `${days} days to go`,
+          title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
+          subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
           cta: t.tree.leaveGift(tree.ownerName),
           snapshot: snap,
         });
@@ -145,23 +191,11 @@ export function ShareModal({
     setPosterBusy(true);
     try {
       const snap = captureTreeSnapshot();
-      const titles: Record<string, string> = {
-        es: 'Déjame un regalo\nen mi árbol.',
-        pt: 'Deixe um presente\nna minha árvore.',
-        fr: 'Laisse-moi un cadeau\nsur mon sapin.',
-        de: 'Hinterlass mir ein Geschenk\nan meinem Baum.',
-      };
-      const subtitles: Record<string, string> = {
-        es: 'Se abre el 25 de diciembre.',
-        pt: 'Abre em 25 de dezembro.',
-        fr: "Il s'ouvre le 25 décembre.",
-        de: 'Er öffnet am 25. Dezember.',
-      };
       const res = await generatePoster({
         treeName: tree.ownerName,
         link,
-        title: titles[locale] || 'Leave me a gift\non my tree.',
-        subtitle: subtitles[locale] || 'It opens on December 25.',
+        title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
+        subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
         kicker: t.tree.leaveGift(tree.ownerName),
         snapshot: snap,
       });
@@ -190,8 +224,8 @@ export function ShareModal({
     if (qrBusy) return;
     setQrBusy(true);
     try {
-      const title = ({ es: 'Déjame un regalo\nen mi árbol.', pt: 'Deixe um presente\nna minha árvore.', fr: 'Laisse-moi un cadeau\nsur mon sapin.', de: 'Hinterlass mir ein Geschenk\nan meinem Baum.' } as Record<string, string>)[locale] || 'Leave me a gift\non my tree.';
-      const subtitle = ({ es: 'Se abre el 25 de diciembre.', pt: 'Abre em 25 de dezembro.', fr: 'Il s’ouvre le 25 décembre.', de: 'Er öffnet am 25. Dezember.' } as Record<string, string>)[locale] || 'It opens on December 25.';
+      const title = SHARE_TITLES[locale] || 'Leave me a gift\non my tree.';
+      const subtitle = SHARE_SUBTITLES[locale] || 'It opens on December 25.';
       const res = await generateQrCard({
         link,
         kicker: s.qrKicker ?? 'Scan to leave a gift',

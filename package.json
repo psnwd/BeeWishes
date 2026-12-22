@@ -6,12 +6,12 @@
   "scripts": {
     "build": "next build",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "node scripts/migrate.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "dev": "next dev",
-    "preview": "next build && next start",
-    "start": "next start",
+    "preview": "next build && node scripts/start-standalone.mjs",
+    "start": "node scripts/start-standalone.mjs",
     "typecheck": "tsc --noEmit",
     "lottie:build": "node scripts/build-loader-lottie.mjs",
     "music:upload": "node scripts/upload-music.mjs"

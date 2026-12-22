@@ -12,12 +12,25 @@ function initialLocale(): Locale {
   return detectLocale();
 }
 
+const RAW_LOCALE_LOADERS: Partial<Record<Locale, () => Promise<any>>> = {
+  es: () => import('./locales/es.json').then((m) => m.default),
+  pt: () => import('./locales/pt.json').then((m) => m.default),
+  fr: () => import('./locales/fr.json').then((m) => m.default),
+  de: () => import('./locales/de.json').then((m) => m.default),
+  it: () => import('./locales/it.json').then((m) => m.default),
+  ja: () => import('./locales/ja.json').then((m) => m.default),
+  zh: () => import('./locales/zh.json').then((m) => m.default),
+  ko: () => import('./locales/ko.json').then((m) => m.default),
+  hi: () => import('./locales/hi.json').then((m) => m.default),
+  ru: () => import('./locales/ru.json').then((m) => m.default),
+  tr: () => import('./locales/tr.json').then((m) => m.default),
+  vi: () => import('./locales/vi.json').then((m) => m.default),
+  id: () => import('./locales/id.json').then((m) => m.default),
+};
+
 async function loadRawLocale(locale: Locale): Promise<any> {
-  if (locale === 'es') return (await import('./locales/es.json')).default;
-  if (locale === 'pt') return (await import('./locales/pt.json')).default;
-  if (locale === 'fr') return (await import('./locales/fr.json')).default;
-  if (locale === 'de') return (await import('./locales/de.json')).default;
-  return enJson;
+  const loader = RAW_LOCALE_LOADERS[locale];
+  return loader ? loader() : enJson;
 }
 
 export type Extra = typeof extraEn;
@@ -991,7 +1004,37 @@ const extraPt: Extra = {
 
 const extraAll: Record<'en' | 'es' | 'pt', Extra> = { en: extraEn, es: extraEs, pt: extraPt };
 
-const INTL_LOCALE: Record<Locale, string> = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
+/** Locales whose UI copy is code-split and loaded on switch. */
+const EXTRA_LOADERS: Partial<Record<Locale, () => Promise<{ default: Extra }>>> = {
+  fr: () => import('./extraFr'),
+  de: () => import('./extraDe'),
+  it: () => import('./extraIt'),
+  ja: () => import('./extraJa'),
+  zh: () => import('./extraZh'),
+  ko: () => import('./extraKo'),
+  hi: () => import('./extraHi'),
+  ru: () => import('./extraRu'),
+  tr: () => import('./extraTr'),
+  vi: () => import('./extraVi'),
+  id: () => import('./extraId'),
+};
+
+const INTL_LOCALE: Record<Locale, string> = {
+  en: 'en-US',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  it: 'it-IT',
+  ja: 'ja-JP',
+  zh: 'zh-CN',
+  ko: 'ko-KR',
+  hi: 'hi-IN',
+  ru: 'ru-RU',
+  tr: 'tr-TR',
+  vi: 'vi-VN',
+  id: 'id-ID',
+};
 
 export type Copy = Extra & Record<string, any>;
 
@@ -1036,15 +1079,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [rawLocale, setRawLocale] = useState<any>(enJson);
   const [lazyExtra, setLazyExtra] = useState<{ locale: Locale; extra: Extra } | null>(null);
 
-  const extra = locale === 'fr' || locale === 'de'
-    ? (lazyExtra?.locale === locale ? lazyExtra.extra : extraEn)
-    : extraAll[locale];
+  const extra =
+    (extraAll as Partial<Record<Locale, Extra>>)[locale] ??
+    (lazyExtra?.locale === locale ? lazyExtra.extra : extraEn);
 
   useEffect(() => {
-    if (locale !== 'fr' && locale !== 'de') return;
+    const loader = EXTRA_LOADERS[locale];
+    if (!loader) return;
     let alive = true;
-    const loader = locale === 'fr' ? import('./extraFr') : import('./extraDe');
-    void loader.then((mod) => {
+    void loader().then((mod) => {
       if (alive) setLazyExtra({ locale, extra: mod.default });
     });
     return () => {

@@ -1,5 +1,22 @@
+import { MailIcon } from './Icons';
+
 export const KOFI_URL = 'https://ko-fi.com/B1U228EJ3B';
 export const GITHUB_URL = 'https://github.com/psnwd';
+export const CONTACT_EMAIL = 'contact@beewishes.app';
+export const CONTACT_URL = `mailto:${CONTACT_EMAIL}`;
+
+export function ContactButton({ className = '' }: { className?: string }) {
+  return (
+    <a
+      href={CONTACT_URL}
+      aria-label={`Contact: ${CONTACT_EMAIL}`}
+      title={CONTACT_EMAIL}
+      className={`github-link contact-link ${className}`.trim()}
+    >
+      <MailIcon size={19} />
+    </a>
+  );
+}
 
 function GitHubMark() {
   return (
@@ -41,6 +58,7 @@ export function KofiButton({ className = '' }: { className?: string }) {
         />
       </a>
       <GitHubButton />
+      <ContactButton />
     </span>
   );
 }

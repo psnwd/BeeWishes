@@ -1,7 +1,3 @@
-/* Hallmark · built: the project · redesign: polish · theme: editorial (deal 3/3, seed shareable-christmas-tree-friends-ef7c·924c4d9b·2026-12-21·r0) · genre: editorial · posture: restrained · nav: masthead paper bar, wordmark left, help / language / sound right · footer: colophon under actions and close on code page · hero: Ledge (type left, still-life right) · surface: flat paper steps */
-/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V4 · weakest: R, dropped eyebrows, sparkle icons, hand-drawn loader tree and tracked caps from the editorial system */
-/* Hallmark · waive 23 · accent fills stay under five percent of the viewport · green is kept to focus rings, selection, links hover and the owner badge */
-/* Hallmark · dismissed 33 · every icon passes aria-hidden through its base props object; literals are kept too */
 
 :root {
   --color-paper: oklch(96.8% 0.007 86);
@@ -715,7 +711,7 @@ h4,
    covers the two hand-offs (poster → player, loader → scene) and an
    indeterminate hairline.
 
-   Motion direction (Premium, editorial — per the LottieFiles motion-design skill):
+   Motion direction (Premium, editorial):
    - the tree is fully drawn at frame 0 and the animation is the act of
      lighting it, so the static SVG poster and the player's first frame match;
    - the player fades in over the poster, then winds down with a short ease-in
@@ -5513,4 +5509,35 @@ button.key-box:hover {
   .thanks-note {
     top: calc(var(--topbar-h) + 10px);
   }
+}
+
+/* ------------------------------ Turnstile check ----------------------------- */
+
+.captcha-block {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.turnstile-wrap {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 65px;
+  overflow: hidden;
+}
+
+.turnstile-widget {
+  width: 100%;
+  min-height: 65px;
+}
+
+.turnstile-widget iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+.captcha-hint {
+  margin: 0;
+  color: var(--color-danger);
 }

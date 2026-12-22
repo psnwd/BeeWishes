@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Overlay, PanelHeader } from './ui';
 import { ChevronDownIcon } from './Icons';
-import { KofiButton } from './KofiButton';
+import { CONTACT_EMAIL, CONTACT_URL, KofiButton } from './KofiButton';
 import { useI18n } from '../lib/i18n';
 import { Link } from '../lib/router';
 import { localizedPath } from '../lib/routes';
@@ -189,7 +189,11 @@ export function HelpModal({
             )}
             <KofiButton />
           </div>
-          <div className="help-social">{(raw.social?.madeBy as string) ?? 'Made by Francis'}</div>
+          <div className="help-social">
+            {(raw.social?.madeBy as string) ?? 'Made by Francis'}
+            {' · '}
+            <a href={CONTACT_URL}>{CONTACT_EMAIL}</a>
+          </div>
         </div>
       </div>
     </>

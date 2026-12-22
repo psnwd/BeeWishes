@@ -1,0 +1,840 @@
+{
+  "meta": {
+    "title": "BeeWishes: cây thông được bạn bè tặng quà",
+    "description": "Làm cây của bạn, chia sẻ liên kết và để bạn bè để lại quà tặng kèm theo tin nhắn. Họ mở cửa vào ngày 25 tháng 12.",
+    "treeTitle": {
+      "fn": [
+        "cây số 1",
+        "cây số 3",
+        "cây số 5"
+      ]
+    },
+    "treeDescription": {
+      "fn": [
+        "Để lại 1 món quà kèm lời nhắn. Nó mở cửa vào ngày 25 tháng 12.",
+        "Để lại 3 món quà kèm lời nhắn. Nó mở cửa vào ngày 25 tháng 12.",
+        "Để lại 5 món quà kèm lời nhắn. Nó mở cửa vào ngày 25 tháng 12."
+      ]
+    },
+    "notFound": "Không tìm thấy cây"
+  },
+  "common": {
+    "home": "BeeWishes, nhà",
+    "soundOn": "Bật âm thanh",
+    "soundOff": "Tắt tiếng",
+    "close": "Đóng",
+    "languageLabel": "Ngôn ngữ"
+  },
+  "home": {
+    "headline": "Hãy để bạn bè của bạn lấp đầy cây của bạn.",
+    "lede": "Họ để lại cho bạn những món quà với lời nhắn bên trong. Bạn mở chúng vào ngày 25 tháng 12.",
+    "nameLabel": "Tên của bạn",
+    "namePlaceholder": "Lucy",
+    "create": "Tạo cây của tôi",
+    "creating": "Làm…",
+    "fine": "Miễn phí, không cần tài khoản.",
+    "haveTree": "Đã có cây rồi?",
+    "enterCode": "Mở bằng mã của bạn",
+    "mine": "Xem cây của tôi",
+    "mineOther": "Một cây khác",
+    "mineOf": {
+      "fn": [
+        "cây số 1",
+        "cây số 3",
+        "cây số 5"
+      ]
+    },
+    "mineGifts": {
+      "fn": [
+        "1 món quà",
+        "3 phần quà",
+        "5 phần quà"
+      ]
+    },
+    "createAnother": "Trồng cây khác",
+    "color": "Màu sắc",
+    "topper": "Topper"
+  },
+  "enter": {
+    "title": "Mở cây của bạn",
+    "subtitle": "Dán liên kết cây của bạn hoặc nhập mã của nó.",
+    "treeCode": "Mã cây",
+    "treePlaceholder": "k7qm2x",
+    "treeCodeHint": "6 chữ cái và số ở cuối liên kết của bạn.",
+    "whereLink": "Liên kết của tôi là gì?",
+    "linkHelp": {
+      "is": "Đó là liên kết bạn đã gửi để mọi người có thể để lại quà tặng cho bạn.",
+      "steps": [
+        "Tìm nó trong cuộc trò chuyện WhatsApp của bạn hoặc bất cứ nơi nào bạn chia sẻ nó.",
+        "Sao chép và dán toàn bộ liên kết vào đây hoặc chỉ gõ 6 ký tự ở cuối."
+      ],
+      "lost": "Không thể tìm thấy nó? Hãy hỏi người mà bạn đã gửi nó cho."
+    },
+    "accessCode": "Mã truy cập",
+    "optional": "Chỉ khi nó là của bạn",
+    "accessCodeHint": "8 chữ và số như ABCD-EFGH. Chúng tôi đã đưa nó cho bạn khi bạn làm cây và đó là bí mật. Không có nó bạn ghé thăm với tư cách là khách.",
+    "go": "Nhìn thấy cái cây",
+    "goOwner": "Mở cây của tôi",
+    "checking": "Đang tìm cây của bạn…",
+    "needCode": "Nhập mã cây hoặc dán liên kết của nó.",
+    "badTree": "Điều đó trông không giống mã cây. Đó là những chữ cái ở cuối link, như k7qm2x.",
+    "movedAccess": "Đó là mã truy cập của bạn, không phải mã cây: chúng tôi đã chuyển nó đến vị trí của nó. Bây giờ gõ mã cây (6 chữ và số ở cuối link).",
+    "accessInTree": "Bạn đã nhập mã truy cập vào nơi có mã cây. Mã cây có 6 chữ và số nằm ở cuối link như k7qm2x.",
+    "swapped": "Các mã đã được hoán đổi: chúng tôi đặt chúng vào vị trí của chúng.",
+    "treeLength": {
+      "fn": [
+        "Mã cây có 6 chữ và số, bạn gõ vào là 1. Kiểm tra xem đã đầy đủ chưa.",
+        "Mã cây có 6 chữ và số, bạn gõ vào là 3. Kiểm tra xem đã đầy đủ chưa.",
+        "Mã cây có 6 chữ và số, bạn gõ vào là 5. Kiểm tra xem đã đầy đủ chưa."
+      ]
+    },
+    "keyLength": {
+      "fn": [
+        "Mã truy cập có 8 chữ cái và số (như ABCD-EFGH) và bạn gõ 1. Kiểm tra xem đã đầy đủ chưa.",
+        "Mã truy cập có 8 chữ cái và số (như ABCD-EFGH) và bạn gõ 3. Kiểm tra xem đã đầy đủ chưa.",
+        "Mã truy cập có 8 chữ cái và số (như ABCD-EFGH) và bạn gõ 5. Kiểm tra xem đã đầy đủ chưa."
+      ]
+    },
+    "treeChars": "Mã cây không có 0, 1, o, i hoặc l. Kiểm tra chữ cái đó: nó có thể là một chữ cái tương tự.",
+    "keyChars": "Mã truy cập không có 0, 1, O hoặc I. Hãy kiểm tra chữ cái đó: nó có thể là một mã tương tự.",
+    "notFound": {
+      "fn": [
+        "Không có cây nào có mã 1. Kiểm tra từng chữ cái hoặc dán liên kết bạn đã chia sẻ với bạn bè.",
+        "Không có cây nào có mã 3. Kiểm tra từng chữ cái hoặc dán liên kết bạn đã chia sẻ với bạn bè.",
+        "Không có cây nào có mã 5. Kiểm tra từng chữ cái hoặc dán liên kết bạn đã chia sẻ với bạn bè."
+      ]
+    },
+    "wrongKey": "Mã truy cập đó không dành cho cây này. Kiểm tra xem cả hai mã có phải từ cùng một cây hay không.",
+    "asGuest": "Đến thăm với tư cách là khách",
+    "lost": "Bạn bị mất mã truy cập?"
+  },
+  "recover": {
+    "metaTitle": "Khôi phục mã truy cập của bạn | BeeWishes",
+    "title": "Mã truy cập của bạn",
+    "lede": "Nó được lưu trong trình duyệt nơi bạn tạo cây của mình: Instagram, TikTok, Safari hoặc Chrome. Nếu đó là ở đây, nó sẽ hiển thị bên dưới.",
+    "checking": "Đang tìm kiếm cây của bạn trong trình duyệt này…",
+    "found": {
+      "fn": [
+        "Chúng tôi đã tìm thấy cây của bạn trong trình duyệt này.",
+        "Chúng tôi tìm thấy 3 cây trong trình duyệt này.",
+        "Chúng tôi tìm thấy 5 cây trong trình duyệt này."
+      ]
+    },
+    "treeOf": {
+      "fn": [
+        "cây số 1",
+        "cây số 3",
+        "cây số 5"
+      ]
+    },
+    "made": {
+      "fn": [
+        "Thực hiện trên 1",
+        "Thực hiện vào ngày 3",
+        "Thực hiện vào ngày 5"
+      ]
+    },
+    "gifts": {
+      "fn": [
+        "1 món quà",
+        "3 phần quà",
+        "5 phần quà"
+      ]
+    },
+    "keep": "Lưu mã của bạn ngay bây giờ: chụp ảnh màn hình hoặc sao chép mã vào ghi chú của bạn.",
+    "notMine": "Bạn có nhìn thấy một cái cây không phải của mình không? Điều đó xảy ra khi bạn mở liên kết riêng tư của người khác (liên kết có mã truy cập của họ): liên kết đó cũng được lưu ở đây.",
+    "copy": "Sao chép mã",
+    "copied": "Đã sao chép",
+    "open": "Đi đến cây của tôi",
+    "noneTitle": "Không có cây của bạn trong trình duyệt này",
+    "noneInApp": {
+      "fn": [
+        "Bạn đang ở trong 1. Nếu bạn tạo cây trong một ứng dụng khác, mã của bạn sẽ ở đó. Thực hiện việc này trên điện thoại nơi bạn đã thực hiện:",
+        "Bạn đang ở trong 3. Nếu bạn tạo cây trong một ứng dụng khác, mã của bạn sẽ ở đó. Thực hiện việc này trên điện thoại nơi bạn đã thực hiện:",
+        "Bạn đang ở trong vòng 5. Nếu bạn tạo cây trong một ứng dụng khác thì mã của bạn sẽ ở đó. Thực hiện việc này trên điện thoại nơi bạn đã thực hiện:"
+      ]
+    },
+    "noneOut": "Mã của bạn nằm trong ứng dụng nơi bạn tạo cây. Thực hiện việc này trên điện thoại nơi bạn đã thực hiện:",
+    "steps": [
+      "Sao chép liên kết này.",
+      "Mở nó bên trong ứng dụng nơi bạn đã tạo cây của mình:"
+    ],
+    "where": [
+      "Instagram: gửi nó cho chính bạn trong tin nhắn Instagram và nhấn vào đó.",
+      "TikTok: dán nó vào tin nhắn TikTok và nhấn vào đó.",
+      "Safari hoặc Chrome: dán vào thanh địa chỉ."
+    ],
+    "copyLink": "Sao chép liên kết này",
+    "linkCopied": "Đã sao chép liên kết",
+    "elsewhereTitle": "Những nơi khác có thể là vậy",
+    "elsewhere": "Trong ảnh của bạn: hình ảnh \"beewishes-my-code\" hoặc ảnh chụp màn hình. Và trong email của bạn, nếu bạn gửi nó cho chính mình (\"Mã BeeWishes của tôi\").",
+    "noWay": "Nếu nó không ở bất kỳ nơi nào trong số đó, **không có cách nào để lấy lại**. Để đảm bảo an toàn, mã không bao giờ được gửi qua tin nhắn: bất kỳ ai có mã đều có thể mở quà của bạn.",
+    "codesTitle": "Mỗi mã là gì?",
+    "treeCodeWhat": "Mã cây",
+    "treeCodeIs": "Nó công khai. Nó nằm ở cuối link bạn chia sẻ để mọi người có thể để lại quà cho bạn.",
+    "accessCodeWhat": "Mã truy cập",
+    "accessCodeIs": "Đó là bí mật: chỉ có bạn mới có nó. Với nó, bạn nhập vào với tư cách là chủ sở hữu và mở quà của mình vào ngày 25.",
+    "back": "Trở về nhà"
+  },
+  "tree": {
+    "title": {
+      "fn": [
+        "cây số 1",
+        "cây số 3",
+        "cây số 5"
+      ]
+    },
+    "created": {
+      "fn": [
+        "Thực hiện trên 1",
+        "Thực hiện vào ngày 3",
+        "Thực hiện vào ngày 5"
+      ]
+    },
+    "gifts": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "visible": {
+      "fn": [
+        " (1 hiển thị)",
+        " (3 hiển thị)",
+        " (5 hiển thị)"
+      ]
+    },
+    "firstGift": "Hãy là người đầu tiên để lại một cái gì đó.",
+    "opensIn": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "canOpen": "Bạn có thể mở chúng ngay bây giờ.",
+    "openedAll": {
+      "fn": [
+        "Bạn đã mở quà của mình.",
+        "Bạn đã mở được cả 3 món quà.",
+        "Bạn đã mở hết 5 món quà."
+      ]
+    },
+    "shareToGet": "Hãy chia sẻ cây của bạn để mọi người có thể để lại quà cho bạn.",
+    "shareFirst": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "christmas": "Đó là Giáng sinh.",
+    "leaveGift": "Để lại một món quà",
+    "createYours": "Làm của bạn",
+    "share": "Chia sẻ cây của tôi",
+    "shareShort": "Chia sẻ",
+    "openNext": "Mở cái tiếp theo",
+    "myCode": "Mã truy cập của tôi",
+    "customize": "Tùy chỉnh cây",
+    "colors": "Tùy chỉnh cây",
+    "shareText": "Để lại cho tôi một món quà trên cây, tôi sẽ mở nó vào ngày 25.",
+    "linkCopied": "Đã sao chép liên kết. Dán nó vào bất cứ đâu.",
+    "yourGift": "Món quà của bạn",
+    "from": {
+      "fn": [
+        "Từ 1",
+        "Từ 3",
+        "Từ 5"
+      ]
+    },
+    "giftLanded": {
+      "fn": [
+        "Món quà của bạn ở dưới gốc cây của 1 người. Họ sẽ mở nó vào ngày 25.",
+        "Món quà của bạn ở dưới gốc cây số 3. Họ sẽ mở nó vào ngày 25.",
+        "Món quà của bạn là dưới gốc cây số 5. Họ sẽ mở nó vào ngày 25."
+      ]
+    },
+    "opensOn25": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "listLabel": "Quà tặng dưới gốc cây",
+    "openGiftOf": {
+      "fn": [
+        "Mở quà thứ 1",
+        "Mở quà thứ 3",
+        "Mở quà thứ 5"
+      ]
+    },
+    "giftOf": {
+      "fn": [
+        "Quà tặng từ 1",
+        "Quà tặng từ 3",
+        "Quà tặng từ 5"
+      ]
+    },
+    "aGift": "một món quà"
+  },
+  "shareSheet": {
+    "title": "Chia sẻ cây của bạn",
+    "hint": "Bất cứ ai có liên kết này đều có thể để lại cho bạn một món quà. Chỉ có bạn mở chúng.",
+    "copy": "Sao chép liên kết",
+    "copied": "Đã sao chép",
+    "send": "Gửi liên kết",
+    "storyTitle": "Đối với trạng thái hoặc câu chuyện của bạn",
+    "storyHint": "Liên kết của bạn được viết trên hình ảnh. Trên WhatsApp nó cũng nằm dưới ảnh.",
+    "storyStatus": "Trạng thái WhatsApp",
+    "storyInstagram": "Câu chuyện trên Instagram",
+    "storySave": "Tải hình ảnh xuống",
+    "storyView": "Xem hình ảnh",
+    "shotTitle": "Chụp ảnh màn hình",
+    "shotHint": "Đăng nó lên trạng thái hoặc câu chuyện của bạn. Liên kết của bạn đã được sao chép.",
+    "igTitle": "Thêm liên kết vào câu chuyện của bạn",
+    "igSteps": [
+      "Nhấn vào “Chia sẻ hình ảnh”, chọn Instagram, sau đó chọn “Câu chuyện”.",
+      "Trong câu chuyện của bạn, hãy nhấn vào biểu tượng nhãn dán và chọn “Liên kết”.",
+      "Dán liên kết của bạn (nó đã được sao chép) và đặt nó lên trên đường viền chấm."
+    ],
+    "igGo": "Chia sẻ hình ảnh"
+  },
+  "story": {
+    "days": {
+      "fn": [
+        "còn 1 ngày nữa",
+        "3 ngày nữa",
+        "còn 5 ngày nữa"
+      ]
+    },
+    "count": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "when": {
+      "fn": [
+        "Đó là Giáng sinh.",
+        "Đó là Giáng sinh.",
+        "Đó là Giáng sinh."
+      ]
+    },
+    "ask": "Để lại cho tôi một cái ở đây:",
+    "file": "beewishes-story.jpg",
+    "downloaded": "Đã lưu hình ảnh và sao chép liên kết. Dán liên kết khi bạn đăng nó lên trạng thái hoặc câu chuyện của mình.",
+    "failed": "Không thể tạo được hình ảnh. Hãy thử lại."
+  },
+  "note": {
+    "title": "Lưu mã truy cập của bạn",
+    "body": "Với hai mã này bạn có thể mở cây từ bất kỳ điện thoại nào và mở quà vào ngày 25. Nếu bạn làm mất mã truy cập, **không có cách nào lấy lại được**.",
+    "treeLink": "Cái này bạn có thể chia sẻ: nó ở cuối liên kết cây của bạn:",
+    "secret": "Bí mật: đừng chia sẻ nó với bất cứ ai",
+    "inApp": {
+      "fn": [
+        "Bạn đang ở trong số 1: cây của bạn chỉ được lưu ở đây. Nếu sau này bạn mở beewishes.app trong Safari hoặc Chrome, bạn sẽ cần mã này.",
+        "Bạn đang ở trong vòng 3: cây của bạn chỉ được lưu ở đây. Nếu sau này bạn mở beewishes.app trong Safari hoặc Chrome, bạn sẽ cần mã này.",
+        "Bạn đang ở trong vòng 5: cây của bạn chỉ được lưu ở đây. Nếu sau này bạn mở beewishes.app trong Safari hoặc Chrome, bạn sẽ cần mã này."
+      ]
+    },
+    "sure": "Bạn có chắc là bạn đã lưu nó không? Nếu không có mã này, bạn không thể mở quà vào ngày 25 và **không có cách nào lấy lại được**.",
+    "sureYes": "Vâng, tôi đã lưu nó",
+    "back": "Quay lại thẻ",
+    "save": "Lưu dưới dạng hình ảnh",
+    "saveHint": "Nó vẫn còn trên điện thoại của bạn như một bức ảnh. Nó riêng tư: không đăng nó lên trạng thái hoặc câu chuyện của bạn.",
+    "saved": "Đã lưu hình ảnh",
+    "copy": "Sao chép mã truy cập",
+    "copied": "Đã sao chép",
+    "done": "Tôi đã lưu nó",
+    "shot": "Chụp ảnh màn hình của thẻ này để nó có trong ảnh của bạn. Nó riêng tư: không đăng nó lên trạng thái hoặc câu chuyện của bạn.",
+    "shotDone": "Tôi đã chụp ảnh màn hình",
+    "card": {
+      "badge": "Riêng tư",
+      "link": "Link cây của bạn",
+      "use": "Với mã này, bạn có thể mở cây từ bất kỳ điện thoại nào và mở quà vào ngày 25.",
+      "warning": "Đừng đăng nó lên trạng thái của bạn hoặc gửi nó cho bất cứ ai.",
+      "file": "beewishes-my-code.jpg"
+    }
+  },
+  "look": {
+    "title": "Cây của bạn",
+    "hint": "Mỗi thay đổi hiển thị trên cây ngay lập tức.",
+    "error": "Không thể lưu. Hãy thử lại.",
+    "color": "men",
+    "topper": "Topper",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "saved": "Xong, cây của bạn đã thay đổi.",
+    "colors": {
+      "pino": "Thông",
+      "salvia": "cây xô thơm",
+      "tinta": "Mực xanh",
+      "lacre": "Niêm phong màu đỏ",
+      "marfil": "Ngà voi",
+      "morado": "mận",
+      "rosado": "Hồng",
+      "cian": "màu xanh mòng két",
+      "lavanda": "hoa oải hương",
+      "esmeralda": "ngọc lục bảo",
+      "nevado": "Tuyết",
+      "champan": "rượu sâm panh",
+      "hielo": "băng",
+      "carbon": "than củi",
+      "plata": "Bạc"
+    },
+    "toppers": {
+      "rombo": "kim cương",
+      "estrella": "Ngôi sao",
+      "corazon": "trái tim",
+      "luna": "mặt trăng",
+      "flor": "hoa"
+    },
+    "lights": "đèn",
+    "lightsOpts": {
+      "calidas": "Ấm áp",
+      "colores": "đầy màu sắc",
+      "ninguna": "Không có đèn"
+    },
+    "ornaments": "đồ trang trí",
+    "ornamentsOpts": {
+      "cristal": "Kính",
+      "antiguas": "cổ điển",
+      "ceramica": "gốm sứ",
+      "bastones": "Cây kẹo",
+      "galletas": "bánh gừng",
+      "ninguna": "Không có đồ trang trí"
+    },
+    "floor": "Tầng",
+    "floorOpts": {
+      "yeso": "Thạch cao",
+      "madera": "Gỗ",
+      "hierba": "cỏ",
+      "nieve": "Tuyết",
+      "faldon": "Váy cây"
+    }
+  },
+  "sheet": {
+    "titleBox": {
+      "fn": [
+        "Một món quà cho 1",
+        "Quà tặng cho 3 người",
+        "Một món quà cho 5"
+      ]
+    },
+    "stepBox": "Chọn hộp",
+    "titleMessage": "Lời nhắn của bạn",
+    "shape": "hình dạng",
+    "material": "Chất liệu",
+    "color": "Màu sắc",
+    "ribbon": "Ruy băng",
+    "next": "Tiếp theo: tin nhắn của bạn",
+    "back": "Thay đổi hộp",
+    "yourName": "Tên của bạn",
+    "namePlaceholder": "Vậy là họ biết nó đến từ ai",
+    "yourMessage": "Lời nhắn của bạn",
+    "messagePlaceholder": {
+      "fn": [
+        "Dù bạn muốn nói gì 1",
+        "Dù bạn muốn nói gì 3",
+        "Bất cứ điều gì bạn muốn nói 5"
+      ]
+    },
+    "hint": {
+      "fn": [
+        "Chỉ có 1 người sẽ đọc nó vào ngày 25 tháng 12.",
+        "Chỉ có 3 người sẽ đọc nó vào ngày 25 tháng 12.",
+        "Chỉ có 5 người sẽ đọc nó vào ngày 25 tháng 12."
+      ]
+    },
+    "submit": "Đặt dưới gốc cây",
+    "submitting": "Để lại món quà của bạn…",
+    "needName": "Ký tặng món quà của bạn với tên của bạn.",
+    "needMessage": {
+      "fn": [
+        "Viết tin nhắn: đó là thứ 1 sẽ mở vào ngày 25.",
+        "Viết tin nhắn: đó là thứ 3 mở ra vào ngày 25.",
+        "Viết tin nhắn: đó là thứ 5 mở ra vào ngày 25."
+      ]
+    },
+    "checking": "Đang kiểm tra…",
+    "captchaTap": "Nhấn vào ô bên dưới để xác nhận bạn không phải là robot. Quà tặng của bạn sẽ được gửi ngay sau đó.",
+    "captchaSlow": "Quá trình này sẽ mất một chút thời gian. Tin nhắn của bạn vẫn ở đây và gửi ngay sau khi hoàn tất.",
+    "captchaBlocked": "Trình duyệt này sẽ không cho phép chúng tôi chạy kiểm tra. Mở liên kết trong Chrome hoặc Safari và để lại món quà của bạn ở đó.",
+    "offline": "Bạn đang ngoại tuyến. Tin nhắn của bạn vẫn còn ở đây; thử lại.",
+    "failed": "Chúng tôi không thể để lại món quà của bạn. Hãy thử lại."
+  },
+  "gift": {
+    "shapes": {
+      "cubo": "khối lập phương",
+      "alta": "Cao",
+      "sobre": "phong bì",
+      "sombrerera": "hộp tròn",
+      "petardo": "bánh quy giòn",
+      "bolsa": "Túi quà",
+      "plana": "phẳng"
+    },
+    "materials": {
+      "terciopelo": "nhung",
+      "ceramica": "sơn mài",
+      "laton": "Giấy bạc",
+      "kraft": "giấy kraft",
+      "madera": "Gỗ",
+      "punto": "Đan",
+      "botanico": "thực vật",
+      "marmol": "Đá cẩm thạch",
+      "holografico": "hình ba chiều",
+      "estampado": "chấm bi",
+      "rayas": "Sọc",
+      "escoces": "vải tartan",
+      "copos": "bông tuyết",
+      "vidrio": "Kính"
+    },
+    "notes": {
+      "terciopelo": "giấc ngủ ngắn",
+      "ceramica": "độ bóng cao",
+      "laton": "gương tỏa sáng",
+      "kraft": "giấy đặt",
+      "madera": "hạt chạm khắc",
+      "punto": "khâu len",
+      "botanico": "cành ép",
+      "marmol": "mực xoáy",
+      "holografico": "óng ánh",
+      "estampado": "cổ điển",
+      "rayas": "cây kẹo",
+      "escoces": "kẻ sọc",
+      "copos": "mùa đông",
+      "vidrio": "thổi bay"
+    },
+    "colors": {
+      "pino": "Thông",
+      "lacre": "Niêm phong màu đỏ",
+      "marfil": "Ngà voi",
+      "tinta": "Mực xanh",
+      "ciruela": "mận",
+      "mostaza": "mù tạt",
+      "salvia": "cây xô thơm",
+      "carbon": "than củi",
+      "morado": "Màu tím",
+      "rosado": "Hồng",
+      "cian": "màu xanh mòng két",
+      "lavanda": "hoa oải hương",
+      "rojo": "màu đỏ",
+      "terracota": "Đất nung",
+      "esmeralda": "ngọc lục bảo",
+      "celeste": "Xanh da trời"
+    },
+    "ribbons": {
+      "laton": "đồng thau",
+      "plata": "Bạc",
+      "marfil": "Ngà voi",
+      "rosado": "Hồng",
+      "lacre": "Niêm phong màu đỏ",
+      "pino": "Thông",
+      "carbon": "than củi"
+    },
+    "describe": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  "letter": {
+    "from": {
+      "fn": [
+        "Từ 1",
+        "Từ 3",
+        "Từ 5"
+      ]
+    },
+    "left": {
+      "fn": [
+        "Còn lại trên 1.",
+        "Còn lại vào ngày 3.",
+        "Còn lại vào ngày 5."
+      ]
+    },
+    "back": "Trở lại với cái cây",
+    "share": "Chia sẻ",
+    "withName": "Hiển thị ai đã gửi nó",
+    "season": {
+      "fn": [
+        "Giáng sinh 1",
+        "Giáng sinh 3",
+        "Giáng sinh 5"
+      ]
+    },
+    "file": "beewishes-gift.jpg",
+    "saved": "Đã lưu hình ảnh.",
+    "next": "Món quà tiếp theo",
+    "progress": {
+      "fn": [
+        "1 món quà",
+        "3 món quà",
+        "5 món quà"
+      ]
+    }
+  },
+  "letters": {
+    "open": {
+      "fn": [
+        "Những lá thư của tôi (1)",
+        "Những lá thư của tôi (3)",
+        "Những lá thư của tôi (5)"
+      ]
+    },
+    "readAll": "Đọc tất cả chúng",
+    "title": "Những lá thư của tôi",
+    "body": {
+      "fn": [
+        "Cái bạn đã mở. Nhấn vào nó để đọc lại.",
+        "3 bạn đã mở. Nhấn vào một để đọc lại.",
+        "5 bạn đã mở. Nhấn vào một để đọc lại."
+      ]
+    },
+    "search": "Tìm kiếm theo tên",
+    "none": "Không có thư từ bất cứ ai có tên đó.",
+    "anonymous": "Không có tên"
+  },
+  "create": {
+    "title": "Tạo cây của bạn",
+    "subtitle": "Chọn nó trông như thế nào. Bạn có thể thay đổi nó bất cứ lúc nào.",
+    "failed": "Chúng tôi không thể tạo ra cây của bạn. Hãy kiểm tra kết nối của bạn và thử lại.",
+    "captchaTap": "Nhấn vào ô bên dưới để xác nhận bạn không phải là robot. Cây của bạn được tạo ra ngay sau đó.",
+    "captchaSlow": "Quá trình này sẽ mất một chút thời gian. Cây của bạn được tạo ra ngay sau khi hoàn thành.",
+    "captchaBlocked": "Trình duyệt này sẽ không cho phép chúng tôi chạy kiểm tra. Mở beewishes.app trong Chrome hoặc Safari và tạo cây của bạn ở đó.",
+    "inApp": {
+      "fn": [
+        "Bạn đang ở trong 1. Cây của bạn sẽ chỉ biết nó là của bạn ở đây: mở lại từ 1 hoặc giữ mã truy cập của bạn an toàn.",
+        "Bạn đang ở trong 3. Cây của bạn sẽ chỉ biết nó là của bạn ở đây: mở lại từ 3 hoặc giữ mã truy cập của bạn an toàn.",
+        "Bạn đang ở trong 5. Cây của bạn sẽ chỉ biết nó là của bạn ở đây: mở lại từ 5 hoặc giữ mã truy cập của bạn an toàn."
+      ]
+    }
+  },
+  "coffee": {
+    "ask": "Bạn đang thưởng thức BeeWishes?",
+    "cta": "Hãy ủng hộ tôi bằng một khoản quyên góp",
+    "giftsTitle": "BeeWishes miễn phí, mình tự làm",
+    "giftsBody": "Nếu cái cây khiến bạn mỉm cười thì sự hỗ trợ của bạn sẽ giúp BeeWishes tiếp tục phát triển.",
+    "sentTitle": "Cảm ơn vì đã để lại món quà",
+    "sentBody": "Tôi tự tạo BeeWishes, không có quảng cáo. Tôi cần sự giúp đỡ của bạn để làm cho nó thành công vào Giáng sinh này.",
+    "xmasTitle": "Bạn có thích mở quà không?",
+    "xmasBody": "Tôi đã tự tạo BeeWishes, không có quảng cáo. Một khoản quyên góp giúp tôi mang nó trở lại vào tháng 12 tới.",
+    "later": "Không phải bây giờ"
+  },
+  "social": {
+    "madeBy": "Được thực hiện bởi Francis"
+  },
+  "help": {
+    "open": "Trợ giúp",
+    "title": "Nó hoạt động như thế nào",
+    "subtitle": "Điều mọi người hỏi chúng tôi nhiều nhất.",
+    "filters": {
+      "all": "Tất cả",
+      "gifts": "Quà tặng",
+      "tree": "Cây của tôi",
+      "access": "Mã của tôi"
+    },
+    "qs": {
+      "nogift": {
+        "q": "Nếu tôi không thể để lại một món quà thì sao?",
+        "a": {
+          "intro": "Nếu thông báo “Trình duyệt này không cho phép chúng tôi chạy kiểm tra” hoặc không có gì xảy ra khi bạn gửi:",
+          "steps": [
+            "Tắt VPN hoặc trình chặn quảng cáo của bạn.",
+            "Hãy thử dữ liệu di động thay vì wifi.",
+            "Mở liên kết trong Safari hoặc Chrome."
+          ],
+          "note": "Nếu cây báo hết chỗ thì đã đạt giới hạn quà."
+        }
+      },
+      "what": {
+        "q": "BeeWishes là gì?",
+        "a": "Cây thông Noel nơi bạn bè và gia đình để lại cho bạn những món quà với thông điệp bên trong. Bạn mở chúng vào ngày 25 tháng 12."
+      },
+      "share": {
+        "q": "Làm thế nào để mọi người để lại quà cho tôi?",
+        "a": {
+          "steps": [
+            "Nhấn vào “Chia sẻ cây của tôi”.",
+            "Gửi liên kết của bạn trên WhatsApp hoặc bất cứ nơi nào bạn muốn.",
+            "Hoặc nhấn vào “trạng thái WhatsApp” hoặc “câu chuyện trên Instagram” để đăng hình ảnh cây của bạn kèm theo liên kết."
+          ],
+          "note": "Bất cứ ai mở liên kết của bạn đều có thể để lại cho bạn một món quà."
+        }
+      },
+      "why": {
+        "q": "Tại sao tôi phải chia sẻ nó?",
+        "a": "Bởi vì những người khác để lại quà và họ chỉ có thể nhận được quà bằng liên kết của bạn. Nếu không có ai có nó, cái cây sẽ trống rỗng."
+      },
+      "leave": {
+        "q": "Làm thế nào để tôi để lại một món quà?",
+        "a": {
+          "steps": [
+            "Nhấn vào “Để lại một món quà”.",
+            "Chọn hộp.",
+            "Viết tin nhắn của bạn và ký tên với tên của bạn."
+          ],
+          "note": "Chỉ có chủ nhân của cây mới mở nó vào ngày 25."
+        }
+      },
+      "private": {
+        "q": "Ai có thể đọc tin nhắn?",
+        "a": {
+          "intro": "Duy nhất chủ nhân cây, và chỉ từ ngày 25/12.",
+          "points": [
+            "Du khách nhìn thấy những chiếc hộp nhưng không biết ai đã để lại chúng hoặc những gì họ nói.",
+            "Khi bạn để lại một món quà, tin nhắn và chữ ký sẽ được kiểm tra bằng bộ lọc nhằm phát hiện những tin nhắn gây tổn thương."
+          ]
+        }
+      },
+      "when": {
+        "q": "Khi nào mở quà?",
+        "a": {
+          "intro": "Nửa đêm ngày 25/12, theo múi giờ của người làm cây.",
+          "note": "Trước đó, họ xem có bao nhiêu món quà và quà của ai nhưng không thể mở được."
+        }
+      },
+      "code": {
+        "q": "Mã truy cập dùng để làm gì?",
+        "a": {
+          "intro": "Nó chứng tỏ cái cây là của bạn: với nó, bạn mở quà từ bất kỳ điện thoại nào.",
+          "points": [
+            "Bạn nhìn thấy nó khi bạn tạo cây và trong phần “Mã truy cập của tôi”.",
+            "Giữ an toàn: không có nó, bạn không thể mở quà từ điện thoại khác và nếu bạn làm mất nó **không có cách nào lấy lại được**."
+          ]
+        }
+      },
+      "back": {
+        "q": "Làm thế nào để tôi quay lại cây của mình?",
+        "a": {
+          "intro": "Trên điện thoại nơi bạn đã tạo, hãy mở liên kết cây của bạn: nó đã biết bạn. Trên một điện thoại khác:",
+          "steps": [
+            "Truy cập beewishes.app.",
+            "Nhấn vào “Mở nó bằng mã của bạn”.",
+            "Nhập mã cây và mã truy cập của bạn."
+          ]
+        }
+      },
+      "undo": {
+        "q": "Tôi có thể xóa món quà tôi để lại không?",
+        "a": {
+          "intro": "Có, trong 24 giờ sau khi bạn rời khỏi nó:",
+          "steps": [
+            "Mở cây đó trên cùng một điện thoại và trong cùng một ứng dụng mà bạn đã để nó. Nếu nó ở trong Instagram hoặc TikTok, hãy mở nó từ đó, không phải từ Safari hay Chrome.",
+            "Nhấn vào “Xóa quà tặng của tôi”, bên dưới “Tạo quà tặng của bạn”."
+          ],
+          "note": "Nếu bạn mở nó trong một ứng dụng khác, trình duyệt khác hoặc tab riêng tư, tùy chọn này sẽ không hiển thị. Sau 24h là không thể xóa được nữa."
+        }
+      },
+      "lost": {
+        "q": "Tôi bị mất mã truy cập",
+        "a": {
+          "intro": "Hãy thử điều này theo thứ tự:",
+          "steps": [
+            "Mở liên kết cây của bạn trên cùng một điện thoại và trong cùng một ứng dụng mà bạn đã tạo. Nếu nó ở trong Instagram hoặc TikTok, hãy mở nó từ đó, không phải từ Safari hay Chrome.",
+            "Nếu nó biết bạn, hãy nhấn vào “Mã truy cập của tôi” và nó sẽ ở đó.",
+            "Nếu không, hãy xem ảnh của bạn (hình ảnh hoặc ảnh chụp màn hình) hoặc trong bất kỳ email nào bạn đã tự gửi."
+          ],
+          "note": "Giữ nó an toàn khi bạn tìm thấy nó: nếu nó không ở bất kỳ nơi nào trong số đó, **không có cách nào để lấy lại**."
+        }
+      },
+      "look": {
+        "q": "Tôi có thể thay đổi hình dáng cây của mình không?",
+        "a": "Vâng. Nhấn vào “Tùy chỉnh cây” bên cạnh cây để thay đổi lớp men, phần trên, đèn, đồ trang trí và sàn nhà."
+      },
+      "limit": {
+        "q": "Một cái cây có thể chứa được bao nhiêu món quà?",
+        "a": {
+          "intro": "Mỗi cây có số lượng quà tối đa và khá cao. Khi đã đạt đến mức đó thì không thể thêm gì nữa.",
+          "note": "Chỉ có khoảng 11 hộp trưng bày dưới gốc cây, nhưng đó chỉ là hình vẽ: mỗi món quà đều có giá trị và bạn sẽ mở chúng vào ngày 25 tháng 12."
+        }
+      },
+      "rename": {
+        "q": "Tôi có thể đổi tên cây của mình được không?",
+        "a": {
+          "intro": "Không, tên không thể thay đổi sau khi cây được tạo.",
+          "points": [
+            "Nếu bạn muốn một cái khác, hãy tạo một cây mới (miễn phí).",
+            "Những món quà bạn đã nhận vẫn còn trên cây cổ thụ."
+          ]
+        }
+      },
+      "free": {
+        "q": "Nó có tốn kém gì không? Tôi có cần một tài khoản không?",
+        "a": "Không. Nó miễn phí và bạn không cần tạo tài khoản."
+      }
+    }
+  },
+  "undo": {
+    "open": "Xóa quà tặng của tôi",
+    "title": "Xóa quà tặng của bạn",
+    "body": {
+      "fn": [
+        "Nếu chọn nhầm cây, bạn có thể lấy lại. Tôi sẽ không nhìn thấy nó nữa. Bạn có thể thực hiện việc này tối đa 24 giờ sau khi rời khỏi nó.",
+        "Nếu chọn nhầm cây, bạn có thể lấy lại. 3 sẽ không thấy nó nữa. Bạn có thể thực hiện việc này tối đa 24 giờ sau khi rời khỏi nó.",
+        "Nếu chọn nhầm cây, bạn có thể lấy lại. 5 sẽ không thấy nó nữa. Bạn có thể thực hiện việc này tối đa 24 giờ sau khi rời khỏi nó."
+      ]
+    },
+    "signed": {
+      "fn": [
+        "Ký tên là 1, có quà",
+        "Ký tên thứ 3, có quà",
+        "Ký tên 5, có quà"
+      ]
+    },
+    "delete": "Xóa",
+    "deleting": "Đang xóa…",
+    "done": "Bạn đã xóa món quà của mình."
+  },
+  "errors": {
+    "tooFast": "Bạn đang đi quá nhanh. Đợi một phút và thử lại.",
+    "needName": "Gõ tên của bạn để đặt nó trên cây.",
+    "giftsTooFast": "Bạn đã để lại nhiều món quà liên tiếp. Đợi một chút.",
+    "giftsHourLimit": "Bạn đã để lại 5 món quà trên cây này trong một giờ qua. Hãy quay lại sau để lại cái khác.",
+    "treeBusy": "Cây này hiện đang nhận được rất nhiều quà tặng. Đợi một phút và thử lại.",
+    "treeGone": "Cây này không còn tồn tại nữa.",
+    "signGift": "Ký tặng món quà của bạn với tên của bạn.",
+    "needMessage": "Viết một tin nhắn: đó là những gì sẽ mở ra vào ngày 25.",
+    "badGift": "Món quà đó không có giá trị. Chọn hình dạng, chất liệu và màu sắc.",
+    "robot": "Chúng tôi không thể kiểm tra xem bạn có phải là robot không. Hãy thử lại.",
+    "reload": "BeeWishes đã được cập nhật. Tải lại trang và thử lại.",
+    "hurtful": "Tin nhắn này không thể để lại vì nó có vẻ gây tổn thương. Hãy thay đổi nó và thử lại.",
+    "hurtfulName": "Tên đó không thể được sử dụng vì nó có vẻ gây tổn thương. Hãy thay đổi nó và thử lại.",
+    "full": "Cây này không còn chỗ để tặng thêm quà nữa.",
+    "giftGone": "Món quà đó không còn trên cây nữa.",
+    "notYourGift": "Món quà đó không còn sót lại từ chiếc điện thoại này.",
+    "undoExpired": "Không thể xóa được nữa: 24 giờ đã trôi qua hoặc quà đã mở."
+  },
+  "notFound": {
+    "title": "Cây này không tồn tại",
+    "body": "Kiểm tra xem liên kết đã hoàn tất chưa. Các liên kết được gửi qua WhatsApp đôi khi bị cắt khi sao chép.",
+    "cta": "Tạo cây của tôi"
+  },
+  "og": {
+    "tree": "Cái cây",
+    "of": {
+      "fn": [
+        "của 1",
+        "của 3",
+        "trong số 5"
+      ]
+    },
+    "sub": "Để lại một món quà với một tin nhắn. Nó mở cửa vào ngày 25 tháng 12.",
+    "none": "Chưa có quà",
+    "count": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "homeTitle": "Làm cây của bạn và để bạn bè của bạn tặng quà cho nó.",
+    "homeSub1": "Họ mở cửa vào ngày 25 tháng 12.",
+    "homeSub2": "Miễn phí, không cần tài khoản."
+  }
+}

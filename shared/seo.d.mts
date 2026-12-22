@@ -1,6 +1,6 @@
 /** Type declarations for shared/seo.mjs (used by the client via src/lib/seo.ts). */
 
-export type SeoLocale = 'en' | 'es' | 'pt' | 'fr' | 'de';
+export type SeoLocale = 'en' | 'es' | 'pt' | 'fr' | 'de' | 'it' | 'ja' | 'zh' | 'ko' | 'hi' | 'ru' | 'tr' | 'vi' | 'id';
 
 export const LOCALES: SeoLocale[];
 export const HTML_LANG: Record<SeoLocale, string>;

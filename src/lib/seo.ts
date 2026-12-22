@@ -11,6 +11,7 @@ import {
   HTML_LANG,
   OG_LOCALE,
   LOCALE_PATHS,
+  LOCALES,
   alternatesFor,
   fillTemplate,
   jsonLdHome,
@@ -204,7 +205,7 @@ export interface TreeSeoInput {
 
 export function applyTreeSeo(input: TreeSeoInput) {
   const siteUrl = getSiteUrl();
-  const locale = (['en', 'es', 'pt', 'fr', 'de'].includes(input.lang || '') ? input.lang : 'en') as SeoLocale;
+  const locale = ((LOCALES as string[]).includes(input.lang || '') ? input.lang : 'en') as SeoLocale;
   const t = getLocaleContent(locale).tree;
   const vars = { name: input.ownerName };
   const title = fillTemplate(t.title, vars);

@@ -9,6 +9,15 @@ import guideEs from '../../shared/guides/es.json';
 import guidePt from '../../shared/guides/pt.json';
 import guideFr from '../../shared/guides/fr.json';
 import guideDe from '../../shared/guides/de.json';
+import guideIt from '../../shared/guides/it.json';
+import guideJa from '../../shared/guides/ja.json';
+import guideZh from '../../shared/guides/zh.json';
+import guideKo from '../../shared/guides/ko.json';
+import guideHi from '../../shared/guides/hi.json';
+import guideRu from '../../shared/guides/ru.json';
+import guideTr from '../../shared/guides/tr.json';
+import guideVi from '../../shared/guides/vi.json';
+import guideId from '../../shared/guides/id.json';
 import { LOCALE_PATHS, alternatesFor, jsonLdGuide } from '../../shared/seo.mjs';
 import { applySeoHead, getSiteUrl, INDEX, SEO_DATA, type SeoLocale } from './seo';
 
@@ -57,6 +66,15 @@ export const GUIDES: Record<SeoLocale, GuideContent> = {
   pt: guidePt as unknown as GuideContent,
   fr: guideFr as unknown as GuideContent,
   de: guideDe as unknown as GuideContent,
+  it: guideIt as unknown as GuideContent,
+  ja: guideJa as unknown as GuideContent,
+  zh: guideZh as unknown as GuideContent,
+  ko: guideKo as unknown as GuideContent,
+  hi: guideHi as unknown as GuideContent,
+  ru: guideRu as unknown as GuideContent,
+  tr: guideTr as unknown as GuideContent,
+  vi: guideVi as unknown as GuideContent,
+  id: guideId as unknown as GuideContent,
 };
 
 export function applyGuideSeo(locale: SeoLocale, guide: GuideContent) {

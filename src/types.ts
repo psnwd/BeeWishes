@@ -107,7 +107,7 @@ export interface SentGift {
   ribbon: RibbonColor;
 }
 
-export type Locale = 'en' | 'es' | 'pt' | 'fr' | 'de';
+export type Locale = 'en' | 'es' | 'pt' | 'fr' | 'de' | 'it' | 'ja' | 'zh' | 'ko' | 'hi' | 'ru' | 'tr' | 'vi' | 'id';
 
 export interface SiteConfig {
   turnstileEnabled: boolean;

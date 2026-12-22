@@ -26,7 +26,7 @@ export const GIFT_SHAPES = ["cubo", "alta", "sobre", "sombrerera", "petardo", "b
 export const GIFT_MATERIALS = ["terciopelo", "ceramica", "laton", "kraft", "madera", "punto", "botanico", "marmol", "holografico", "estampado", "rayas", "escoces", "copos"];
 export const GIFT_COLORS = ["rojo", "lacre", "terracota", "rosado", "mostaza", "salvia", "esmeralda", "pino", "cian", "celeste", "tinta", "lavanda", "morado", "ciruela", "marfil", "carbon"];
 export const RIBBONS = ["laton", "plata", "marfil", "rosado", "lacre", "pino", "carbon"];
-export const LANGS = ["en", "es", "pt", "fr", "de"];
+export const LANGS = ["en", "es", "pt", "fr", "de", "it", "ja", "zh", "ko", "hi", "ru", "tr", "vi", "id"];
 export const OCCASIONS = ["navidad", "cumple", "anonuevo", "aniversario", "porque"];
 
 export const DEFAULT_LOOK = {
@@ -195,33 +195,51 @@ export function cleanText(value: unknown, max: number, { trim = true }: { trim?:
 
 export function turnstileConfig() {
   const siteKey = (process.env.TURNSTILE_SITE_KEY || "").trim();
-  const secretKey = (process.env.TURNSTILE_SECRET_KEY || "").trim();
+  const secretKey = (process.env.TURNSTILE_SECRET_KEY || process.env.TURNSTILE_SECRET || "").trim();
+  const hostnames = new Set(
+    (process.env.TURNSTILE_HOSTNAMES || "")
+      .split(",")
+      .map((hostname) => hostname.trim().toLowerCase())
+      .filter(Boolean),
+  );
   return {
     siteKey,
     secretKey,
+    hostnames,
     enabled: Boolean(siteKey && secretKey),
     verifyUrl: (process.env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify").trim(),
   };
 }
 
-export async function verifyTurnstile(token: unknown, expectedAction: string): Promise<{ ok: true } | { ok: false; code: string }> {
+export async function verifyTurnstile(
+  token: unknown,
+  expectedAction: string,
+  remoteip?: string,
+): Promise<{ ok: true } | { ok: false; code: string }> {
   const cfg = turnstileConfig();
   if (!cfg.enabled) return { ok: true };
-  if (typeof token !== "string" || !token.trim() || token.length > 4096) {
+  if (typeof token !== "string" || !token.trim() || token.length > 2048) {
     return { ok: false, code: "captcha_required" };
+  }
+  if (!expectedAction || cfg.hostnames.size === 0) {
+    return { ok: false, code: "captcha_unavailable" };
   }
   try {
     const body = new URLSearchParams({ secret: cfg.secretKey, response: token.trim() });
+    const ip = (remoteip || "").trim();
+    if (ip && ip !== "local") body.set("remoteip", ip);
     const res = await fetch(cfg.verifyUrl, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body,
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) return { ok: false, code: "captcha_unavailable" };
-    const data = (await res.json().catch(() => null)) as { success?: boolean; action?: string } | null;
+    const data = (await res.json().catch(() => null)) as { success?: boolean; action?: string; hostname?: string } | null;
     if (!data || data.success !== true) return { ok: false, code: "captcha_failed" };
-    if (expectedAction && typeof data.action === "string" && data.action && data.action !== expectedAction) {
+    const action = typeof data.action === "string" ? data.action : "";
+    const hostname = typeof data.hostname === "string" ? data.hostname.toLowerCase() : "";
+    if (action !== expectedAction || !cfg.hostnames.has(hostname)) {
       return { ok: false, code: "captcha_failed" };
     }
     return { ok: true };

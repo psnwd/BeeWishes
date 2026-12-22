@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { TopBar } from '../components/TopBar';
-import { GitHubButton } from '../components/KofiButton';
+import { ContactButton, GitHubButton } from '../components/KofiButton';
 import { Link } from '../lib/router';
 import { useI18n } from '../lib/i18n';
 import { getSite } from '../lib/seo';
@@ -155,6 +155,7 @@ export function GuidePage() {
             {t.home.support}
           </a>
           <GitHubButton />
+          <ContactButton />
           <span className="guide-footer__note">{guide.footer.note}</span>
         </footer>
       </article>

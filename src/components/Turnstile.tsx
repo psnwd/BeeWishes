@@ -133,7 +133,7 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, TurnstileWidgetProps>
           widgetIdRef.current = window.turnstile.render(containerRef.current, {
             sitekey: siteKey,
             action,
-            theme: 'dark',
+            theme: 'light',
             size: 'flexible',
             appearance: 'always',
             retry: 'auto',

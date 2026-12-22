@@ -53,8 +53,36 @@ function Countdown({ iso, now, occasion }: { iso: string; now: number; occasion?
     );
   }
   const pad = (n: number) => String(n).padStart(2, '0');
-  const dayLabels: Record<string, string> = { es: 'días', pt: 'dias', fr: 'jours', de: 'Tage' };
-  const hourLabels: Record<string, string> = { es: 'horas', pt: 'horas', fr: 'heures', de: 'Std' };
+  const dayLabels: Record<string, string> = {
+    es: 'días',
+    pt: 'dias',
+    fr: 'jours',
+    de: 'Tage',
+    it: 'giorni',
+    ja: '日',
+    zh: '天',
+    ko: '일',
+    hi: 'दिन',
+    ru: 'дн.',
+    tr: 'gün',
+    vi: 'ngày',
+    id: 'hari',
+  };
+  const hourLabels: Record<string, string> = {
+    es: 'horas',
+    pt: 'horas',
+    fr: 'heures',
+    de: 'Std',
+    it: 'ore',
+    ja: '時間',
+    zh: '小时',
+    ko: '시간',
+    hi: 'घंटे',
+    ru: 'ч.',
+    tr: 'sa',
+    vi: 'giờ',
+    id: 'jam',
+  };
   return (
     <div className="countdown">
       <div className="countdown__label">

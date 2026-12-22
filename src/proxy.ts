@@ -6,6 +6,15 @@ const GUIDE_MARKDOWN: Record<string, string> = {
   "/pt/como-funciona": "/pt/como-funciona.md",
   "/fr/comment-ca-marche": "/fr/comment-ca-marche.md",
   "/de/so-funktioniert-es": "/de/so-funktioniert-es.md",
+  "/it/how-it-works": "/it/how-it-works.md",
+  "/ja/how-it-works": "/ja/how-it-works.md",
+  "/zh/how-it-works": "/zh/how-it-works.md",
+  "/ko/how-it-works": "/ko/how-it-works.md",
+  "/hi/how-it-works": "/hi/how-it-works.md",
+  "/ru/how-it-works": "/ru/how-it-works.md",
+  "/tr/how-it-works": "/tr/how-it-works.md",
+  "/vi/how-it-works": "/vi/how-it-works.md",
+  "/id/how-it-works": "/id/how-it-works.md",
 };
 
 /** Quality value of a media type in an Accept header (0 when absent). */

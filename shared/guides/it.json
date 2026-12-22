@@ -1,0 +1,206 @@
+{
+  "title": "Come funziona BeeWishes: un albero di Natale pieno di regali per gli amici",
+  "description": "BeeWishes è un albero di Natale 3D gratuito che condividi con gli amici. Lasciano regali e lettere e tu le apri il 25 dicembre. Codici, privacy, consigli e FAQ.",
+  "eyebrow": "Come funziona",
+  "h1": "Un albero di Natale che i tuoi amici riempiono di regali",
+  "lede": "BeeWishes trasforma un collegamento in un rituale natalizio condiviso: gli amici lasciano regali e lettere incartati sotto il tuo albero e tu li apri tutti il 25 dicembre.",
+  "byline": "Di Francis",
+  "updatedLabel": "Aggiornato il 22 dicembre 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "In questa pagina",
+  "intro": "BeeWishes è un'app Web gratuita che ti offre un albero di Natale 3D da condividere con amici e familiari. Crei l'albero, invii un collegamento e chiunque inviti può lasciare un regalo incartato con un messaggio personale. L'albero rimane sigillato fino al 25 dicembre, quando apri ogni lettera una per una. Nessun account, nessuna app e nessuna pubblicità.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "Cos'è BeeWishes?",
+      "paragraphs": [
+        "BeeWishes è un albero di Natale gratuito basato su browser che condividi con un unico collegamento. Prende il nome dalle api indaffarate che riempiono l'albero e dai desideri che lasciano sotto di esso, abbina un realistico abete 3D, con luci calde, ornamenti, un cappello a cilindro e scatole regalo fantasia, con un'interfaccia editoriale cartacea per scrivere e leggere lettere.",
+        "Chiunque abbia il collegamento al tuo albero può lasciare un regalo. Solo tu, il proprietario dell'albero, puoi aprire le lettere e solo dal 25 dicembre. Funziona su telefoni e computer in inglese, spagnolo, portoghese, francese e tedesco."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "Come funziona BeeWishes?",
+      "paragraphs": [
+        "BeeWishes richiede circa un minuto per la configurazione e non necessita di account. Ci sono tre passaggi: crea il tuo albero, condividi un link e apri i regali il 25 dicembre."
+      ],
+      "steps": [
+        {
+          "title": "Realizza il tuo albero.",
+          "text": "Scegli il nome, il colore, la decorazione, le luci, gli ornamenti e la scena, quindi apri la sezione compatta Scena per la luce principale, la tonalità della parete, la ghirlanda e la neve che cade. Ogni modifica appare immediatamente sull'albero 3D. BeeWishes ti fornisce un codice ad albero di 6 caratteri e un codice di accesso segreto di 8 caratteri."
+        },
+        {
+          "title": "Condividi un collegamento.",
+          "text": "Tocca \"Condividi il mio albero\" per copiare il tuo collegamento, utilizzare il foglio di condivisione del tuo telefono o salvare una scheda storia cartacea con un'istantanea del tuo albero e un codice QR per il tuo stato WhatsApp o la storia di Instagram."
+        },
+        {
+          "title": "Aperto il 25 dicembre.",
+          "text": "I regali rimangono bloccati per tutti fino alla mezzanotte del 25 dicembre. Quando l'albero si sblocca, apri ogni lettera una per una; le lettere aperte rimangono nel tuo archivio ricercabile \"Le mie lettere\"."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Come si lascia un regalo sotto l'albero?",
+      "paragraphs": [
+        "Apri il collegamento all'albero che qualcuno ti ha inviato. Non hai mai bisogno di un account, di un indirizzo email o del codice di accesso all'albero. I visitatori vedono le scatole incartate e il conteggio dei regali. Non vedono mai i messaggi o chi li ha inviati."
+      ],
+      "steps": [
+        {
+          "title": "Tocca \"Lascia un regalo\".",
+          "text": "Si apre un flusso in due fasi con un'anteprima 3D dal vivo della scatola che stai costruendo."
+        },
+        {
+          "title": "Scegli la scatola.",
+          "text": "Scegli una forma (cubo, alto, piatto o cappelliera), un materiale come opaco, lucido, metallico, olografico, a strisce, scozzese o fiocchi di neve, un colore e un nastro."
+        },
+        {
+          "title": "Scrivi il tuo messaggio.",
+          "text": "Aggiungi fino a 400 caratteri, firmalo con il tuo nome o lascialo anonimo e mettilo sotto l'albero. Puoi eliminare un regalo entro 24 ore dal momento in cui lo hai lasciato."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Quando aprono i regali?",
+      "paragraphs": [
+        "Ogni albero BeeWishes si apre a mezzanotte del 25 dicembre (giorno di Natale), nel fuso orario di chi ha creato l'albero. Fino ad allora, sulla pagina dell'albero è presente un conto alla rovescia: il proprietario può vedere quanti regali sono arrivati ​​e da chi provengono, mentre gli ospiti vedono solo le scatole incartate e il conteggio totale.",
+        "Ogni albero può contenere fino a 48 regali. Dopo aver aperto un regalo, la lettera rimane sul tuo dispositivo nella sezione \"Le mie lettere\", dove puoi cercare in base al nome del mittente e leggerla di nuovo."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Chi può leggere il tuo messaggio?",
+      "paragraphs": [
+        "Solo il proprietario dell'albero può leggere un messaggio regalo e solo dopo lo sblocco dell'albero il 25 dicembre. Gli ospiti non ricevono mai messaggi o nomi di mittenti e l'apertura di un regalo prima del 25 dicembre viene bloccata dal server."
+      ],
+      "list": [
+        "I messaggi regalo e i nomi dei mittenti passano attraverso un filtro integrato che rileva linguaggio offensivo o minaccioso in inglese, spagnolo, portoghese, francese e tedesco prima che un regalo venga salvato.",
+        "I regali anonimi rimangono anonimi anche per il proprietario.",
+        "Nomi e messaggi non vengono mai mostrati ai visitatori; vedono solo scatole avvolte.",
+        "La creazione di un albero e l'invio di un regalo possono essere protetti dalla verifica umana di Cloudflare Turnstile.",
+        "Non ci sono account, password e tracciatori di annunci di terze parti."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Qual è la differenza tra un codice albero e un codice di accesso?",
+      "paragraphs": [
+        "BeeWishes utilizza due codici. Il codice albero è pubblico e identifica il tuo albero; il codice di accesso è segreto e dimostra che l'albero è tuo su qualsiasi dispositivo."
+      ],
+      "table": {
+        "headers": [
+          "Dettaglio",
+          "Codice dell'albero",
+          "Codice di accesso"
+        ],
+        "rows": [
+          [
+            "Lunghezza",
+            "6 caratteri",
+            "8 caratteri, come ABCD-EFGH"
+          ],
+          [
+            "Scopo",
+            "La fine del collegamento dell'albero; chiunque lo abbia può lasciare un regalo",
+            "Ti fa accedere come proprietario in modo da poter aprire i regali da qualsiasi telefono"
+          ],
+          [
+            "Chi lo vede",
+            "Chiunque con cui condividi il collegamento",
+            "Solo tu. Non condividerlo mai"
+          ],
+          [
+            "Dove trovarlo",
+            "Nel tuo link condiviso, ad esempio beewishes.app/a/k7qm2x",
+            "Sulla tessera mostrata al momento della realizzazione dell'albero e nella sezione \"Il mio codice di accesso\""
+          ]
+        ]
+      },
+      "callout": "Mantieni il tuo codice di accesso al sicuro. Per sicurezza, BeeWishes non lo invia mai tramite messaggio e se lo perdi non c'è modo di recuperarlo dal server."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Come torni al tuo albero o recuperi un codice smarrito?",
+      "paragraphs": [
+        "Sul telefono e sul browser in cui hai creato l'albero, l'apertura del collegamento all'albero ti consente di accedere automaticamente. Su un altro dispositivo, tocca \"Aprilo con il tuo codice\", incolla il collegamento all'albero o digita il codice dell'albero di 6 caratteri più il codice di accesso opzionale di 8 caratteri."
+      ],
+      "list": [
+        "Apri il collegamento dell'albero nello stesso browser o browser in-app utilizzato in precedenza (ad esempio Instagram o TikTok): gli alberi vengono salvati per browser.",
+        "Se ti riconosce, tocca \"Il mio codice di accesso\" e apparirà lì.",
+        "Cerca nelle tue foto la scheda del codice salvato o uno screenshot oppure cerca nei tuoi messaggi il collegamento all'albero che hai condiviso.",
+        "Visita la pagina di recupero del codice per vedere ogni albero salvato in questo browser e copiarne il collegamento."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Puoi cambiare l'aspetto del tuo albero?",
+      "paragraphs": [
+        "SÌ. Apri “Personalizza albero” per cambiare colore, puntale, luci, ornamenti e base in qualsiasi momento, con un'anteprima 3D live di ogni modifica. Nella sezione Scena puoi cambiare la luce principale tra Luminosa, Tenue e Crepuscolo, scegliere una parete Crema, Salvia o Argilla, aggiungere una ghirlanda di perle o perline di legno e attivare o disattivare la neve che cade. Il nome dell'albero viene fissato una volta creato."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Come convincere gli amici a riempire il tuo albero?",
+      "paragraphs": [
+        "Un albero si riempie quando le persone vedono il collegamento e la data. Alcune cose che funzionano:"
+      ],
+      "list": [
+        "Pubblica la tua story card su WhatsApp Status o sulla tua storia di Instagram: contiene un'istantanea del tuo albero, la data e un codice QR per il tuo collegamento.",
+        "Invia il collegamento direttamente agli amici e ai familiari che scrivono sempre i messaggi migliori.",
+        "Ricorda che i regali aprono il 25 dicembre e che per lasciarne uno ci vuole meno di un minuto, senza che sia richiesto alcun account.",
+        "Condividi all'inizio di dicembre in modo che le persone possano godersi il conto alla rovescia."
+      ]
+    }
+  ],
+  "faqHeading": "Domande frequenti",
+  "faqs": [
+    {
+      "q": "BeeWishes è gratuito?",
+      "a": "Sì. BeeWishes è completamente gratuito, non ha pubblicità e non necessita di account. Puoi sostenerlo con una donazione facoltativa."
+    },
+    {
+      "q": "Devo scaricare un'app?",
+      "a": "No. BeeWishes funziona nel tuo browser web su iPhone, Android, tablet o computer. Su un telefono puoi aggiungerlo alla schermata iniziale come qualsiasi altro sito web."
+    },
+    {
+      "q": "Posso aprire i miei regali prima del 25 dicembre?",
+      "a": "No. I regali restano bloccati per tutti fino alla mezzanotte del 25 dicembre, nel fuso orario di chi ha realizzato l'albero."
+    },
+    {
+      "q": "Chi può vedere i regali che lascio?",
+      "a": "Chiunque abbia il collegamento all'albero vede che è stato aggiunto un regalo incartato e quanti regali contiene l'albero. Solo il proprietario dell'albero potrà aprirlo e leggere il messaggio, a partire dal 25 dicembre."
+    },
+    {
+      "q": "Posso eliminare un regalo che ho lasciato sotto l'albero di qualcuno?",
+      "a": "Sì, entro 24 ore dall'uscita. Apri lo stesso albero sullo stesso telefono e browser in cui hai lasciato il regalo, quindi tocca \"Elimina il mio regalo\"."
+    },
+    {
+      "q": "Quanti doni può contenere un albero?",
+      "a": "Fino a 48 regali. Ogni regalo conta, anche se sotto l'albero in 3D sono disegnate solo circa undici scatole."
+    },
+    {
+      "q": "Posso realizzare più di un albero?",
+      "a": "Sì. Puoi creare tutti gli alberi che desideri, per la famiglia, gli amici, una classe o i colleghi, e passare da un albero all'altro salvato in questo browser."
+    },
+    {
+      "q": "Cosa succede al mio albero dopo Natale?",
+      "a": "Il tuo albero e le sue lettere aperte rimangono disponibili al suo link. Se il 25 dicembre è passato, un albero appena creato fissa la sua data di apertura al successivo 25 dicembre."
+    },
+    {
+      "q": "Quali lingue supporta BeeWishes?",
+      "a": "BeeWishes è disponibile in inglese, spagnolo, portoghese, francese e tedesco, incluso il centro assistenza."
+    }
+  ],
+  "cta": {
+    "heading": "Inizia il tuo albero in meno di un minuto",
+    "body": "Scegli un nome e un aspetto, condividi un collegamento e lascia che i regali arrivino.",
+    "primary": "Realizza il tuo albero",
+    "secondary": "Apri con un codice"
+  },
+  "footer": {
+    "home": "Casa BeeWishes",
+    "code": "Recupera il tuo codice",
+    "note": "Gratuito, non è necessario alcun account. Realizzato con cura da Francis."
+  }
+}

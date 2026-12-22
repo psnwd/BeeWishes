@@ -1,0 +1,32 @@
+# Never send git metadata, local env files, generated data or media to the
+# Docker build context. Only source needed for `next build` is included.
+.git
+.github
+.gitattributes
+AGENTS.md
+.next
+node_modules
+coverage
+playwright-report
+test-results
+
+# Secrets and local state
+.env
+.env.*
+**/.env
+**/.env.*
+data
+.music
+backups
+certs
+*.log
+*.tsbuildinfo
+.pnpm-store
+
+# Files not needed in the image build
+brand
+deploy
+docs
+SECURITY.md
+Dockerfile
+compose*.yaml

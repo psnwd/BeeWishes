@@ -5,8 +5,12 @@ import { ZodError } from "zod";
 import { db } from "~/server/db";
 
 export const createTRPCContext = async (opts: { headers: Headers }) => {
+  // Caddy sets X-Real-IP to the real peer address (overwriting any client
+  // value). Prefer it over X-Forwarded-For, whose first entry can be spoofed
+  // if a proxy appends instead of overwriting.
+  const realIp = opts.headers.get("x-real-ip")?.split(",")[0]?.trim();
   const fwd = opts.headers.get("x-forwarded-for");
-  const ip = fwd ? fwd.split(",")[0]!.trim() : opts.headers.get("x-real-ip") || "local";
+  const ip = realIp || fwd?.split(",")[0]?.trim() || "local";
   return {
     db,
     headers: opts.headers,

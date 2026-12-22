@@ -6,7 +6,22 @@ import { localizedPath } from '../lib/routes';
 import { VolumeIcon, VolumeOffIcon } from './Icons';
 import type { Locale } from '../types';
 
-const LANG_LABELS: Record<Locale, string> = { en: 'EN', es: 'ES', pt: 'PT', fr: 'FR', de: 'DE' };
+const LANG_OPTIONS: { code: Locale; label: string; lang: string }[] = [
+  { code: 'en', label: 'EN', lang: 'en' },
+  { code: 'es', label: 'ES', lang: 'es' },
+  { code: 'pt', label: 'PT', lang: 'pt-BR' },
+  { code: 'fr', label: 'FR', lang: 'fr' },
+  { code: 'de', label: 'DE', lang: 'de' },
+  { code: 'it', label: 'Italiano', lang: 'it' },
+  { code: 'ja', label: '日本語', lang: 'ja' },
+  { code: 'zh', label: '中文', lang: 'zh-CN' },
+  { code: 'ko', label: '한국어', lang: 'ko' },
+  { code: 'hi', label: 'हिन्दी', lang: 'hi' },
+  { code: 'ru', label: 'Русский', lang: 'ru' },
+  { code: 'tr', label: 'Türkçe', lang: 'tr' },
+  { code: 'vi', label: 'Tiếng Việt', lang: 'vi' },
+  { code: 'id', label: 'Indonesia', lang: 'id' },
+];
 
 export function TopBar({ onHelp, onHome }: { onHelp?: () => void; onHome?: () => void }) {
   const { t, locale, setLocale } = useI18n();
@@ -56,21 +71,11 @@ export function TopBar({ onHelp, onHome }: { onHelp?: () => void; onHome?: () =>
         <label className="lang-toggle">
           <span className="sr-only">{t.topbar.language}</span>
           <select aria-label={t.topbar.language} value={locale} onChange={(e) => setLocale(e.target.value as Locale)}>
-            <option value="en" lang="en">
-              {LANG_LABELS.en}
-            </option>
-            <option value="es" lang="es">
-              {LANG_LABELS.es}
-            </option>
-            <option value="pt" lang="pt-BR">
-              {LANG_LABELS.pt}
-            </option>
-            <option value="fr" lang="fr">
-              {LANG_LABELS.fr}
-            </option>
-            <option value="de" lang="de">
-              {LANG_LABELS.de}
-            </option>
+            {LANG_OPTIONS.map((opt) => (
+              <option key={opt.code} value={opt.code} lang={opt.lang}>
+                {opt.label}
+              </option>
+            ))}
           </select>
         </label>
         <div className={`sound-ctl ${volOpen ? 'is-open' : ''}`} ref={ctlRef}>

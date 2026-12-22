@@ -83,9 +83,11 @@ export function removeSentGift(id: string, giftId: string) {
   write(`sent:${id}`, getSentGifts(id).filter((g) => g.giftId !== giftId));
 }
 
+const SUPPORTED_LOCALES: Locale[] = ['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'zh', 'ko', 'hi', 'ru', 'tr', 'vi', 'id'];
+
 export function getStoredLocale(): Locale | null {
   const v = read<string>('lang', '');
-  return v === 'en' || v === 'es' || v === 'pt' || v === 'fr' || v === 'de' ? v : null;
+  return SUPPORTED_LOCALES.includes(v as Locale) ? (v as Locale) : null;
 }
 
 export function storeLocale(lang: Locale) {
@@ -105,6 +107,15 @@ export function detectLocale(): Locale {
   if (nav.startsWith('pt')) return 'pt';
   if (nav.startsWith('fr')) return 'fr';
   if (nav.startsWith('de')) return 'de';
+  if (nav.startsWith('it')) return 'it';
+  if (nav.startsWith('ja')) return 'ja';
+  if (nav.startsWith('zh')) return 'zh';
+  if (nav.startsWith('ko')) return 'ko';
+  if (nav.startsWith('hi')) return 'hi';
+  if (nav.startsWith('ru')) return 'ru';
+  if (nav.startsWith('tr')) return 'tr';
+  if (nav.startsWith('vi')) return 'vi';
+  if (nav.startsWith('id') || nav.startsWith('in')) return 'id';
   return 'en';
 }
 

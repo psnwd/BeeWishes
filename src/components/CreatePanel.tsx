@@ -37,7 +37,24 @@ export function CreatePanel({
   const [occasion, setOccasion] = useState<Occasion>('navidad');
   const [busy, setBusy] = useState(false);
   const fc = getFeatureCopy(locale);
-  const comingSoon = ({ en: 'Coming soon', es: 'Próximamente', pt: 'Em breve', fr: 'Bientôt', de: 'Bald verfügbar' } as Record<string, string>)[locale] ?? 'Coming soon';
+  const comingSoon = (
+    {
+      en: 'Coming soon',
+      es: 'Próximamente',
+      pt: 'Em breve',
+      fr: 'Bientôt',
+      de: 'Bald verfügbar',
+      it: 'Prossimamente',
+      ja: '近日公開',
+      zh: '即将推出',
+      ko: '곧 제공 예정',
+      hi: 'जल्द आ रहा है',
+      ru: 'Скоро',
+      tr: 'Çok yakında',
+      vi: 'Sắp ra mắt',
+      id: 'Segera hadir',
+    } as Record<string, string>
+  )[locale] ?? 'Coming soon';
   const [error, setError] = useState('');
   const [namePopupOpen, setNamePopupOpen] = useState(false);
   const [popupName, setPopupName] = useState('');
@@ -111,15 +128,14 @@ export function CreatePanel({
         // Server says the name is missing: ask for it in the popup.
         openNamePopup();
       } else if (code === 'too_many_requests') setError(t.errors?.tooFast ?? t.create.failed);
-      else if (code === 'captcha_unavailable') {
-        setError(t.captcha.unavailable);
+      else if (code === 'captcha_unavailable') setError(t.captcha.unavailable);
+      else if (code === 'captcha_required' || code === 'captcha_failed') setError(t.captcha.failed);
+      else setError(t.create.failed);
+      // Turnstile tokens are single-use; always refresh the widget before a retry.
+      if (captchaActive) {
         turnstileRef.current?.reset();
         setCaptchaToken(null);
-      } else if (code === 'captcha_required' || code === 'captcha_failed') {
-        setError(t.captcha.failed);
-        turnstileRef.current?.reset();
-        setCaptchaToken(null);
-      } else setError(t.create.failed);
+      }
       play('error');
     }
   }

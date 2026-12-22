@@ -80,7 +80,7 @@ export const treeRouter = createTRPCRouter({
       if (!allow(ctx.ip, "create", 12, 60_000)) appError("too_many_requests", "TOO_MANY_REQUESTS");
       const ownerName = cleanText(input.ownerName, 40);
       if (!ownerName) appError("need_name");
-      const captcha = await verifyTurnstile(input.captcha, "tree");
+      const captcha = await verifyTurnstile(input.captcha, "tree", ctx.ip);
       if (!captcha.ok) failCaptcha(captcha.code);
       const look = normalizeLook(input.look && typeof input.look === "object" ? input.look : (input as Record<string, unknown>));
       const music = await normalizeMusicIds(input.music);
@@ -171,7 +171,7 @@ export const giftRouter = createTRPCRouter({
       if (!message) appError("need_message");
       const moderation = moderateGiftTexts(from, message);
       if (!moderation.ok) appError(moderation.code);
-      const captcha = await verifyTurnstile(input.captcha, "gift");
+      const captcha = await verifyTurnstile(input.captcha, "gift", ctx.ip);
       if (!captcha.ok) failCaptcha(captcha.code);
       const gift = {
         id: newGiftId(),

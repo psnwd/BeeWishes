@@ -1,0 +1,206 @@
+{
+  "title": "Cách thức hoạt động của BeeWishes: Cây Giáng sinh tràn ngập quà tặng cho những người bạn",
+  "description": "BeeWishes là cây thông Noel 3D miễn phí mà bạn chia sẻ với bạn bè. Họ để lại quà tặng và thư từ, và bạn mở chúng vào ngày 25 tháng 12. Mã, quyền riêng tư, mẹo và Câu hỏi thường gặp.",
+  "eyebrow": "Nó hoạt động như thế nào",
+  "h1": "Một cây thông Noel mà bạn bè của bạn chất đầy quà tặng",
+  "lede": "BeeWishes biến một liên kết thành một nghi lễ Giáng sinh chung: bạn bè để lại những món quà và thư được gói dưới gốc cây của bạn và bạn mở tất cả chúng vào ngày 25 tháng 12.",
+  "byline": "Bởi Francis",
+  "updatedLabel": "Cập nhật ngày 22 tháng 12 năm 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "Trên trang này",
+  "intro": "BeeWishes là một ứng dụng web miễn phí cung cấp cho bạn cây thông Noel 3D để chia sẻ với bạn bè và gia đình. Bạn làm cây, gửi một liên kết và bất kỳ ai bạn mời đều có thể để lại một món quà được gói kèm lời nhắn cá nhân. Cây được niêm phong cho đến ngày 25 tháng 12, khi bạn mở từng lá thư một. Không có tài khoản, không có ứng dụng và không có quảng cáo.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "BeeWishes là gì?",
+      "paragraphs": [
+        "BeeWishes là cây Giáng sinh miễn phí, dựa trên trình duyệt mà bạn chia sẻ bằng một liên kết duy nhất. Được đặt tên theo những con ong bận rộn đậu đầy cây và những điều ước chúng để lại dưới gốc cây, nó kết hợp một cây linh sam 3D thực tế, với ánh sáng ấm áp, đồ trang trí, hộp quà có hoa văn và phần trên cùng, với giao diện giấy biên tập để viết và đọc thư.",
+        "Bất cứ ai có link cây của bạn đều có thể để lại quà. Chỉ bạn, chủ sở hữu của cây, mới có thể mở thư và chỉ từ ngày 25 tháng 12. Nó hoạt động trên điện thoại và máy tính bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Pháp và tiếng Đức."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "BeeWishes hoạt động như thế nào?",
+      "paragraphs": [
+        "BeeWishes mất khoảng một phút để thiết lập và không cần tài khoản. Có ba bước: làm cây của bạn, chia sẻ một liên kết và mở quà vào ngày 25 tháng 12."
+      ],
+      "steps": [
+        {
+          "title": "Làm cho cây của bạn.",
+          "text": "Chọn tên, màu sắc, vật trang trí, đèn, đồ trang trí và cảnh, sau đó mở phần Cảnh nhỏ gọn cho đèn chính, tông màu tường, vòng hoa và tuyết rơi. Mọi thay đổi đều xuất hiện trên cây 3D ngay lập tức. BeeWishes cung cấp cho bạn mã cây gồm 6 ký tự và mã truy cập bí mật 8 ký tự."
+        },
+        {
+          "title": "Chia sẻ một liên kết.",
+          "text": "Nhấn vào “Chia sẻ cây của tôi” để sao chép liên kết, sử dụng bảng chia sẻ trên điện thoại của bạn hoặc lưu thẻ câu chuyện bằng giấy có ảnh chụp nhanh cây của bạn và mã QR cho trạng thái WhatsApp hoặc câu chuyện trên Instagram của bạn."
+        },
+        {
+          "title": "Mở cửa vào ngày 25 tháng 12.",
+          "text": "Quà được khóa cho mọi người đến nửa đêm ngày 25/12. Khi cây mở khóa, mở từng chữ cái một; những bức thư đã mở vẫn nằm trong kho lưu trữ “Thư của tôi” có thể tìm kiếm được của bạn."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Làm thế nào để bạn để một món quà dưới gốc cây?",
+      "paragraphs": [
+        "Mở liên kết cây ai đó đã gửi cho bạn. Bạn không bao giờ cần có tài khoản, địa chỉ email hoặc mã truy cập của cây. Du khách xem các hộp được gói và số lượng quà tặng. Họ không bao giờ nhìn thấy tin nhắn hoặc ai đã gửi chúng."
+      ],
+      "steps": [
+        {
+          "title": "Nhấn vào “Để lại một món quà”.",
+          "text": "Quy trình hai bước sẽ mở ra với bản xem trước 3D trực tiếp của hộp bạn đang xây dựng."
+        },
+        {
+          "title": "Chọn hộp.",
+          "text": "Chọn một hình dạng (hình khối, cao, phẳng hoặc hộp đựng mũ), chất liệu như mờ, bóng, kim loại, ba chiều, sọc, kẻ sọc hoặc bông tuyết, màu sắc và ruy băng."
+        },
+        {
+          "title": "Viết tin nhắn của bạn.",
+          "text": "Thêm tối đa 400 ký tự, ký tên của bạn hoặc để ẩn danh và đặt nó dưới gốc cây. Bạn có thể xóa quà tặng trong vòng 24 giờ kể từ khi để lại."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Khi nào mở quà?",
+      "paragraphs": [
+        "Mỗi cây BeeWishes sẽ mở cửa vào lúc nửa đêm ngày 25 tháng 12 (Ngày Giáng sinh), theo múi giờ của người làm ra cây. Cho đến lúc đó, đồng hồ đếm ngược sẽ xuất hiện trên trang cây: chủ nhân có thể xem có bao nhiêu món quà đã đến và chúng đến từ ai, trong khi khách chỉ nhìn thấy những chiếc hộp được gói và tổng số lượng.",
+        "Mỗi cây chứa tới 48 phần quà. Sau khi một món quà được mở, lá thư của nó sẽ vẫn còn trên thiết bị của bạn trong “Thư của tôi”, nơi bạn có thể tìm kiếm theo tên người gửi và đọc lại."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Ai có thể đọc tin nhắn của bạn?",
+      "paragraphs": [
+        "Chỉ chủ nhân của cây mới có thể đọc tin nhắn quà tặng và chỉ sau khi cây mở khóa vào ngày 25 tháng 12. Khách không bao giờ nhận được tin nhắn hoặc tên người gửi và việc mở quà trước ngày 25 tháng 12 sẽ bị máy chủ chặn."
+      ],
+      "list": [
+        "Tin nhắn quà tặng và tên người gửi đi qua bộ lọc tích hợp để phát hiện ngôn ngữ lăng mạ hoặc đe dọa bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Pháp và tiếng Đức trước khi quà tặng được lưu.",
+        "Quà tặng ẩn danh vẫn ẩn danh ngay cả với chủ sở hữu.",
+        "Tên và tin nhắn không bao giờ được hiển thị cho khách truy cập; họ chỉ nhìn thấy những chiếc hộp được bọc lại.",
+        "Việc tạo cây và gửi quà có thể được bảo vệ bằng xác minh con người của Cloudflare Turnstile.",
+        "Không có tài khoản, không có mật khẩu và không có trình theo dõi quảng cáo của bên thứ ba."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Sự khác biệt giữa mã cây và mã truy cập là gì?",
+      "paragraphs": [
+        "BeeWishes sử dụng hai mã. Mã cây được công khai và xác định cây của bạn; mã truy cập là bí mật và chứng minh cây là của bạn trên mọi thiết bị."
+      ],
+      "table": {
+        "headers": [
+          "Chi tiết",
+          "Mã cây",
+          "Mã truy cập"
+        ],
+        "rows": [
+          [
+            "Chiều dài",
+            "6 ký tự",
+            "8 ký tự, như ABCD-EFGH"
+          ],
+          [
+            "Mục đích",
+            "Sự kết thúc của liên kết cây của bạn; bất cứ ai có nó đều có thể để lại một món quà",
+            "Đăng nhập bạn với tư cách là chủ sở hữu để bạn có thể mở quà tặng từ bất kỳ điện thoại nào"
+          ],
+          [
+            "Ai nhìn thấy nó",
+            "Bất kỳ ai được bạn chia sẻ liên kết",
+            "Chỉ có bạn. Không bao giờ chia sẻ nó"
+          ],
+          [
+            "Tìm nó ở đâu",
+            "Trong liên kết được chia sẻ của bạn, ví dụ: beewishes.app/a/k7qm2x",
+            "Trên thẻ hiển thị khi bạn tạo cây và trong phần “Mã truy cập của tôi”"
+          ]
+        ]
+      },
+      "callout": "Giữ mã truy cập của bạn an toàn. Để bảo mật, BeeWishes không bao giờ gửi nó qua tin nhắn và nếu bạn làm mất nó thì không có cách nào để khôi phục nó từ máy chủ."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Làm thế nào để bạn quay lại cây của mình hoặc khôi phục mã bị mất?",
+      "paragraphs": [
+        "Trên điện thoại và trình duyệt nơi bạn đã tạo cây, việc mở liên kết cây sẽ tự động đăng nhập cho bạn. Trên một thiết bị khác, hãy nhấn vào “Mở bằng mã của bạn”, dán liên kết cây hoặc nhập mã cây gồm 6 ký tự cùng với mã truy cập 8 ký tự tùy chọn của bạn."
+      ],
+      "list": [
+        "Mở liên kết cây trong cùng trình duyệt hoặc trình duyệt trong ứng dụng mà bạn đã sử dụng trước đó (ví dụ: Instagram hoặc TikTok): cây được lưu trên mỗi trình duyệt.",
+        "Nếu nó nhận ra bạn, hãy nhấn vào “Mã truy cập của tôi” và nó sẽ xuất hiện ở đó.",
+        "Hãy xem ảnh của bạn để tìm thẻ mã đã lưu hoặc ảnh chụp màn hình hoặc tìm kiếm liên kết cây mà bạn đã chia sẻ trong tin nhắn của bạn.",
+        "Truy cập trang khôi phục mã để xem mọi cây được lưu trong trình duyệt này và sao chép liên kết của nó."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Bạn có thể thay đổi hình dáng của cây không?",
+      "paragraphs": [
+        "Đúng. Mở “Tùy chỉnh cây” để thay đổi màu sắc, phần trên, đèn, đồ trang trí và chân đế bất kỳ lúc nào, với bản xem trước 3D trực tiếp về mọi thay đổi. Trong phần Cảnh, bạn có thể chuyển đổi ánh sáng chính giữa Sáng, Mềm và Hoàng hôn, chọn tường Kem, Xô thơm hoặc Đất sét, thêm vòng hoa bằng ngọc trai hoặc hạt gỗ và bật hoặc tắt tuyết rơi. Tên của cây được cố định khi nó được tạo."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Làm thế nào để bạn có được bạn bè để lấp đầy cây của bạn?",
+      "paragraphs": [
+        "Một cái cây lấp đầy khi mọi người nhìn thấy liên kết và ngày tháng. Một số điều có hiệu quả:"
+      ],
+      "list": [
+        "Đăng thẻ câu chuyện của bạn lên Trạng thái WhatsApp hoặc câu chuyện trên Instagram của bạn: nó mang theo ảnh chụp nhanh về cây của bạn, ngày tháng và mã QR cho liên kết của bạn.",
+        "Gửi liên kết trực tiếp đến bạn bè và gia đình, những người luôn viết những tin nhắn hay nhất.",
+        "Đề cập rằng quà tặng sẽ mở vào ngày 25 tháng 12 và việc gửi quà chỉ mất chưa đầy một phút mà không cần có tài khoản.",
+        "Chia sẻ đầu tháng 12 để mọi người cùng tận hưởng thời gian đếm ngược nhé."
+      ]
+    }
+  ],
+  "faqHeading": "Câu hỏi thường gặp",
+  "faqs": [
+    {
+      "q": "BeeWishes có miễn phí không?",
+      "a": "Vâng. BeeWishes hoàn toàn miễn phí, không có quảng cáo và không cần tài khoản. Bạn có thể hỗ trợ nó bằng một khoản đóng góp tùy chọn."
+    },
+    {
+      "q": "Tôi có cần tải xuống ứng dụng không?",
+      "a": "Không. BeeWishes chạy trong trình duyệt web của bạn trên iPhone, Android, máy tính bảng hoặc máy tính. Trên điện thoại, bạn có thể thêm nó vào màn hình chính giống như bất kỳ trang web nào khác."
+    },
+    {
+      "q": "Tôi có thể mở quà trước ngày 25 tháng 12 không?",
+      "a": "Không. Quà tặng sẽ được khóa đối với mọi người cho đến nửa đêm ngày 25 tháng 12, theo múi giờ của người làm cây."
+    },
+    {
+      "q": "Ai có thể nhìn thấy những món quà tôi để lại?",
+      "a": "Bất cứ ai có liên kết cây đều thấy một món quà được gói đã được thêm vào và cây chứa bao nhiêu món quà. Chỉ chủ nhân của cây mới có thể mở và đọc tin nhắn, bắt đầu từ ngày 25 tháng 12."
+    },
+    {
+      "q": "Tôi có thể xóa món quà tôi để dưới gốc cây của ai đó không?",
+      "a": "Có, trong vòng 24 giờ sau khi rời khỏi nó. Mở cùng một cây trên cùng một điện thoại và trình duyệt nơi bạn để quà, sau đó nhấn vào “Xóa quà tặng của tôi”."
+    },
+    {
+      "q": "Một cây có thể chứa được bao nhiêu món quà?",
+      "a": "Lên tới 48 phần quà. Mọi món quà đều có giá trị, mặc dù chỉ có khoảng 11 hộp được vẽ dưới gốc cây ở chế độ 3D."
+    },
+    {
+      "q": "Tôi có thể làm nhiều hơn một cây không?",
+      "a": "Vâng. Bạn có thể tạo bao nhiêu cây tùy thích cho gia đình, bạn bè, lớp học hoặc đồng nghiệp và chuyển đổi giữa các cây được lưu trong trình duyệt này."
+    },
+    {
+      "q": "Điều gì xảy ra với cây của tôi sau Giáng sinh?",
+      "a": "Cây của bạn và các chữ cái đã mở của nó vẫn có sẵn tại liên kết của nó. Nếu ngày 25 tháng 12 đã qua, cây mới tạo sẽ ấn định ngày khai trương vào ngày 25 tháng 12 tiếp theo."
+    },
+    {
+      "q": "BeeWishes hỗ trợ những ngôn ngữ nào?",
+      "a": "BeeWishes có sẵn bằng tiếng Anh, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Pháp và tiếng Đức, bao gồm cả trung tâm trợ giúp."
+    }
+  ],
+  "cta": {
+    "heading": "Bắt đầu cây của bạn trong vòng chưa đầy một phút",
+    "body": "Chọn tên và giao diện, chia sẻ một liên kết và nhận quà.",
+    "primary": "Tạo cây của bạn",
+    "secondary": "Mở bằng mã"
+  },
+  "footer": {
+    "home": "Nhà BeeWishes",
+    "code": "Khôi phục mã của bạn",
+    "note": "Miễn phí, không cần tài khoản. Được thực hiện một cách cẩn thận bởi Francis."
+  }
+}

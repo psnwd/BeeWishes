@@ -1,4 +1,5 @@
 import type { Occasion } from '../types';
+import { FEATURE_LOCALES } from './featuresExtra';
 
 export const OCCASIONS: Occasion[] = ['navidad', 'cumple', 'anonuevo', 'aniversario', 'porque'];
 
@@ -16,7 +17,7 @@ export function unlockAtForOccasion(occasion: Occasion, now = new Date()): strin
   return new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
 }
 
-interface FeatureDict {
+export interface FeatureDict {
   occasions: {
     label: string;
     hint: string;
@@ -174,7 +175,7 @@ const pt: FeatureDict = {
   },
 };
 
-const DICTS: Record<string, FeatureDict> = { en, es, pt };
+const DICTS: Record<string, FeatureDict> = { en, es, pt, ...FEATURE_LOCALES };
 
 export function getFeatureCopy(locale: string): FeatureDict {
   return DICTS[locale] ?? en;

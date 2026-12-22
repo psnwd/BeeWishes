@@ -173,20 +173,19 @@ export function GiftPanel({
       const code = (err as { code?: string }).code ?? '';
       if (code === 'hurtful') setError(t.errors?.hurtful ?? g.failed);
       else if (code === 'hurtfulName') setError(t.errors?.hurtfulName ?? g.failed);
-      else if (code === 'captcha_required' || code === 'captcha_failed') {
-        setError(t.captcha.failed);
-        turnstileRef.current?.reset();
-        setCaptchaToken(null);
-      } else if (code === 'captcha_unavailable') {
-        setError(t.captcha.unavailable);
-        turnstileRef.current?.reset();
-        setCaptchaToken(null);
-      } else if (code === 'full') setError(g.full);
+      else if (code === 'captcha_required' || code === 'captcha_failed') setError(t.captcha.failed);
+      else if (code === 'captcha_unavailable') setError(t.captcha.unavailable);
+      else if (code === 'full') setError(g.full);
       else if (code === 'offline') setError(g.offline);
       else if (code === 'too_many_requests') setError(t.errors?.tooFast ?? g.failed);
       else if (code === 'need_name') setError(g.needName);
       else if (code === 'need_message') setError(g.needMessage(recipientName));
       else setError(g.failed);
+      // Turnstile tokens are single-use; always refresh the widget before a retry.
+      if (captchaActive) {
+        turnstileRef.current?.reset();
+        setCaptchaToken(null);
+      }
       play('error');
     }
   }

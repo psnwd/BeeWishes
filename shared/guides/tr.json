@@ -1,0 +1,206 @@
+{
+  "title": "BeeWishes Nasıl Çalışır: Arkadaşların Hediyelerle Doldurduğu Bir Noel Ağacı",
+  "description": "BeeWishes, arkadaşlarınızla paylaştığınız ücretsiz bir 3D Noel ağacıdır. Hediyeler ve mektuplar bırakıyorlar ve siz bunları 25 Aralık'ta açıyorsunuz. Kodlar, gizlilik, ipuçları ve SSS.",
+  "eyebrow": "Nasıl çalışır?",
+  "h1": "Arkadaşlarınızın hediyelerle doldurduğu bir Noel ağacı",
+  "lede": "BeeWishes, bir bağlantıyı ortak bir Noel ritüeline dönüştürür: arkadaşlarınız hediyeleri ve mektupları sarılı olarak ağacınızın altına bırakır ve siz bunların hepsini 25 Aralık'ta açarsınız.",
+  "byline": "By Francis",
+  "updatedLabel": "22 Aralık 2026'da güncellendi",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "Bu sayfada",
+  "intro": "BeeWishes, arkadaşlarınız ve ailenizle paylaşmanız için size 3 boyutlu bir Noel ağacı veren ücretsiz bir web uygulamasıdır. Ağacı yaparsınız, bir bağlantı gönderirsiniz ve davet ettiğiniz herkes kişisel mesajıyla birlikte paketlenmiş bir hediye bırakabilir. Ağaç, her mektubu tek tek açacağınız 25 Aralık tarihine kadar mühürlü kalacak. Hesap yok, uygulama yok ve reklam yok.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "BeeWishes nedir?",
+      "paragraphs": [
+        "BeeWishes, tek bir bağlantıyla paylaştığınız ücretsiz, tarayıcı tabanlı bir Noel ağacıdır. Adını, ağacı dolduran meşgul arılardan ve altında bıraktıkları dileklerden alan bu ürün, sıcak ışıklar, süslemeler, süs eşyaları ve desenli hediye kutuları içeren gerçekçi bir 3 boyutlu köknar ile mektup yazmak ve okumak için bir editoryal kağıt arayüzünü birleştiriyor.",
+        "Ağaç bağlantınızı bilen herkes hediye bırakabilir. Ağacın sahibi olan mektupları yalnızca siz açabilirsiniz ve yalnızca 25 Aralık'tan itibaren. Telefonlarda ve bilgisayarlarda İngilizce, İspanyolca, Portekizce, Fransızca ve Almanca olarak çalışır."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "BeeWishes nasıl çalışır?",
+      "paragraphs": [
+        "BeeWishes'in kurulumu yaklaşık bir dakika sürer ve hesap gerektirmez. Üç adım var: Ağacınızı yapın, bir bağlantıyı paylaşın ve hediyeleri 25 Aralık'ta açın."
+      ],
+      "steps": [
+        {
+          "title": "Ağacını yap.",
+          "text": "Adınızı, renginizi, süsünüzü, ışıklarınızı, süslemelerinizi ve sahnenizi seçin, ardından ana ışık, duvar tonu, çelenk ve yağan kar için kompakt Sahne bölümünü açın. Her değişiklik anında 3D ağaçta görünür. BeeWishes size 6 karakterlik bir ağaç kodu ve 8 karakterlik gizli bir erişim kodu verir."
+        },
+        {
+          "title": "Bir bağlantı paylaşın.",
+          "text": "Bağlantınızı kopyalamak, telefonunuzun paylaşım sayfasını kullanmak veya WhatsApp durumunuz veya Instagram hikayeniz için ağacınızın anlık görüntüsünü ve QR kodunu içeren kağıt hikaye kartını kaydetmek için \"Ağacımı paylaş\"a dokunun."
+        },
+        {
+          "title": "25 Aralık'ta açılıyor.",
+          "text": "Hediyeler 25 Aralık gece yarısına kadar herkes için kilitli kalacak. Ağacın kilidi açıldığında her harfi tek tek açın; açılan mektuplar aranabilir “Mektuplarım” arşivinizde kalır."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Ağacın altına hediye nasıl bırakılır?",
+      "paragraphs": [
+        "Birinin size gönderdiği ağaç bağlantısını açın. Hiçbir zaman bir hesaba, e-posta adresine veya ağacın erişim koduna ihtiyacınız olmaz. Ziyaretçiler sarılmış kutuları ve hediye sayısını görüyor. Mesajları veya onları kimin gönderdiğini asla görmezler."
+      ],
+      "steps": [
+        {
+          "title": "\"Hediye bırak\"a dokunun.",
+          "text": "Oluşturmakta olduğunuz kutunun canlı 3 boyutlu önizlemesini içeren iki adımlı bir akış açılır."
+        },
+        {
+          "title": "Kutuyu seçin.",
+          "text": "Bir şekil (küp, uzun, düz veya şapka kutusu), mat, parlak, metalik, holografik, çizgili, ekose veya kar taneleri gibi bir malzeme, bir renk ve bir kurdele seçin."
+        },
+        {
+          "title": "Mesajınızı yazın.",
+          "text": "En fazla 400 karakter ekleyin, adınızla imzalayın veya isimsiz bırakın ve ağacın altına yerleştirin. Hediyeyi bıraktıktan sonraki 24 saat içinde silebilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Hediyeler ne zaman açılıyor?",
+      "paragraphs": [
+        "Her BeeWishes ağacı, ağacı yapan kişinin saat diliminde, 25 Aralık gece yarısı (Noel Günü) açılır. O zamana kadar ağaç sayfasında bir geri sayım durur: Sahibi kaç hediyenin geldiğini ve bunların kimden geldiğini görebilir, konuklar ise yalnızca paketlenmiş kutuları ve toplam sayısını görebilir.",
+        "Her ağaçta 48'e kadar hediye bulunur. Bir hediye açıldıktan sonra mektubu cihazınızda gönderenin adına göre arama yapıp tekrar okuyabileceğiniz “Mektuplarım” bölümünde kalır."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Mesajınızı kimler okuyabilir?",
+      "paragraphs": [
+        "Bir hediye mesajını yalnızca ağacın sahibi okuyabilir ve bu ancak 25 Aralık'ta ağacın kilidi açıldıktan sonra yapılabilir. Misafirler hiçbir zaman mesaj veya gönderenin adlarını almaz ve 25 Aralık'tan önce bir hediyenin açılması sunucu tarafından engellenir."
+      ],
+      "list": [
+        "Hediye mesajları ve gönderen adları, bir hediye kaydedilmeden önce İngilizce, İspanyolca, Portekizce, Fransızca ve Almanca dillerinde küfürlü veya tehdit edici dilleri yakalayan yerleşik bir filtreden geçer.",
+        "İsimsiz hediyeler, sahibi için bile isimsiz kalır.",
+        "İsimler ve mesajlar hiçbir zaman ziyaretçilere gösterilmez; yalnızca sarılı kutuları görüyorlar.",
+        "Ağaç oluşturmak ve hediye göndermek Cloudflare Turnike insan doğrulaması ile korunabilir.",
+        "Hesap yok, şifre yok ve üçüncü taraf reklam izleyici yok."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Ağaç kodu ile erişim kodu arasındaki fark nedir?",
+      "paragraphs": [
+        "BeeWishes iki kod kullanır. Ağaç kodu herkese açıktır ve ağacınızı tanımlar; erişim kodu gizlidir ve ağacın herhangi bir cihazda size ait olduğunu kanıtlar."
+      ],
+      "table": {
+        "headers": [
+          "Detay",
+          "Ağaç kodu",
+          "Erişim kodu"
+        ],
+        "rows": [
+          [
+            "Uzunluk",
+            "6 karakter",
+            "ABCD-EFGH gibi 8 karakter"
+          ],
+          [
+            "Amaç",
+            "Ağaç bağlantınızın sonu; ona sahip olan herkes hediye bırakabilir",
+            "Hediyeleri herhangi bir telefondan açabilmeniz için sahibi olarak oturum açmanızı sağlar"
+          ],
+          [
+            "Kim görüyor",
+            "Bağlantıyı paylaştığınız herkes",
+            "Sadece sen. Asla paylaşma"
+          ],
+          [
+            "Nerede bulunur?",
+            "Paylaşılan bağlantınızda, örneğin beewishes.app/a/k7qm2x",
+            "Ağacı oluşturduğunuzda gösterilen kartta ve “Erişim kodum” altında"
+          ]
+        ]
+      },
+      "callout": "Erişim kodunuzu güvende tutun. Güvenlik nedeniyle BeeWishes bunu asla mesajla göndermez ve kaybederseniz sunucudan kurtarmanın bir yolu yoktur."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Ağacınıza nasıl geri dönersiniz veya kayıp bir kodu nasıl kurtarırsınız?",
+      "paragraphs": [
+        "Ağacı oluşturduğunuz telefonda ve tarayıcıda ağaç bağlantınızı açtığınızda oturumunuz otomatik olarak açılır. Başka bir cihazda, \"Kodunuzla açın\"a dokunun, ağaç bağlantısını yapıştırın veya 6 karakterlik ağaç kodunun yanı sıra isteğe bağlı 8 karakterlik erişim kodunuzu yazın."
+      ],
+      "list": [
+        "Ağaç bağlantısını daha önce kullandığınız tarayıcıda veya uygulama içi tarayıcıda (örneğin Instagram veya TikTok) açın: ağaçlar tarayıcı başına kaydedilir.",
+        "Sizi tanırsa “Erişim kodum”a dokunun, orada görünecektir.",
+        "Kaydedilen kod kartını veya ekran görüntüsünü bulmak için fotoğraflarınıza bakın veya paylaştığınız ağaç bağlantısını mesajlarınızda arayın.",
+        "Bu tarayıcıya kaydedilen her ağacı görmek ve bağlantısını kopyalamak için kod kurtarma sayfasını ziyaret edin."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Ağacınızın görünüşünü değiştirebilir misiniz?",
+      "paragraphs": [
+        "Evet. Her değişikliğin canlı 3 boyutlu önizlemesiyle rengi, üst kısmı, ışıkları, süsleri ve tabanı istediğiniz zaman değiştirmek için \"Ağacı özelleştir\" seçeneğini açın. Sahne bölümünde ana ışığı Parlak, Yumuşak ve Alacakaranlık arasında değiştirebilir, Krem, Adaçayı veya Kilden bir duvar seçebilir, inci veya ahşap boncuklu bir çelenk ekleyebilir ve yağan karı açıp kapatabilirsiniz. Ağacın adı oluşturulduktan sonra sabitlenir."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Arkadaşlarınızın ağacınızı doldurmasını nasıl sağlarsınız?",
+      "paragraphs": [
+        "İnsanlar bağlantıyı ve tarihi gördüklerinde bir ağaç dolar. İşe yarayan birkaç şey:"
+      ],
+      "list": [
+        "Hikaye kartınızı WhatsApp Durumuna veya Instagram hikayenize gönderin: ağacınızın anlık görüntüsünü, tarihi ve bağlantınız için bir QR kodunu taşır.",
+        "Bağlantıyı her zaman en iyi mesajları yazan arkadaşlarınıza ve ailenize doğrudan gönderin.",
+        "Hediyelerin 25 Aralık'ta açıldığını ve hediyeden ayrılmanın bir dakikadan az sürdüğünü ve hiçbir hesap gerektirmediğini belirtin.",
+        "İnsanların geri sayımın tadını çıkarabilmesi için Aralık ayının başında paylaşın."
+      ]
+    }
+  ],
+  "faqHeading": "Sık sorulan sorular",
+  "faqs": [
+    {
+      "q": "BeeWishes ücretsiz mi?",
+      "a": "Evet. BeeWishes tamamen ücretsizdir, reklam içermez ve hesaba ihtiyaç duymaz. İsteğe bağlı bağışla destekleyebilirsiniz."
+    },
+    {
+      "q": "Bir uygulama indirmem gerekiyor mu?",
+      "a": "Hayır. BeeWishes iPhone, Android, tablet veya bilgisayarınızda web tarayıcınızda çalışır. Telefonda, diğer web siteleri gibi ana ekranınıza ekleyebilirsiniz."
+    },
+    {
+      "q": "Hediyelerimi 25 Aralık'tan önce açabilir miyim?",
+      "a": "Hayır. Hediyeler, ağacı yapan kişinin saat dilimine göre 25 Aralık gece yarısına kadar herkes için kilitli kalacaktır."
+    },
+    {
+      "q": "Bıraktığım hediyeleri kim görebilir?",
+      "a": "Ağaç bağlantısına sahip olan herkes, paketlenmiş bir hediyenin eklendiğini ve ağaçta kaç hediye bulunduğunu görebilir. 25 Aralık'tan itibaren yalnızca ağacın sahibi ağacı açıp mesajı okuyabilecek."
+    },
+    {
+      "q": "Birinin ağacının altına bıraktığım hediyeyi silebilir miyim?",
+      "a": "Evet, ayrıldıktan sonraki 24 saat içinde. Hediyeyi bıraktığınız telefon ve tarayıcıda aynı ağacı açın ve ardından \"Hediyemi sil\"e dokunun."
+    },
+    {
+      "q": "Bir ağaçta kaç hediye bulunabilir?",
+      "a": "48'e kadar hediye. Ağacın altına 3 boyutlu olarak yalnızca on bir kutu çizilmesine rağmen her hediye önemlidir."
+    },
+    {
+      "q": "Birden fazla ağaç yapabilir miyim?",
+      "a": "Evet. Aileniz, arkadaşlarınız, sınıfınız veya iş arkadaşlarınız için istediğiniz kadar ağaç oluşturabilir ve bu tarayıcıda kayıtlı ağaçlar arasında geçiş yapabilirsiniz."
+    },
+    {
+      "q": "Noel'den sonra ağacıma ne olacak?",
+      "a": "Ağacınız ve açılan harfleri, bağlantısında mevcut kalır. 25 Aralık geçmişse, yeni oluşturulan ağaç açılış tarihini bir sonraki 25 Aralık olarak belirler."
+    },
+    {
+      "q": "BeeWishes hangi dilleri destekliyor?",
+      "a": "BeeWishes, yardım merkezi de dahil olmak üzere İngilizce, İspanyolca, Portekizce, Fransızca ve Almanca dillerinde mevcuttur."
+    }
+  ],
+  "cta": {
+    "heading": "Ağacınızı bir dakikadan kısa sürede başlatın",
+    "body": "Bir isim ve görünüm seçin, bir bağlantıyı paylaşın ve hediyelerin gelmesini sağlayın.",
+    "primary": "Ağacını yap",
+    "secondary": "Bir kodla aç"
+  },
+  "footer": {
+    "home": "BeeWishes ana sayfası",
+    "code": "Kodunuzu kurtarın",
+    "note": "Ücretsiz, hesaba gerek yok. Francis tarafından özenle yapılmıştır."
+  }
+}

@@ -1,6 +1,6 @@
 import { markdownFor } from "~/server/seo-data";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export function GET() {
   return new Response(markdownFor("es"), {

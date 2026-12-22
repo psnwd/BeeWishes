@@ -7,8 +7,7 @@
  * The artwork geometry lives in src/lib/loaderScene.ts and is shared with the
  * static SVG poster (LoadingTreePoster) that paints frame 0 instantly.
  *
- * Motion direction (Premium / editorial, per the LottieFiles motion-design
- * skill):
+ * Motion direction (Premium / editorial):
  *   - the tree is already drawn at frame 0; the animation is the act of
  *     lighting it, so the poster → player hand-off has nothing to hide
  *   - primary: a light chase climbs the tree, bottom → top (3f stagger)

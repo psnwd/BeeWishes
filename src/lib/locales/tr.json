@@ -1,0 +1,840 @@
+{
+  "meta": {
+    "title": "BeeWishes: arkadaşlarınızın hediyelerle doldurduğu bir ağaç",
+    "description": "Ağacınızı yapın, bağlantıyı paylaşın ve arkadaşlarınızın size mesajlarla hediyeler bırakmasına izin verin. 25 Aralık'ta açılıyorlar.",
+    "treeTitle": {
+      "fn": [
+        "1'in ağacı",
+        "3'lü ağaç",
+        "5'li ağaç"
+      ]
+    },
+    "treeDescription": {
+      "fn": [
+        "1'e mesajla birlikte bir hediye bırakın. 25 Aralık'ta açılıyor.",
+        "3 kişiye mesajla hediye bırakın. 25 Aralık'ta açılıyor.",
+        "5'e mesajla birlikte bir hediye bırakın. 25 Aralık'ta açılıyor."
+      ]
+    },
+    "notFound": "Ağaç bulunamadı"
+  },
+  "common": {
+    "home": "BeeWishes, ana sayfa",
+    "soundOn": "Sesi aç",
+    "soundOff": "Sessiz",
+    "close": "Kapat",
+    "languageLabel": "Dil"
+  },
+  "home": {
+    "headline": "Arkadaşlarınızın ağacınızı doldurmasına izin verin.",
+    "lede": "Size içinde mesaj olan hediyeler bırakıyorlar. Bunları 25 Aralık'ta açarsınız.",
+    "nameLabel": "Adın",
+    "namePlaceholder": "Lucy",
+    "create": "Ağacımı yap",
+    "creating": "Yapımı…",
+    "fine": "Ücretsiz, hesaba gerek yok.",
+    "haveTree": "Zaten bir ağacın var mı?",
+    "enterCode": "Kodunla aç",
+    "mine": "Ağacımı gör",
+    "mineOther": "Başka bir ağaç",
+    "mineOf": {
+      "fn": [
+        "1'in ağacı",
+        "3'lü ağaç",
+        "5'li ağaç"
+      ]
+    },
+    "mineGifts": {
+      "fn": [
+        "1 hediye",
+        "3 hediye",
+        "5 hediye"
+      ]
+    },
+    "createAnother": "Başka bir ağaç yap",
+    "color": "Renk",
+    "topper": "Topper"
+  },
+  "enter": {
+    "title": "Ağacınızı açın",
+    "subtitle": "Ağacınızın bağlantısını yapıştırın veya kodlarını yazın.",
+    "treeCode": "Ağaç kodu",
+    "treePlaceholder": "k7qm2x",
+    "treeCodeHint": "Bağlantınızın sonundaki 6 harf ve rakam.",
+    "whereLink": "Bağlantım nedir?",
+    "linkHelp": {
+      "is": "Bu, insanların sana hediye bırakabilmesi için gönderdiğiniz bağlantıdır.",
+      "steps": [
+        "WhatsApp sohbetinizde veya paylaştığınız her yerde bulun.",
+        "Kopyalayın ve bağlantının tamamını buraya yapıştırın veya sonuna yalnızca 6 karakteri yazın."
+      ],
+      "lost": "Bulamıyor musunuz? Bunu gönderdiğiniz birine sorun."
+    },
+    "accessCode": "Erişim kodu",
+    "optional": "Sadece seninse",
+    "accessCodeHint": "ABCD-EFGH gibi 8 harf ve rakam. Ağacını yaptığında bunu sana verdik ve bu bir sır. O olmadan misafir olarak ziyaret edersiniz.",
+    "go": "Ağacı gör",
+    "goOwner": "Ağacımı aç",
+    "checking": "Ağacınızı arıyorum…",
+    "needCode": "Ağaç kodunu yazın veya bağlantısını yapıştırın.",
+    "badTree": "Bu bir ağaç koduna benzemiyor. Bağlantının sonundaki harfler, k7qm2x gibi.",
+    "movedAccess": "Bu sizin erişim kodunuz, ağaç kodu değil: onu yerine taşıdık. Şimdi ağaç kodunu yazın (bağlantının sonunda 6 harf ve rakam).",
+    "accessInTree": "Ağaç kodunun gideceği yere bir erişim kodu yazdınız. Ağaç kodu 6 harf ve rakamdan oluşur ve k7qm2x gibi bağlantının sonunda bulunur.",
+    "swapped": "Kodlar değiştirildi: Yerlerine koyduk.",
+    "treeLength": {
+      "fn": [
+        "Ağaç kodunda 6 harf ve rakam var ve siz 1 yazdınız. Eksiksiz olup olmadığını kontrol edin.",
+        "Ağaç kodunda 6 harf ve rakam var ve siz 3 yazdınız. Eksiksiz olup olmadığını kontrol edin.",
+        "Ağaç kodunda 6 harf ve rakam var ve siz 5 yazdınız. Eksiksiz olup olmadığını kontrol edin."
+      ]
+    },
+    "keyLength": {
+      "fn": [
+        "Erişim kodunda 8 harf ve rakam var (ABCD-EFGH gibi) ve siz 1 yazdınız. Eksiksiz olup olmadığını kontrol edin.",
+        "Erişim kodunda 8 harf ve rakam var (ABCD-EFGH gibi) ve siz 3 yazdınız. Eksiksiz olup olmadığını kontrol edin.",
+        "Erişim kodunda 8 harf ve rakam var (ABCD-EFGH gibi) ve siz 5 yazdınız. Eksiksiz olup olmadığını kontrol edin."
+      ]
+    },
+    "treeChars": "Ağaç kodunda 0, 1, o, i veya l yoktur. Şu mektubu kontrol edin: benzer bir mektup olabilir.",
+    "keyChars": "Erişim kodunda 0, 1, O veya I yok. Şu harfi kontrol edin: benzer olabilir.",
+    "notFound": {
+      "fn": [
+        "1 kodlu ağaç yok. Harf harf kontrol edin veya arkadaşlarınızla paylaştığınız bağlantıyı yapıştırın.",
+        "3 kodlu ağaç yok. Harf harf kontrol edin veya arkadaşlarınızla paylaştığınız bağlantıyı yapıştırın.",
+        "5 kodlu ağaç yok. Harf harf kontrol edin veya arkadaşlarınızla paylaştığınız bağlantıyı yapıştırın."
+      ]
+    },
+    "wrongKey": "Bu erişim kodu bu ağaca ait değil. Her iki kodun da aynı ağaçtan olup olmadığını kontrol edin.",
+    "asGuest": "Misafir olarak ziyaret edin",
+    "lost": "Erişim kodunuzu mu kaybettiniz?"
+  },
+  "recover": {
+    "metaTitle": "Erişim kodunuzu kurtarın | BeeWishes",
+    "title": "Erişim kodunuz",
+    "lede": "Ağacınızı oluşturduğunuz tarayıcıya kaydedilir: Instagram'ın, TikTok'un, Safari'nin veya Chrome'un. Eğer buradaysa, aşağıda görünüyor.",
+    "checking": "Bu tarayıcıda ağaçlarınızı arıyorum…",
+    "found": {
+      "fn": [
+        "Ağacınızı bu tarayıcıda bulduk.",
+        "Bu tarayıcıda 3 ağaç bulduk.",
+        "Bu tarayıcıda 5 ağaç bulduk."
+      ]
+    },
+    "treeOf": {
+      "fn": [
+        "1'in ağacı",
+        "3'lü ağaç",
+        "5'li ağaç"
+      ]
+    },
+    "made": {
+      "fn": [
+        "1 tarihinde yapıldı",
+        "3'te yapıldı",
+        "5'te yapıldı"
+      ]
+    },
+    "gifts": {
+      "fn": [
+        "1 hediye",
+        "3 hediye",
+        "5 hediye"
+      ]
+    },
+    "keep": "Kodunuzu şimdi kaydedin: ekran görüntüsünü alın veya notlarınıza kopyalayın.",
+    "notMine": "Senin olmayan bir ağaç görüyor musun? Bu, başka birinin özel bağlantısını (erişim kodunun bulunduğu bağlantı) açtığınızda meydana gelir: buraya da kaydedilir.",
+    "copy": "Kodu kopyala",
+    "copied": "Kopyalandı",
+    "open": "Ağacıma git",
+    "noneTitle": "Bu tarayıcıda sizin ağacınız yok",
+    "noneInApp": {
+      "fn": [
+        "1'in içindesiniz. Ağacınızı başka bir uygulamada yaptıysanız kodunuz oradadır. Bunu yaptığınız telefonda yapın:",
+        "3'ün içindesiniz. Ağacınızı başka bir uygulamada yaptıysanız kodunuz oradadır. Bunu yaptığınız telefonda yapın:",
+        "5'in içindesiniz. Ağacınızı başka bir uygulamada yaptıysanız kodunuz oradadır. Bunu yaptığınız telefonda yapın:"
+      ]
+    },
+    "noneOut": "Kodunuz ağacınızı oluşturduğunuz uygulamadadır. Bunu yaptığınız telefonda yapın:",
+    "steps": [
+      "Bu bağlantıyı kopyalayın.",
+      "Ağacınızı oluşturduğunuz uygulamanın içinde açın:"
+    ],
+    "where": [
+      "Instagram: Instagram mesajıyla kendinize gönderin ve oraya dokunun.",
+      "TikTok: Bunu bir TikTok mesajına yapıştırın ve oraya dokunun.",
+      "Safari veya Chrome: Adres çubuğuna yapıştırın."
+    ],
+    "copyLink": "Bu bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı",
+    "elsewhereTitle": "Başka yerler de olabilir",
+    "elsewhere": "Fotoğraflarınızda: \"kodumu beewishes\" resmi veya ekran görüntüsü. Ve kendinize gönderdiyseniz e-postanızda (\"BeeWishes kodum\").",
+    "noWay": "Eğer bu yerlerden herhangi birinde değilse **onu geri almanın hiçbir yolu yoktur**. Güvenlik nedeniyle kod asla mesajla gönderilmez; bu koda sahip olan kişi hediyelerinizi açabilir.",
+    "codesTitle": "Her kod nedir?",
+    "treeCodeWhat": "Ağaç kodu",
+    "treeCodeIs": "Herkese açık. İnsanların size hediye bırakabilmesi için paylaştığınız bağlantının sonuna gider.",
+    "accessCodeWhat": "Erişim kodu",
+    "accessCodeIs": "Bu bir sır: ona yalnızca sende sahipsin. Bununla birlikte, ayın sahibi olarak girersiniz ve hediyelerinizi 25'inde açarsınız.",
+    "back": "Eve dön"
+  },
+  "tree": {
+    "title": {
+      "fn": [
+        "1'in ağacı",
+        "3'lü ağaç",
+        "5'li ağaç"
+      ]
+    },
+    "created": {
+      "fn": [
+        "1 tarihinde yapıldı",
+        "3'te yapıldı",
+        "5'te yapıldı"
+      ]
+    },
+    "gifts": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "visible": {
+      "fn": [
+        " (1 gösterildi)",
+        " (3 gösterildi)",
+        " (5 gösterildi)"
+      ]
+    },
+    "firstGift": "Bir şey bırakan ilk siz olun.",
+    "opensIn": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "canOpen": "Şimdi onları açabilirsiniz.",
+    "openedAll": {
+      "fn": [
+        "Hediyeni açtın.",
+        "3 hediyeyi de açtınız.",
+        "5 hediyenin hepsini açtınız."
+      ]
+    },
+    "shareToGet": "Ağacınızı paylaşın ki insanlar size hediyeler bırakabilsin.",
+    "shareFirst": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "christmas": "Noel.",
+    "leaveGift": "Bir hediye bırak",
+    "createYours": "Kendinizinkini yapın",
+    "share": "Ağacımı paylaş",
+    "shareShort": "Paylaş",
+    "openNext": "Bir sonrakini aç",
+    "myCode": "Erişim kodum",
+    "customize": "Ağacı özelleştir",
+    "colors": "Ağacı özelleştir",
+    "shareText": "Ağacıma bir hediye bırakın, onu 25'inde açacağım.",
+    "linkCopied": "Bağlantı kopyalandı. Herhangi bir yere yapıştırın.",
+    "yourGift": "Hediyeniz",
+    "from": {
+      "fn": [
+        "1'den itibaren",
+        "3'ten itibaren",
+        "5'ten itibaren"
+      ]
+    },
+    "giftLanded": {
+      "fn": [
+        "Hediyeniz 1'in ağacının altında. 25'inde açacaklar.",
+        "Hediyeniz 3'lü ağacın altında. 25'inde açacaklar.",
+        "Hediyeniz 5'li ağacın altında. 25'inde açacaklar."
+      ]
+    },
+    "opensOn25": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "listLabel": "Ağacın altında hediyeler",
+    "openGiftOf": {
+      "fn": [
+        "1'in hediyesini aç",
+        "3'lü hediyeyi aç",
+        "5'in hediyesini aç"
+      ]
+    },
+    "giftOf": {
+      "fn": [
+        "1'den hediye",
+        "3'ten hediye",
+        "5'ten hediye"
+      ]
+    },
+    "aGift": "Bir hediye"
+  },
+  "shareSheet": {
+    "title": "Ağacınızı paylaşın",
+    "hint": "Bu bağlantıya sahip olan herkes size bir hediye bırakabilir. Onları yalnızca sen açarsın.",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "send": "Bağlantıyı gönder",
+    "storyTitle": "Durumunuz veya hikayeniz için",
+    "storyHint": "Bağlantınız görselin üzerinde yazılıdır. WhatsApp'te fotoğrafın altına da girer.",
+    "storyStatus": "WhatsApp durumu",
+    "storyInstagram": "Instagram hikayesi",
+    "storySave": "Resmi indir",
+    "storyView": "Resme bakın",
+    "shotTitle": "Ekran görüntüsü al",
+    "shotHint": "Durumunuza veya hikayenize gönderin. Bağlantınız zaten kopyalandı.",
+    "igTitle": "Bağlantınızı hikayenize ekleyin",
+    "igSteps": [
+      "“Resmi paylaş”a dokunun, Instagram’ı ve ardından “Hikayeler”i seçin.",
+      "Hikayenizde çıkartma simgesine dokunun ve \"Bağlantı\"yı seçin.",
+      "Bağlantınızı yapıştırın (zaten kopyalanmıştır) ve noktalı çerçevenin üzerine yerleştirin."
+    ],
+    "igGo": "Resmi paylaş"
+  },
+  "story": {
+    "days": {
+      "fn": [
+        "1 gün kaldı",
+        "3 gün kaldı",
+        "5 gün kaldı"
+      ]
+    },
+    "count": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "when": {
+      "fn": [
+        "Noel.",
+        "Noel.",
+        "Noel."
+      ]
+    },
+    "ask": "Bana bir tane bırak:",
+    "file": "beewishes-hikayesi.jpg",
+    "downloaded": "Resim kaydedildi ve bağlantı kopyalandı. Bağlantıyı durumunuza veya hikayenize gönderdiğinizde yapıştırın.",
+    "failed": "Görüntüyü yapamadım. Tekrar deneyin."
+  },
+  "note": {
+    "title": "Erişim kodunuzu kaydedin",
+    "body": "Bu iki kodla ağacınızı herhangi bir telefondan açabilir ve hediyelerinizi 25'inde açabilirsiniz. Erişim kodunu kaybederseniz **geri almanın hiçbir yolu yoktur**.",
+    "treeLink": "Bunu paylaşabilirsiniz: ağacınızın bağlantısının sonu:",
+    "secret": "Sır: kimseyle paylaşmayın",
+    "inApp": {
+      "fn": [
+        "1'in içindesiniz: ağacınız yalnızca burada kaydedilir. Daha sonra beewishes.app'i Safari veya Chrome'da açarsanız bu koda ihtiyacınız olacaktır.",
+        "3'ün içindesiniz: ağacınız yalnızca burada kaydedilir. Daha sonra beewishes.app'i Safari veya Chrome'da açarsanız bu koda ihtiyacınız olacaktır.",
+        "5'in içindesiniz: ağacınız yalnızca burada kaydedilir. Daha sonra beewishes.app'i Safari veya Chrome'da açarsanız bu koda ihtiyacınız olacaktır."
+      ]
+    },
+    "sure": "Kaydettiğinden emin misin? Bu kod olmadan hediyelerinizi ayın 25'inde açamazsınız ve **onu geri almanın hiçbir yolu yoktur**.",
+    "sureYes": "Evet kaydettim",
+    "back": "Karta geri dön",
+    "save": "Resim olarak kaydet",
+    "saveHint": "Fotoğraf gibi telefonunuzda kalır. Özeldir: bunu durumunuza veya hikayelerinize göndermeyin.",
+    "saved": "Resim kaydedildi",
+    "copy": "Erişim kodunu kopyala",
+    "copied": "Kopyalandı",
+    "done": "onu sakladım",
+    "shot": "Fotoğraflarınızda yer alması için bu kartın ekran görüntüsünü alın. Özeldir: bunu durumunuza veya hikayelerinize göndermeyin.",
+    "shotDone": "Ekran görüntüsünü aldım",
+    "card": {
+      "badge": "Özel",
+      "link": "Ağacınızın bağlantısı",
+      "use": "Bu kodla dilediğiniz telefondan ağacınızı açabilir, hediyelerinizi 25'inde açabilirsiniz.",
+      "warning": "Bunu durumunuza göndermeyin veya kimseye göndermeyin.",
+      "file": "kodumu beewishes.jpg"
+    }
+  },
+  "look": {
+    "title": "Senin ağacın",
+    "hint": "Her değişiklik hemen ağaçta gösterilir.",
+    "error": "Kaydedilemedi. Tekrar deneyin.",
+    "color": "Sır",
+    "topper": "Topper",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "Bitti, ağacınız değişti.",
+    "colors": {
+      "pino": "Çam",
+      "salvia": "Adaçayı",
+      "tinta": "Mürekkep mavisi",
+      "lacre": "Sızdırmazlık kırmızı",
+      "marfil": "Fildişi",
+      "morado": "Erik",
+      "rosado": "Pembe",
+      "cian": "turkuaz",
+      "lavanda": "lavanta",
+      "esmeralda": "Zümrüt",
+      "nevado": "Kar",
+      "champan": "Şampanya",
+      "hielo": "Buz",
+      "carbon": "Kömür",
+      "plata": "Gümüş"
+    },
+    "toppers": {
+      "rombo": "Elmas",
+      "estrella": "Yıldız",
+      "corazon": "Kalp",
+      "luna": "Ay",
+      "flor": "Çiçek"
+    },
+    "lights": "Işıklar",
+    "lightsOpts": {
+      "calidas": "Sıcak",
+      "colores": "Renkli",
+      "ninguna": "Işık yok"
+    },
+    "ornaments": "Süsler",
+    "ornamentsOpts": {
+      "cristal": "Cam",
+      "antiguas": "Bağbozumu",
+      "ceramica": "Seramik",
+      "bastones": "Baston şekerler",
+      "galletas": "Zencefilli kurabiye",
+      "ninguna": "Süs yok"
+    },
+    "floor": "Kat",
+    "floorOpts": {
+      "yeso": "Alçı",
+      "madera": "Ahşap",
+      "hierba": "Çim",
+      "nieve": "Kar",
+      "faldon": "Ağaç eteği"
+    }
+  },
+  "sheet": {
+    "titleBox": {
+      "fn": [
+        "1 kişiye hediye",
+        "3 kişiye hediye",
+        "5 kişiye hediye"
+      ]
+    },
+    "stepBox": "Kutuyu seç",
+    "titleMessage": "Mesajın",
+    "shape": "Şekil",
+    "material": "Malzeme",
+    "color": "Renk",
+    "ribbon": "Şerit",
+    "next": "Sonraki: mesajınız",
+    "back": "Kutuyu değiştir",
+    "yourName": "Adın",
+    "namePlaceholder": "Yani kimden geldiğini biliyorlar",
+    "yourMessage": "Mesajın",
+    "messagePlaceholder": {
+      "fn": [
+        "Ne söylemek istersen. 1",
+        "Ne söylemek istersen 3",
+        "Ne söylemek istersen 5"
+      ]
+    },
+    "hint": {
+      "fn": [
+        "25 Aralık'ta sadece 1 kişi okuyacak.",
+        "25 Aralık'ta sadece 3 kişi okuyacak.",
+        "25 Aralık'ta sadece 5 kişi okuyacak."
+      ]
+    },
+    "submit": "Ağacın altına bırak",
+    "submitting": "Hediyenizi bırakıyoruz…",
+    "needName": "Hediyenizi adınızla imzalayın.",
+    "needMessage": {
+      "fn": [
+        "Bir mesaj yazın: 25'inde 1'de açılacak.",
+        "Bir mesaj yazın: 25'inde 3 açılacak.",
+        "Bir mesaj yazın: 25'inde 5 açılıyor."
+      ]
+    },
+    "checking": "Kontrol ediliyor…",
+    "captchaTap": "Robot olmadığınızı onaylamak için aşağıdaki kutuya dokunun. Hediyeniz hemen ardından gönderilir.",
+    "captchaSlow": "Bu biraz zaman alıyor. Mesajınız hâlâ burada ve tamamlanır tamamlanmaz gönderilir.",
+    "captchaBlocked": "Bu tarayıcı kontrolü çalıştırmamıza izin vermiyor. Bağlantıyı Chrome veya Safari'de açın ve hediyenizi orada bırakın.",
+    "offline": "Çevrimdışısınız. Mesajınız hâlâ burada; tekrar deneyin.",
+    "failed": "Hediyenizi bırakamadık. Tekrar deneyin."
+  },
+  "gift": {
+    "shapes": {
+      "cubo": "Küp",
+      "alta": "Uzun",
+      "sobre": "Zarf",
+      "sombrerera": "Yuvarlak kutu",
+      "petardo": "Kraker",
+      "bolsa": "Hediye çantası",
+      "plana": "Düz"
+    },
+    "materials": {
+      "terciopelo": "Kadife",
+      "ceramica": "Lake",
+      "laton": "Folyo",
+      "kraft": "Kraft",
+      "madera": "Ahşap",
+      "punto": "Örgü",
+      "botanico": "Botanik",
+      "marmol": "Mermer",
+      "holografico": "Holografik",
+      "estampado": "Puantiyeli",
+      "rayas": "Çizgili",
+      "escoces": "Tartan",
+      "copos": "Kar taneleri",
+      "vidrio": "Cam"
+    },
+    "notes": {
+      "terciopelo": "yumuşak şekerleme",
+      "ceramica": "yüksek parlaklık",
+      "laton": "ayna parlaklığı",
+      "kraft": "kağıt serilmiş",
+      "madera": "oyulmuş tahıl",
+      "punto": "yün dikiş",
+      "botanico": "preslenmiş dallar",
+      "marmol": "dönen mürekkep",
+      "holografico": "yanardöner",
+      "estampado": "klasik",
+      "rayas": "şeker kamışı",
+      "escoces": "ekose",
+      "copos": "kış gibi",
+      "vidrio": "şişmiş"
+    },
+    "colors": {
+      "pino": "Çam",
+      "lacre": "Sızdırmazlık kırmızı",
+      "marfil": "Fildişi",
+      "tinta": "Mürekkep mavisi",
+      "ciruela": "Erik",
+      "mostaza": "Hardal",
+      "salvia": "Adaçayı",
+      "carbon": "Kömür",
+      "morado": "Mor",
+      "rosado": "Pembe",
+      "cian": "turkuaz",
+      "lavanda": "lavanta",
+      "rojo": "Kırmızı",
+      "terracota": "Pişmiş toprak",
+      "esmeralda": "Zümrüt",
+      "celeste": "Gök mavisi"
+    },
+    "ribbons": {
+      "laton": "Pirinç",
+      "plata": "Gümüş",
+      "marfil": "Fildişi",
+      "rosado": "Pembe",
+      "lacre": "Sızdırmazlık kırmızı",
+      "pino": "Çam",
+      "carbon": "Kömür"
+    },
+    "describe": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  "letter": {
+    "from": {
+      "fn": [
+        "1'den itibaren",
+        "3'ten itibaren",
+        "5'ten itibaren"
+      ]
+    },
+    "left": {
+      "fn": [
+        "1'de kaldı.",
+        "3'te kaldı.",
+        "5'te kaldı."
+      ]
+    },
+    "back": "Ağaca geri dön",
+    "share": "Paylaş",
+    "withName": "Kimin gönderdiğini göster",
+    "season": {
+      "fn": [
+        "Noel 1",
+        "Noel 3",
+        "Noel 5"
+      ]
+    },
+    "file": "arı-hediye.jpg",
+    "saved": "Resim kaydedildi.",
+    "next": "Sonraki hediye",
+    "progress": {
+      "fn": [
+        "1 hediye",
+        "3 hediye",
+        "5 hediye"
+      ]
+    }
+  },
+  "letters": {
+    "open": {
+      "fn": [
+        "Mektuplarım (1)",
+        "Mektuplarım (3)",
+        "Mektuplarım (5)"
+      ]
+    },
+    "readAll": "Hepsini oku",
+    "title": "Mektuplarım",
+    "body": {
+      "fn": [
+        "Açtığın. Tekrar okumak için dokunun.",
+        "Açtığınız 3. Tekrar okumak için birine dokunun.",
+        "Açtığınız 5. Tekrar okumak için birine dokunun."
+      ]
+    },
+    "search": "İsme göre ara",
+    "none": "Bu isimde kimseden mektup yok.",
+    "anonymous": "İsim yok"
+  },
+  "create": {
+    "title": "Ağacını yap",
+    "subtitle": "Nasıl görüneceğini seçin. İstediğiniz zaman değiştirebilirsiniz.",
+    "failed": "Ağacınızı yapamadık. Bağlantınızı kontrol edip tekrar deneyin.",
+    "captchaTap": "Robot olmadığınızı onaylamak için aşağıdaki kutuya dokunun. Ağacınız hemen ardından yapılır.",
+    "captchaSlow": "Bu biraz zaman alıyor. Ağacınız yapılır yapılmaz yapılır.",
+    "captchaBlocked": "Bu tarayıcı kontrolü çalıştırmamıza izin vermiyor. Beewishes.app'i Chrome veya Safari'de açın ve ağacınızı orada oluşturun.",
+    "inApp": {
+      "fn": [
+        "1'in içindesiniz. Ağacınız burada yalnızca size ait olduğunu bilecek: 1'den tekrar açın veya erişim kodunuzu güvende tutun.",
+        "3'ün içindesiniz. Ağacınız burada yalnızca size ait olduğunu bilecek: 3'ten tekrar açın veya erişim kodunuzu güvende tutun.",
+        "5'in içindesiniz. Ağacınız burada yalnızca size ait olduğunu bilecek: 5'ten itibaren tekrar açın veya erişim kodunuzu güvende tutun."
+      ]
+    }
+  },
+  "coffee": {
+    "ask": "BeeWishes'ten memnun musunuz?",
+    "cta": "Bağış yaparak beni destekleyin",
+    "giftsTitle": "BeeWishes ücretsizdir ve bunu kendi başıma yapıyorum",
+    "giftsBody": "Ağacınız sizi gülümsettiyse desteğiniz BeeWishes'in yoluna devam etmesine yardımcı olur.",
+    "sentTitle": "Hediye bıraktığınız için teşekkürler",
+    "sentBody": "BeeWishes'i reklamsız kendi başıma yapıyorum. Bu Noel'de başarılı olmak için yardımına ihtiyacım var.",
+    "xmasTitle": "Hediyelerinizi açmaktan keyif aldınız mı?",
+    "xmasBody": "BeeWishes'i reklamsız kendim yaptım. Bir bağış onu önümüzdeki Aralık ayında geri getirmeme yardımcı oluyor.",
+    "later": "Şimdi değil"
+  },
+  "social": {
+    "madeBy": "Francis tarafından yapılmıştır"
+  },
+  "help": {
+    "open": "Yardım",
+    "title": "Nasıl çalışır?",
+    "subtitle": "İnsanların bize en çok sorduğu şey.",
+    "filters": {
+      "all": "Hepsi",
+      "gifts": "Hediyeler",
+      "tree": "Benim ağacım",
+      "access": "Kodum"
+    },
+    "qs": {
+      "nogift": {
+        "q": "Hediye bırakamazsam ne olur?",
+        "a": {
+          "intro": "\"Bu tarayıcı kontrolü çalıştırmamıza izin vermiyor\" diyorsa veya gönderdiğinizde hiçbir şey olmuyorsa:",
+          "steps": [
+            "VPN'nizi veya reklam engelleyicinizi kapatın.",
+            "Wifi yerine mobil veriyi deneyin.",
+            "Bağlantıyı Safari veya Chrome'da açın."
+          ],
+          "note": "Ağacın yeri kalmadı diyorsa hediye limitine ulaşılmıştır."
+        }
+      },
+      "what": {
+        "q": "BeeWishes nedir?",
+        "a": "Arkadaşlarınızın ve ailenizin size içinde bir mesaj bulunan hediyeler bıraktığı bir Noel ağacı. Bunları 25 Aralık'ta açarsınız."
+      },
+      "share": {
+        "q": "İnsanlar bana nasıl hediye bırakıyor?",
+        "a": {
+          "steps": [
+            "“Ağacımı paylaş”a dokunun.",
+            "Bağlantınızı WhatsApp'e veya istediğiniz yere gönderin.",
+            "Veya bağlantıyla birlikte ağacınızın resmini paylaşmak için “WhatsApp durumu”na veya “Instagram hikayesi”ne dokunun."
+          ],
+          "note": "Bağlantınızı açan herkes size bir hediye bırakabilir."
+        }
+      },
+      "why": {
+        "q": "Neden paylaşmak zorundayım?",
+        "a": "Çünkü diğer insanlar hediyeleri bırakıyorlar ve sadece sizin bağlantınızla içeri girebiliyorlar. Kimsede yoksa ağaç boş kalır."
+      },
+      "leave": {
+        "q": "Nasıl hediye bırakabilirim?",
+        "a": {
+          "steps": [
+            "\"Hediye bırak\"a dokunun.",
+            "Kutuyu seçin.",
+            "Mesajınızı yazın ve adınızla imzalayın."
+          ],
+          "note": "25'inde, yalnızca ağacın sahibi onu açıyor."
+        }
+      },
+      "private": {
+        "q": "Mesajları kimler okuyabilir?",
+        "a": {
+          "intro": "Yalnızca ağacın sahibi ve yalnızca 25 Aralık'tan itibaren.",
+          "points": [
+            "Ziyaretçiler kutuları görüyor ancak onları kimin bıraktığını ya da ne söylediklerini bilmiyor.",
+            "Hediye bıraktığınızda mesaj ve imza, incitici mesajları tespit eden bir filtre tarafından kontrol edilir."
+          ]
+        }
+      },
+      "when": {
+        "q": "Hediyeler ne zaman açılıyor?",
+        "a": {
+          "intro": "Ağacı yapan kişinin saat dilimine göre 25 Aralık gece yarısı.",
+          "note": "Ondan önce kaç tane hediye olduğunu ve kimden geldiklerini görüyorlar ama açamıyorlar."
+        }
+      },
+      "code": {
+        "q": "Erişim kodu ne için?",
+        "a": {
+          "intro": "Ağacın size ait olduğunu kanıtlar: onunla hediyelerinizi herhangi bir telefondan açabilirsiniz.",
+          "points": [
+            "Ağacı oluşturduğunuzda “Erişim kodum” altında görürsünüz.",
+            "Güvende tutun: O olmadan hediyelerinizi başka bir telefondan açamazsınız ve kaybederseniz **geri almanın hiçbir yolu yoktur**."
+          ]
+        }
+      },
+      "back": {
+        "q": "Ağacıma nasıl geri dönerim?",
+        "a": {
+          "intro": "Bunu yaptığınız telefonda ağacınızın bağlantısını açın: o sizi zaten tanıyor. Başka bir telefonda:",
+          "steps": [
+            "Beewishes.app'e gidin.",
+            "“Kodunuzla açın”a dokunun.",
+            "Ağaç kodunu ve erişim kodunuzu yazın."
+          ]
+        }
+      },
+      "undo": {
+        "q": "Bıraktığım hediyeyi silebilir miyim?",
+        "a": {
+          "intro": "Evet, ayrıldıktan sonraki 24 saat boyunca:",
+          "steps": [
+            "Bu ağacı aynı telefonda ve bıraktığınız uygulamada açın. Instagram veya TikTok'un içindeyse Safari veya Chrome'dan değil oradan açın.",
+            "\"Kendinizinkini yapın\"ın altındaki \"Hediyemi sil\"e dokunun."
+          ],
+          "note": "Başka bir uygulamada, başka bir tarayıcıda veya özel bir sekmede açarsanız seçenek görünmez. 24 saat sonra artık silinemez."
+        }
+      },
+      "lost": {
+        "q": "Erişim kodumu kaybettim",
+        "a": {
+          "intro": "Bunu sırasıyla deneyin:",
+          "steps": [
+            "Ağacınızın bağlantısını aynı telefonda ve bunu yaptığınız uygulamada açın. Instagram veya TikTok'un içindeyse Safari veya Chrome'dan değil oradan açın.",
+            "Sizi tanıyorsa, \"Erişim kodum\"a dokunun, oradadır.",
+            "Değilse, fotoğraflarınıza (resim veya ekran görüntüsü) veya kendinize gönderdiğiniz herhangi bir e-postaya bakın."
+          ],
+          "note": "Bulduğunuzda onu güvende tutun: eğer bu yerlerden birinde değilse **onu geri almanın hiçbir yolu yoktur**."
+        }
+      },
+      "look": {
+        "q": "Ağacımın görünüşünü değiştirebilir miyim?",
+        "a": "Evet. Sırlamayı, üst kısmı, ışıkları, süsleri ve zemini değiştirmek için ağacın yanındaki \"Ağacı özelleştir\"e dokunun."
+      },
+      "limit": {
+        "q": "Bir ağaç kaç tane hediye alabilir?",
+        "a": {
+          "intro": "Her ağacın maksimum hediye sayısı vardır ve bu oldukça yüksektir. Bir kez ulaşıldığında artık eklenemez.",
+          "note": "Ağacın altında yalnızca yaklaşık 11 kutu görünüyor, ancak bu sadece çizim: her hediye önemlidir ve bunları 25 Aralık'ta açarsınız."
+        }
+      },
+      "rename": {
+        "q": "Ağacımın adını değiştirebilir miyim?",
+        "a": {
+          "intro": "Hayır, ağaç oluşturulduktan sonra isim değiştirilemez.",
+          "points": [
+            "Başka bir ağaç istiyorsanız yeni bir ağaç yapın (ücretsizdir).",
+            "Zaten aldığınız hediyeler eski ağaçta kalır."
+          ]
+        }
+      },
+      "free": {
+        "q": "Herhangi bir maliyeti var mı? Bir hesaba ihtiyacım var mı?",
+        "a": "Hayır. Ücretsizdir ve hesap oluşturmanıza gerek yoktur."
+      }
+    }
+  },
+  "undo": {
+    "open": "Hediyemi sil",
+    "title": "Hediyenizi silin",
+    "body": {
+      "fn": [
+        "Yanlış ağacı seçtiyseniz onu geri alabilirsiniz. Artık onu göremeyeceğim. Bunu ayrıldıktan sonra 24 saate kadar yapabilirsiniz.",
+        "Yanlış ağacı seçtiyseniz onu geri alabilirsiniz. 3'ü artık göremeyecek. Bunu ayrıldıktan sonra 24 saate kadar yapabilirsiniz.",
+        "Yanlış ağacı seçtiyseniz onu geri alabilirsiniz. 5 artık onu göremeyecek. Bunu ayrıldıktan sonra 24 saate kadar yapabilirsiniz."
+      ]
+    },
+    "signed": {
+      "fn": [
+        "Hediye olarak 1 olarak imzalandı",
+        "Hediye olarak 3 olarak imzalandı",
+        "Hediye olarak 5 olarak imzalandı"
+      ]
+    },
+    "delete": "Sil",
+    "deleting": "Siliniyor…",
+    "done": "Hediyenizi sildiniz."
+  },
+  "errors": {
+    "tooFast": "Çok hızlı gidiyorsun. Bir dakika bekleyip tekrar deneyin.",
+    "needName": "Ağaca koymak için adınızı yazın.",
+    "giftsTooFast": "Arka arkaya birkaç hediye bıraktın. Bir dakika bekle.",
+    "giftsHourLimit": "Son saatte bu ağaca 5 hediye bıraktın. Daha sonra başka bir tane bırakmak için tekrar gelin.",
+    "treeBusy": "Bu ağaç şu anda pek çok hediye alıyor. Bir dakika bekleyip tekrar deneyin.",
+    "treeGone": "Bu ağaç artık yok.",
+    "signGift": "Hediyenizi adınızla imzalayın.",
+    "needMessage": "Bir mesaj yazın: 25'inde açılacak olan budur.",
+    "badGift": "Bu hediye geçerli değil. Bir şekil, malzeme ve renk seçin.",
+    "robot": "Robot olmadığınızı kontrol edemedik. Tekrar deneyin.",
+    "reload": "BeeWishes güncellendi. Sayfayı yeniden yükleyip tekrar deneyin.",
+    "hurtful": "Bu mesaj incitici göründüğü için bırakılamaz. Değiştirip tekrar deneyin.",
+    "hurtfulName": "Bu isim incitici göründüğü için kullanılamaz. Değiştirip tekrar deneyin.",
+    "full": "Bu ağaçta daha fazla hediyeye yer yok.",
+    "giftGone": "O hediye artık ağaçta değil.",
+    "notYourGift": "O hediye bu telefondan kalmamıştı.",
+    "undoExpired": "Artık silinemez: 24 saat geçti veya hediyeler zaten açık."
+  },
+  "notFound": {
+    "title": "Bu ağaç mevcut değil",
+    "body": "Bağlantının eksiksiz olup olmadığını kontrol edin. WhatsApp üzerinden gönderilen bağlantılar bazen kopyalandığında kesiliyor.",
+    "cta": "Ağacımı yap"
+  },
+  "og": {
+    "tree": "Ağaç",
+    "of": {
+      "fn": [
+        "1'den",
+        "3'ten",
+        "5'ten"
+      ]
+    },
+    "sub": "Mesajla birlikte bir hediye bırakın. 25 Aralık'ta açılıyor.",
+    "none": "Henüz hediye yok",
+    "count": {
+      "fn": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "homeTitle": "Ağacınızı yapın ve arkadaşlarınızın onu hediyelerle doldurmasına izin verin.",
+    "homeSub1": "25 Aralık'ta açılıyorlar.",
+    "homeSub2": "Ücretsiz, hesaba gerek yok."
+  }
+}

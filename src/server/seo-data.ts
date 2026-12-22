@@ -6,10 +6,34 @@ import guideEs from "../../shared/guides/es.json";
 import guidePt from "../../shared/guides/pt.json";
 import guideFr from "../../shared/guides/fr.json";
 import guideDe from "../../shared/guides/de.json";
+import guideIt from "../../shared/guides/it.json";
+import guideJa from "../../shared/guides/ja.json";
+import guideZh from "../../shared/guides/zh.json";
+import guideKo from "../../shared/guides/ko.json";
+import guideHi from "../../shared/guides/hi.json";
+import guideRu from "../../shared/guides/ru.json";
+import guideTr from "../../shared/guides/tr.json";
+import guideVi from "../../shared/guides/vi.json";
+import guideId from "../../shared/guides/id.json";
 import { LOCALES, guideMarkdown, llmsTxt, robotsTxt, sitemapXml } from "../../shared/seo.mjs";
 import type { SeoLocale } from "../../shared/seo.mjs";
 
-const GUIDES: Record<string, unknown> = { en: guideEn, es: guideEs, pt: guidePt, fr: guideFr, de: guideDe };
+const GUIDES: Record<string, unknown> = {
+  en: guideEn,
+  es: guideEs,
+  pt: guidePt,
+  fr: guideFr,
+  de: guideDe,
+  it: guideIt,
+  ja: guideJa,
+  zh: guideZh,
+  ko: guideKo,
+  hi: guideHi,
+  ru: guideRu,
+  tr: guideTr,
+  vi: guideVi,
+  id: guideId,
+};
 
 export const SEO_DATA = structuredClone(seoJson) as any;
 for (const [locale, guide] of Object.entries(GUIDES)) {
