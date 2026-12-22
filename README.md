@@ -2,7 +2,7 @@
 
 # BeeWishes
 
-BeeWishes is a shared 3D Christmas tree. Decorate a tree, share one link, and friends can add wrapped presents with letters. The letters stay sealed until December 25, when the tree owner opens them. Guests only see the wrapped boxes.
+BeeWishes is a free, browser-based Christmas social gifting application that lets people create customizable 3D Christmas trees, invite friends to leave wrapped gifts and personal messages, and open those messages on Christmas Day. Guests only see the wrapped boxes until the tree owner opens them.
 
 ## What you can do
 

@@ -72,7 +72,9 @@ function upsertCanonical(href: string | null) {
 }
 
 function setAlternates(alternates: { hreflang: string; href: string }[]) {
-  document.head.querySelectorAll('link[data-seo-alt]').forEach((node) => node.remove());
+  // Replace server-rendered hreflang links too, so client-side navigation never
+  // leaves stale translations from the previous page in the document head.
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
   for (const alt of alternates) {
     const link = document.createElement('link');
     link.setAttribute('rel', 'alternate');
@@ -184,9 +186,9 @@ export function applyCodeSeo(locale: SeoLocale) {
   applySeoHead({
     title: c.title,
     description: c.description,
-    robots: INDEX,
+    robots: NOINDEX_FOLLOW,
     canonical,
-    alternates: alternatesFor(siteUrl, 'code'),
+    alternates: [],
     ogUrl: canonical,
     locale,
     jsonLd: jsonLdCode({ siteUrl, locale, data: SEO_DATA }),

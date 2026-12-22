@@ -7,7 +7,7 @@ import { parseRoute } from "../shared/seo.mjs";
  * only when `NEXT_RUNTIME === "nodejs"` so the Edge bundle never sees `node:http`.
  */
 
-const NEGOTIABLE_ROUTES = new Set(["home", "code", "guide", "tree", "pattern"]);
+const NEGOTIABLE_ROUTES = new Set(["home", "code", "guide", "tree", "pattern", "article"]);
 
 function isNegotiablePath(url: string | undefined): boolean {
   if (!url) return false;

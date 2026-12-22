@@ -39,12 +39,17 @@ const ROBOTS_INDEX: Metadata["robots"] = {
   },
 };
 
+const ROBOTS_NOINDEX_FOLLOW: Metadata["robots"] = {
+  index: false,
+  follow: true,
+};
+
 function pathFromSlug(slug?: string[]): string {
   if (!slug || slug.length === 0) return "/";
   return "/" + slug.join("/");
 }
 
-function languagesFor(base: string, page: "home" | "guide" | "code") {
+function languagesFor(base: string, page: "home" | "guide") {
   return Object.fromEntries(alternatesFor(base, page).map((a: any) => [a.hreflang, a.href]));
 }
 
@@ -104,8 +109,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     return {
       title: L.code.title,
       description: L.code.description,
-      alternates: { canonical, languages: languagesFor(base, "code") },
-      robots: ROBOTS_INDEX,
+      alternates: { canonical },
+      robots: ROBOTS_NOINDEX_FOLLOW,
       openGraph: {
         type: "website",
         siteName: SEO_DATA.site.name,

@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { TopBar } from '../components/TopBar';
 import { ContactButton, GitHubButton } from '../components/KofiButton';
 import { LegalLinks } from '../components/LegalLinks';
+import { ContentLinks } from '../components/ContentLinks';
 import { Link } from '../lib/router';
 import { useI18n } from '../lib/i18n';
 import { getSite } from '../lib/seo';
@@ -160,6 +161,7 @@ export function GuidePage() {
           <LegalLinks />
           <span className="guide-footer__note">{guide.footer.note}</span>
         </footer>
+        <ContentLinks className="guide-footer__content" />
       </article>
 
       <Suspense fallback={null}>

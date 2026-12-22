@@ -37,7 +37,8 @@ function isNegotiable(pathname: string): boolean {
     route.type === "code" ||
     route.type === "guide" ||
     route.type === "tree" ||
-    route.type === "pattern"
+    route.type === "pattern" ||
+    route.type === "article"
   );
 }
 

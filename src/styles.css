@@ -4907,6 +4907,33 @@ button.key-box:hover {
   color: var(--color-muted);
 }
 
+.content-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.content-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 3px;
+}
+
+.content-links a:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentColor;
+}
+
+.guide-footer__content {
+  justify-content: center;
+  text-align: center;
+}
+
 @media (max-width: 600px) {
   .guide-article {
     padding-top: calc(var(--topbar-h) + 32px);

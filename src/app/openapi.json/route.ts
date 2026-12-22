@@ -105,7 +105,7 @@ export function GET() {
       "/sitemap.xml": {
         get: {
           operationId: "getSitemap",
-          summary: "XML sitemap of localized pages and shared trees",
+          summary: "XML sitemap of indexable public pages",
           responses: {
             "200": {
               description: "Sitemap",

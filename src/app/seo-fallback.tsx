@@ -1,4 +1,5 @@
 import { LOCALE_PATHS, fillTemplate } from "../../shared/seo.mjs";
+import { ContentLinks } from "~/components/ContentLinks";
 import { SEO_DATA } from "~/server/seo-data";
 
 function pathsFor(locale: string) {
@@ -197,6 +198,7 @@ export function GuideFallback({ locale, guide }: { locale: string; guide: any })
           </a>
           <span className="guide-footer__note">{g.footer.note}</span>
         </footer>
+        <ContentLinks className="guide-footer__content" />
       </article>
     </main>
   );

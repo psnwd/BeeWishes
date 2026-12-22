@@ -1,6 +1,7 @@
 import "server-only";
 
 import { LOCALE_PATHS, fillTemplate, parseRoute } from "../../shared/seo.mjs";
+import { getContentPage } from "~/lib/contentPages";
 import { getTreeForSeo } from "./data";
 import { SEO_DATA, getSiteUrl, markdownFor } from "./seo-data";
 
@@ -131,6 +132,54 @@ async function treeDocument(id: string): Promise<string | null> {
   );
 }
 
+function contentPageDocument(slug: string): string | null {
+  const page = getContentPage(slug);
+  if (!page) return null;
+  const base = getSiteUrl();
+  const out: string[] = [];
+  out.push(`# ${page.h1}`, "", `> ${page.lede}`, "", page.summary, "");
+  for (const section of page.sections) {
+    out.push(`## ${section.heading}`, "");
+    for (const paragraph of section.paragraphs || []) out.push(paragraph, "");
+    if (section.steps) {
+      section.steps.forEach((step, i) => out.push(`${i + 1}. **${step.title}** ${step.text}`));
+      out.push("");
+    }
+    if (section.list) {
+      for (const item of section.list) out.push(`- ${item}`);
+      out.push("");
+    }
+    if (section.table) {
+      const headers = section.table.headers || [];
+      out.push(`| ${headers.join(" | ")} |`);
+      out.push(`| ${headers.map(() => "---").join(" | ")} |`);
+      for (const row of section.table.rows || []) out.push(`| ${row.join(" | ")} |`);
+      out.push("");
+    }
+    if (section.callout) out.push(`> **Note:** ${section.callout}`, "");
+    if (section.links) {
+      for (const link of section.links) out.push(`- [${link.label}](${base}${link.href})`);
+      out.push("");
+    }
+  }
+  if (page.faqs.length) {
+    out.push("## Frequently asked questions", "");
+    for (const faq of page.faqs) out.push(`### ${faq.q}`, "", faq.a, "");
+  }
+  out.push("## Ready to fill a tree?", "");
+  out.push(
+    "Create a free BeeWishes tree, share one link and let friends and family leave wrapped Christmas wishes that open on December 25.",
+    "",
+  );
+  out.push(`- [Make a free tree](${base}/)`);
+  out.push(`- [How BeeWishes works](${base}/how-it-works)`, "");
+  out.push(`Canonical: ${base}${page.path}`, "");
+  return withFrontmatter(
+    { title: page.title, description: page.description, image: ogImageUrl("en") },
+    out.join("\n"),
+  );
+}
+
 function notFoundDocument(kind: "page" | "tree"): MarkdownResult {
   const L = SEO_DATA.locales.en;
   const nf = L.notFound;
@@ -175,6 +224,11 @@ export async function markdownForPath(pathname: string): Promise<MarkdownResult>
     const body = await treeDocument(id);
     if (!body) return notFoundDocument("tree");
     return { status: 200, cacheSeconds: 60, body };
+  }
+  if (route.type === "article") {
+    const body = contentPageDocument(String(route.slug || ""));
+    if (!body) return notFoundDocument("page");
+    return { status: 200, cacheSeconds: 600, body };
   }
   return notFoundDocument("page");
 }

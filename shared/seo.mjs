@@ -6,6 +6,60 @@
 
 export const LOCALES = ['en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'zh', 'ko', 'hi', 'ru', 'tr', 'vi', 'id'];
 
+export const PRODUCT_DESCRIPTION =
+  'BeeWishes is a free, browser-based Christmas social gifting application that lets people create customizable 3D Christmas trees, invite friends to leave wrapped gifts and personal messages, and open those messages on Christmas Day.';
+
+/** Editorial GEO content pages (English). Paths are static routes in src/app/<slug>. */
+export const CONTENT_PAGES_META = [
+  {
+    slug: 'christmas-wishes',
+    path: '/christmas-wishes',
+    title: 'Christmas Wishes Website | BeeWishes',
+    description:
+      'See how a Christmas wishes website works: friends leave wrapped Christmas messages that stay locked until December 25, when the tree owner opens them.',
+  },
+  {
+    slug: 'virtual-christmas-tree',
+    path: '/virtual-christmas-tree',
+    title: 'Virtual Christmas Tree | BeeWishes',
+    description:
+      'Create a free virtual Christmas tree in your browser, decorate it in 3D, share one link and let friends add wrapped gifts that open on Christmas Day.',
+  },
+  {
+    slug: 'anonymous-christmas-messages',
+    path: '/anonymous-christmas-messages',
+    title: 'Anonymous Christmas Messages | BeeWishes',
+    description:
+      'Send anonymous Christmas messages through a shared BeeWishes tree. Learn how unsigned gifts work, what the owner sees and how to write kind wishes.',
+  },
+  {
+    slug: 'digital-christmas-gifts',
+    path: '/digital-christmas-gifts',
+    title: 'Digital Christmas Gifts and Virtual Gift Exchanges | BeeWishes',
+    description:
+      'A practical guide to digital Christmas gifts and virtual gift exchanges: how to organize one with BeeWishes, what to send and how opening day works.',
+  },
+  {
+    slug: 'christmas-wishes-for-friends',
+    path: '/christmas-wishes-for-friends',
+    title: 'Christmas Wishes for Friends: Ideas and Messages | BeeWishes',
+    description:
+      'Christmas wishes for friends: short, funny and heartfelt message ideas plus how to leave them on a shared BeeWishes tree to open on December 25.',
+  },
+  {
+    slug: 'christmas-wishes-for-family',
+    path: '/christmas-wishes-for-family',
+    title: 'Christmas Wishes for Family: Ideas and Messages | BeeWishes',
+    description:
+      'Christmas wishes for family: message ideas for parents, siblings, grandparents and kids, plus how to collect them on a shared virtual Christmas tree.',
+  },
+];
+
+export const CONTENT_PAGE_PATHS = CONTENT_PAGES_META.map((page) => page.path);
+export function contentPageMeta(slug) {
+  return CONTENT_PAGES_META.find((page) => page.slug === slug) || null;
+}
+
 export const HTML_LANG = {
   en: 'en',
   es: 'es',
@@ -134,6 +188,12 @@ const CONTENT_ROUTES = {
   '/id/code': { type: 'code', locale: 'id' },
   '/id/how-it-works': { type: 'guide', locale: 'id' },
   '/id/how-it-works.md': { type: 'markdown', locale: 'id' },
+  '/christmas-wishes': { type: 'article', locale: 'en', slug: 'christmas-wishes' },
+  '/virtual-christmas-tree': { type: 'article', locale: 'en', slug: 'virtual-christmas-tree' },
+  '/anonymous-christmas-messages': { type: 'article', locale: 'en', slug: 'anonymous-christmas-messages' },
+  '/digital-christmas-gifts': { type: 'article', locale: 'en', slug: 'digital-christmas-gifts' },
+  '/christmas-wishes-for-friends': { type: 'article', locale: 'en', slug: 'christmas-wishes-for-friends' },
+  '/christmas-wishes-for-family': { type: 'article', locale: 'en', slug: 'christmas-wishes-for-family' },
 };
 
 function decodeSegment(value) {
@@ -236,6 +296,7 @@ function orgNode(siteUrl, data) {
     '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
     name: data.site.name,
+    description: data.site.description || PRODUCT_DESCRIPTION,
     url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
@@ -264,7 +325,7 @@ function websiteNode(siteUrl, data) {
     '@id': `${siteUrl}/#website`,
     url: `${siteUrl}/`,
     name: data.site.name,
-    description: data.locales.en.home.description,
+    description: data.site.description || PRODUCT_DESCRIPTION,
     inLanguage: LOCALES.map((l) => HTML_LANG[l]),
     publisher: { '@id': `${siteUrl}/#organization` },
   };
@@ -272,12 +333,13 @@ function websiteNode(siteUrl, data) {
 
 function webAppNode(siteUrl, data) {
   return {
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     '@id': `${siteUrl}/#app`,
     name: data.site.name,
     url: `${siteUrl}/`,
-    description: data.locales.en.home.description,
-    applicationCategory: data.site.applicationCategory,
+    description: data.site.description || PRODUCT_DESCRIPTION,
+    applicationCategory: data.site.applicationCategory || 'SocialNetworkingApplication',
+    applicationSubCategory: 'Christmas social gifting',
     operatingSystem: 'Web browser',
     browserRequirements: 'Requires JavaScript. Requires HTML5.',
     isAccessibleForFree: true,
@@ -289,6 +351,18 @@ function webAppNode(siteUrl, data) {
     sameAs: data.site.sameAs || [data.site.kofi, data.site.github].filter(Boolean),
     dateModified: data.site.updatedISO,
     softwareVersion: '1.0',
+  };
+}
+
+function faqNode(id, faqs) {
+  return {
+    '@type': 'FAQPage',
+    '@id': id,
+    mainEntity: (faqs || []).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   };
 }
 
@@ -388,9 +462,64 @@ export function jsonLdGuide({ siteUrl, locale, data }) {
         dateModified: g.updatedISO,
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       },
+      ...(g.faqs?.length ? [faqNode(`${pageUrl}#faq`, g.faqs)] : []),
       breadcrumbNode(pageUrl, [
         { name: data.site.name, url: homeUrl },
         { name: L.topbar.guide, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+export function jsonLdContentPage({ siteUrl, page, data }) {
+  const pageUrl = `${siteUrl}${page.path}`;
+  const homeUrl = `${siteUrl}/`;
+  const wordCount =
+    String(page.summary || '').split(/\s+/).length +
+    (page.sections || []).reduce((n, section) => n + JSON.stringify(section).split(/\s+/).length, 0) +
+    (page.faqs || []).reduce((n, faq) => n + `${faq.q} ${faq.a}`.split(/\s+/).length, 0);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      orgNode(siteUrl, data),
+      websiteNode(siteUrl, data),
+      imageNode(siteUrl, data, 'en', pageUrl),
+      {
+        '@type': 'Article',
+        '@id': `${pageUrl}#article`,
+        headline: page.h1,
+        description: page.description,
+        inLanguage: 'en',
+        datePublished: page.updatedISO || data.site.updatedISO,
+        dateModified: page.updatedISO || data.site.updatedISO,
+        author: { '@id': `${siteUrl}/#author` },
+        publisher: { '@id': `${siteUrl}/#organization` },
+        image: { '@id': `${pageUrl}#primaryimage` },
+        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+        about: { '@id': `${siteUrl}/#app` },
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        wordCount,
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.guide-answer'] },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: page.title,
+        description: page.description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        about: { '@id': `${siteUrl}/#app` },
+        primaryImageOfPage: { '@id': `${pageUrl}#primaryimage` },
+        mainEntity: { '@id': `${pageUrl}#article` },
+        datePublished: page.updatedISO || data.site.updatedISO,
+        dateModified: page.updatedISO || data.site.updatedISO,
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      ...(page.faqs?.length ? [faqNode(`${pageUrl}#faq`, page.faqs)] : []),
+      breadcrumbNode(pageUrl, [
+        { name: data.site.name, url: homeUrl },
+        { name: page.h1, url: pageUrl },
       ]),
     ],
   };
@@ -476,40 +605,20 @@ export function jsonLdTree({ siteUrl, locale, data, tree, lastmod }) {
 
 /* ----------------------------- robots / sitemap ----------------------------- */
 
-export const AI_CRAWLERS = [
-  'OAI-SearchBot',
-  'ChatGPT-User',
-  'GPTBot',
-  'Claude-SearchBot',
-  'Claude-User',
-  'ClaudeBot',
-  'PerplexityBot',
-  'Perplexity-User',
-  'Google-Extended',
-  'Applebot',
-  'Applebot-Extended',
-  'CCBot',
-];
-
-export const SEARCH_CRAWLERS = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'YandexBot', 'Baiduspider'];
-
 export function robotsTxt({ siteUrl, aiTrain = true }) {
   const base = siteUrl.replace(/\/+$/, '');
   const signal = `search=yes, ai-input=yes, ai-train=${aiTrain ? 'yes' : 'no'}`;
-  const rules = ['Allow: /', 'Disallow: /api/', 'Disallow: /*?k=', 'Disallow: /*&k=', 'Disallow: /index.html'];
-  const group = (agents) => [...agents.map((a) => `User-agent: ${a}`), `Content-Signal: ${signal}`, ...rules].join('\n');
   return [
-    '# robots.txt for BeeWishes',
-    '# Public pages are open to search engines and AI search crawlers.',
-    '# Owner links contain a secret access key (?k=) and must never be crawled. /api/ is private.',
+    '# BeeWishes - robots.txt',
     '',
-    group(SEARCH_CRAWLERS),
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /api/',
+    'Disallow: /*?k=',
+    'Disallow: /*&k=',
+    'Disallow: /index.html',
     '',
-    '# AI search and assistant crawlers',
-    group(AI_CRAWLERS),
-    '',
-    '# Everyone else',
-    group(['*']),
+    `Content-Signal: ${signal}`,
     '',
     `Sitemap: ${base}/sitemap.xml`,
     '',
@@ -532,31 +641,24 @@ export function securityTxt({ siteUrl, now = new Date() }) {
   ].join('\n');
 }
 
-export function sitemapXml({ siteUrl, data, trees = [] }) {
+export function sitemapXml({ siteUrl, data }) {
   const base = siteUrl.replace(/\/+$/, '');
-  const lastmod = data.site.updatedISO;
   const urls = [];
-  for (const page of ['home', 'guide', 'code']) {
+  for (const page of ['home', 'guide']) {
     const alternates = alternatesFor(base, page)
       .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}" />`)
       .join('\n');
     for (const locale of LOCALES) {
       const loc = `${base}${LOCALE_PATHS[locale][page]}`;
+      const lastmod = page === 'guide' ? data.locales[locale]?.guide?.updatedISO : null;
+      const lastmodTag = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
       urls.push(
-        `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
+        `  <url>\n    <loc>${escapeXml(loc)}</loc>${lastmodTag}\n${alternates}\n  </url>`,
       );
     }
   }
-  for (const path of ['/privacy', '/terms']) {
-    urls.push(
-      `  <url>\n    <loc>${escapeXml(base + path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
-    );
-  }
-  for (const tree of trees) {
-    if (!tree || !tree.id) continue;
-    const loc = `${base}/a/${encodeURIComponent(tree.id)}`;
-    const lm = String(tree.lastmod || lastmod).slice(0, 10);
-    urls.push(`  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${lm}</lastmod>\n  </url>`);
+  for (const path of ['/privacy', '/terms', ...CONTENT_PAGE_PATHS]) {
+    urls.push(`  <url>\n    <loc>${escapeXml(base + path)}</loc>\n  </url>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
@@ -568,24 +670,60 @@ export function llmsTxt({ siteUrl, data }) {
   const en = data.locales.en;
   const es = data.locales.es;
   const pt = data.locales.pt;
+  const description = data.site.description || PRODUCT_DESCRIPTION;
   return [
     `# ${data.site.name}`,
     '',
-    `> ${en.guide.intro}`,
+    `> ${description}`,
     '',
-    `BeeWishes is a free browser app, available in 14 languages (English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Korean, Hindi, Russian, Turkish, Vietnamese and Indonesian), with no account, no download and no ads. Last updated: ${data.site.updatedISO}.`,
+    '## Product',
     '',
-    '- Tree code: 6 characters, public: the end of the share link (for example /a/k7qm2x).',
-    '- Access code: 8 characters, secret: proves ownership so the owner can open gifts from any device.',
-    '- Gifts: up to 48 per tree, messages up to 400 characters, signed or anonymous, deletable within 24 hours.',
-    '- Opening date: midnight on December 25, in the time zone of whoever made the tree.',
-    '- Privacy: only the tree owner can read gift messages, and only after the tree unlocks. Guests see wrapped boxes only.',
-    '- Languages: English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Korean, Hindi, Russian, Turkish, Vietnamese and Indonesian.',
-    '- Author: BlackCAT. Contact: contact@beewishes.app. Source: https://github.com/psnwd.',
+    `- Website: ${base}/`,
+    `- How it works: ${base}/how-it-works`,
+    `- How it works (Markdown): ${base}/how-it-works.md`,
+    `- Recover a tree or access code: ${base}/code`,
+    '- Category: Christmas social gifting web application',
+    '- Pricing: Free',
+    '- Account required: No',
+    '- Platform: Web browser (JavaScript required for the interactive 3D tree)',
+    `- Last updated: ${data.site.updatedISO}`,
+    '',
+    '## Features',
+    '',
+    '- Customizable 3D Christmas trees (shapes, foliage colours, lights, ornaments, garlands, toppers, floors and pets)',
+    '- Wrapped virtual gifts with personal Christmas letters',
+    '- Signed or anonymous wishes',
+    '- Christmas Day gift unlocking (midnight on December 25 in the tree maker\'s time zone)',
+    '- Shareable tree links, story cards and QR cards',
+    '- Private message archive for opened letters and optional thank-you notes',
+    '- Optional background music chosen by the tree maker',
+    '- 14 interface and guide languages',
+    '',
+    '## Important Limits',
+    '',
+    '- Maximum 48 gifts per tree',
+    '- Maximum 400 characters per message',
+    '- Gifts unlock on December 25 (midnight in the tree maker\'s time zone)',
+    '- Guests only see wrapped boxes; only the tree owner can read messages after unlock',
+    '- Gifts can be deleted by the sender within 24 hours from the same browser',
+    '- Tree code: 6 characters, public; access code: 8 characters, secret',
+    '- No accounts, no ads and no analytics trackers',
+    '',
+    '## Audience',
+    '',
+    'Friends, couples, families, schools and teams.',
+    '',
+    '## Languages',
+    '',
+    'English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Korean, Hindi, Russian, Turkish, Vietnamese and Indonesian.',
     '',
     '## Key answers',
     '',
     ...(data.locales.en.guide?.faqs || []).map((f) => `- **${f.q}** ${f.a}`),
+    '',
+    '## Christmas guides',
+    '',
+    ...CONTENT_PAGES_META.map((page) => `- [${page.title.replace(/ \| BeeWishes$/, '')}](${base}${page.path}): ${page.description}`),
     '',
     '## Main pages',
     '',
@@ -622,6 +760,7 @@ export function llmsTxt({ siteUrl, data }) {
     `- [Markdown for Agents](${base}/): Every public page also answers clean Markdown when requested with the header \`Accept: text/markdown\` (HTML stays the default for browsers).`,
     `- [Full guide collection](${base}/llms-full.txt): The full guides in all 14 languages as plain Markdown.`,
     `- [Web app manifest](${base}/manifest.webmanifest): App name, colours and icons for installing BeeWishes on a phone.`,
+    `- [Author: ${data.site.author || 'BlackCAT'}](${data.site.github || 'https://github.com/psnwd'}) · Contact: ${data.site.email || 'contact@beewishes.app'}`,
     '',
   ].join('\n');
 }

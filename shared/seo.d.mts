@@ -6,8 +6,16 @@ export const LOCALES: SeoLocale[];
 export const HTML_LANG: Record<SeoLocale, string>;
 export const OG_LOCALE: Record<SeoLocale, string>;
 export const LOCALE_PATHS: Record<SeoLocale, { home: string; code: string; guide: string }>;
-export const AI_CRAWLERS: string[];
-export const SEARCH_CRAWLERS: string[];
+export const PRODUCT_DESCRIPTION: string;
+export const CONTENT_PAGE_PATHS: string[];
+export interface ContentPageMeta {
+  slug: string;
+  path: string;
+  title: string;
+  description: string;
+}
+export const CONTENT_PAGES_META: ContentPageMeta[];
+export function contentPageMeta(slug: string): ContentPageMeta | null;
 
 export type ContentPage = 'home' | 'code' | 'guide';
 
@@ -19,6 +27,11 @@ export interface RouteRedirect {
 export interface RouteContent {
   type: 'home' | 'code' | 'guide' | 'markdown';
   locale: SeoLocale;
+}
+export interface RouteArticle {
+  type: 'article';
+  locale: 'en';
+  slug: string;
 }
 export interface RouteTree {
   type: 'tree';
@@ -34,7 +47,7 @@ export interface RouteNotFound {
   type: 'notfound';
   locale?: null;
 }
-export type AppRouteInfo = RouteRedirect | RouteContent | RouteTree | RoutePattern | RouteNotFound;
+export type AppRouteInfo = RouteRedirect | RouteContent | RouteArticle | RouteTree | RoutePattern | RouteNotFound;
 
 export function parseRoute(pathname: string): AppRouteInfo;
 export function localeFromPath(pathname: string): SeoLocale | null;
@@ -59,10 +72,25 @@ export function jsonLdHome(opts: JsonLdOptions): Record<string, unknown>;
 export function jsonLdGuide(opts: JsonLdOptions): Record<string, unknown>;
 export function jsonLdCode(opts: JsonLdOptions): Record<string, unknown>;
 export function jsonLdTree(opts: JsonLdTreeOptions): Record<string, unknown>;
+export function jsonLdContentPage(opts: {
+  siteUrl: string;
+  page: {
+    slug: string;
+    path: string;
+    title: string;
+    description: string;
+    h1: string;
+    summary: string;
+    sections: unknown[];
+    faqs?: { q: string; a: string }[];
+    updatedISO?: string;
+  };
+  data: SeoData;
+}): Record<string, unknown>;
 
 export function robotsTxt(opts: { siteUrl: string; aiTrain?: boolean }): string;
 export function securityTxt(opts: { siteUrl: string; now?: Date }): string;
-export function sitemapXml(opts: { siteUrl: string; data: SeoData; trees?: { id: string; lastmod?: string }[] }): string;
+export function sitemapXml(opts: { siteUrl: string; data: SeoData }): string;
 export function llmsTxt(opts: { siteUrl: string; data: SeoData }): string;
 export function guideMarkdown(opts: { siteUrl: string; locale: SeoLocale; data: SeoData }): string;
 
@@ -70,6 +98,7 @@ export function guideMarkdown(opts: { siteUrl: string; locale: SeoLocale; data: 
 export interface SeoData {
   site: {
     name: string;
+    description?: string;
     defaultUrl: string;
     author: string;
     kofi: string;

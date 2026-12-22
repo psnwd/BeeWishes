@@ -66,6 +66,6 @@ export function markdownFor(locale: string): string {
   return guideMarkdown({ siteUrl: getSiteUrl(), locale: (LOCALES.includes(locale as SeoLocale) ? locale : "en") as SeoLocale, data: SEO_DATA });
 }
 
-export function sitemapText(trees: { id: string; lastmod?: string }[]): string {
-  return sitemapXml({ siteUrl: getSiteUrl(), data: SEO_DATA, trees });
+export function sitemapText(): string {
+  return sitemapXml({ siteUrl: getSiteUrl(), data: SEO_DATA });
 }

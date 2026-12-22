@@ -546,25 +546,3 @@ export async function getMusicTracksByIds(ids: string[]): Promise<MusicTrackReco
     .where(and(eq(musicTracks.active, true), inArray(musicTracks.id, wanted)));
   return rows.map(mapMusicRow);
 }
-
-export async function getSitemapTrees(limit = 49000): Promise<{ id: string; lastmod: string }[]> {
-  const result = await db.execute<{ id: string; owner_name_enc: Buffer | Uint8Array | null; lastmod: Date | string }>(sql`
-    SELECT t.id, t.owner_name_enc, GREATEST(t.updated_at, COALESCE(MAX(g.created_at), t.updated_at)) AS lastmod
-    FROM trees t
-    LEFT JOIN gifts g ON g.tree_id = t.id
-    GROUP BY t.id
-    ORDER BY t.created_at DESC
-    LIMIT ${limit}
-  `);
-  const out: { id: string; lastmod: string }[] = [];
-  for (const row of Array.from(result as unknown as Array<{ id: string; owner_name_enc: Buffer | Uint8Array | null; lastmod: Date | string }>)) {
-    // Only list trees that can actually render (valid owner-name ciphertext).
-    try {
-      if (decryptText(row.owner_name_enc, treeAad(row.id)) === null) continue;
-    } catch {
-      continue;
-    }
-    out.push({ id: row.id, lastmod: iso(row.lastmod) });
-  }
-  return out;
-}

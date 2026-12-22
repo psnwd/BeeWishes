@@ -1,6 +1,7 @@
 {
   "site": {
     "name": "BeeWishes",
+    "description": "BeeWishes is a free, browser-based Christmas social gifting application that lets people create customizable 3D Christmas trees, invite friends to leave wrapped gifts and personal messages, and open those messages on Christmas Day.",
     "defaultUrl": "https://beewishes.app",
     "author": "BlackCAT",
     "email": "contact@beewishes.app",
@@ -38,7 +39,7 @@
       "vi": "BeeWishes: hình minh họa bằng giấy về cây thông Noel với những món quà được gói sẵn và dòng chữ: Bạn bè của bạn lấp đầy cây thông Noel.",
       "id": "BeeWishes: ilustrasi pohon Natal bergaya kertas dengan kado yang dibungkus dan tulisan: Temanmu memenuhi pohon itu."
     },
-    "applicationCategory": "LifestyleApplication",
+    "applicationCategory": "SocialNetworkingApplication",
     "featureList": [
       "Shareable 3D Christmas tree in the browser",
       "Friends leave wrapped gifts with private messages",
@@ -48,7 +49,8 @@
       "Tree music: choose songs that play while friends visit the tree",
       "Thank-you notes and downloadable cards after a gift is opened",
       "Story card with QR code, calendar reminder and installable web app",
-      "English, Spanish, Portuguese, French and German"
+      "Available in 14 languages: English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Korean, Hindi, Russian, Turkish, Vietnamese and Indonesian",
+      "No account required; free to use"
     ],
     "github": "https://github.com/psnwd",
     "sameAs": [
