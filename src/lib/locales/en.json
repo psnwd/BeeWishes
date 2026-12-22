@@ -1,0 +1,840 @@
+{
+ "meta": {
+  "title": "BeeWishes: a tree your friends fill with gifts",
+  "description": "Make your tree, share the link and let your friends leave you gifts with messages. They open on December 25.",
+  "treeTitle": {
+   "fn": [
+    "1's tree",
+    "3's tree",
+    "5's tree"
+   ]
+  },
+  "treeDescription": {
+   "fn": [
+    "Leave 1 a gift with a message. It opens on December 25.",
+    "Leave 3 a gift with a message. It opens on December 25.",
+    "Leave 5 a gift with a message. It opens on December 25."
+   ]
+  },
+  "notFound": "Tree not found"
+ },
+ "common": {
+  "home": "BeeWishes, home",
+  "soundOn": "Turn sound on",
+  "soundOff": "Mute",
+  "close": "Close",
+  "languageLabel": "Language"
+ },
+ "home": {
+  "headline": "Let your friends fill your tree.",
+  "lede": "They leave you gifts with a message inside. You open them on December 25.",
+  "nameLabel": "Your name",
+  "namePlaceholder": "Lucy",
+  "create": "Make my tree",
+  "creating": "Making…",
+  "fine": "Free, no account needed.",
+  "haveTree": "Already have a tree?",
+  "enterCode": "Open it with your code",
+  "mine": "See my tree",
+  "mineOther": "Another tree",
+  "mineOf": {
+   "fn": [
+    "1's tree",
+    "3's tree",
+    "5's tree"
+   ]
+  },
+  "mineGifts": {
+   "fn": [
+    "1 gift",
+    "3 gifts",
+    "5 gifts"
+   ]
+  },
+  "createAnother": "Make another tree",
+  "color": "Color",
+  "topper": "Topper"
+ },
+ "enter": {
+  "title": "Open your tree",
+  "subtitle": "Paste your tree's link, or type its codes.",
+  "treeCode": "Tree code",
+  "treePlaceholder": "k7qm2x",
+  "treeCodeHint": "The 6 letters and numbers at the end of your link.",
+  "whereLink": "What's my link?",
+  "linkHelp": {
+   "is": "It's the link you sent so people could leave you gifts.",
+   "steps": [
+    "Find it in your WhatsApp chat, or wherever you shared it.",
+    "Copy it and paste the whole link here, or type just the 6 characters at the end."
+   ],
+   "lost": "Can't find it? Ask someone you sent it to."
+  },
+  "accessCode": "Access code",
+  "optional": "Only if it's yours",
+  "accessCodeHint": "8 letters and numbers, like ABCD-EFGH. We gave it to you when you made your tree, and it's secret. Without it you visit as a guest.",
+  "go": "See the tree",
+  "goOwner": "Open my tree",
+  "checking": "Looking for your tree…",
+  "needCode": "Type the tree code or paste its link.",
+  "badTree": "That doesn't look like a tree code. It's the letters at the end of the link, like k7qm2x.",
+  "movedAccess": "That's your access code, not the tree code: we moved it to its place. Now type the tree code (6 letters and numbers, at the end of the link).",
+  "accessInTree": "You typed an access code where the tree code goes. The tree code has 6 letters and numbers and is at the end of the link, like k7qm2x.",
+  "swapped": "The codes were swapped: we put them in their place.",
+  "treeLength": {
+   "fn": [
+    "The tree code has 6 letters and numbers, and you typed 1. Check that it's complete.",
+    "The tree code has 6 letters and numbers, and you typed 3. Check that it's complete.",
+    "The tree code has 6 letters and numbers, and you typed 5. Check that it's complete."
+   ]
+  },
+  "keyLength": {
+   "fn": [
+    "The access code has 8 letters and numbers (like ABCD-EFGH), and you typed 1. Check that it's complete.",
+    "The access code has 8 letters and numbers (like ABCD-EFGH), and you typed 3. Check that it's complete.",
+    "The access code has 8 letters and numbers (like ABCD-EFGH), and you typed 5. Check that it's complete."
+   ]
+  },
+  "treeChars": "The tree code has no 0, 1, o, i or l. Check that letter: it may be a similar one.",
+  "keyChars": "The access code has no 0, 1, O or I. Check that letter: it may be a similar one.",
+  "notFound": {
+   "fn": [
+    "There's no tree with the code 1. Check it letter by letter, or paste the link you shared with your friends.",
+    "There's no tree with the code 3. Check it letter by letter, or paste the link you shared with your friends.",
+    "There's no tree with the code 5. Check it letter by letter, or paste the link you shared with your friends."
+   ]
+  },
+  "wrongKey": "That access code isn't for this tree. Check that both codes are from the same tree.",
+  "asGuest": "Visit as a guest",
+  "lost": "Lost your access code?"
+ },
+ "recover": {
+  "metaTitle": "Recover your access code | BeeWishes",
+  "title": "Your access code",
+  "lede": "It's saved in the browser where you made your tree: Instagram's, TikTok's, Safari or Chrome. If that was here, it shows up below.",
+  "checking": "Looking for your trees in this browser…",
+  "found": {
+   "fn": [
+    "We found your tree in this browser.",
+    "We found 3 trees in this browser.",
+    "We found 5 trees in this browser."
+   ]
+  },
+  "treeOf": {
+   "fn": [
+    "1's tree",
+    "3's tree",
+    "5's tree"
+   ]
+  },
+  "made": {
+   "fn": [
+    "Made on 1",
+    "Made on 3",
+    "Made on 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "1 gift",
+    "3 gifts",
+    "5 gifts"
+   ]
+  },
+  "keep": "Save your code now: take a screenshot or copy it to your notes.",
+  "notMine": "See a tree that isn't yours? That happens when you open someone else's private link (the one with their access code): it gets saved here too.",
+  "copy": "Copy code",
+  "copied": "Copied",
+  "open": "Go to my tree",
+  "noneTitle": "There's no tree of yours in this browser",
+  "noneInApp": {
+   "fn": [
+    "You're inside 1. If you made your tree in another app, your code is there. Do this on the phone where you made it:",
+    "You're inside 3. If you made your tree in another app, your code is there. Do this on the phone where you made it:",
+    "You're inside 5. If you made your tree in another app, your code is there. Do this on the phone where you made it:"
+   ]
+  },
+  "noneOut": "Your code is in the app where you made your tree. Do this on the phone where you made it:",
+  "steps": [
+   "Copy this link.",
+   "Open it inside the app where you made your tree:"
+  ],
+  "where": [
+   "Instagram: send it to yourself in an Instagram message and tap it there.",
+   "TikTok: paste it in a TikTok message and tap it there.",
+   "Safari or Chrome: paste it in the address bar."
+  ],
+  "copyLink": "Copy this link",
+  "linkCopied": "Link copied",
+  "elsewhereTitle": "Other places it might be",
+  "elsewhere": "In your photos: the \"beewishes-my-code\" image or a screenshot. And in your email, if you sent it to yourself (\"My BeeWishes code\").",
+  "noWay": "If it isn't in any of those places, **there's no way to get it back**. For safety, the code is never sent by message: whoever has it can open your gifts.",
+  "codesTitle": "What is each code?",
+  "treeCodeWhat": "Tree code",
+  "treeCodeIs": "It's public. It goes at the end of the link you share so people can leave you gifts.",
+  "accessCodeWhat": "Access code",
+  "accessCodeIs": "It's secret: only you have it. With it you enter as the owner and open your gifts on the 25th.",
+  "back": "Back to home"
+ },
+ "tree": {
+  "title": {
+   "fn": [
+    "1's tree",
+    "3's tree",
+    "5's tree"
+   ]
+  },
+  "created": {
+   "fn": [
+    "Made on 1",
+    "Made on 3",
+    "Made on 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "visible": {
+   "fn": [
+    " (1 shown)",
+    " (3 shown)",
+    " (5 shown)"
+   ]
+  },
+  "firstGift": "Be the first to leave something.",
+  "opensIn": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "canOpen": "You can open them now.",
+  "openedAll": {
+   "fn": [
+    "You opened your gift.",
+    "You opened all 3 gifts.",
+    "You opened all 5 gifts."
+   ]
+  },
+  "shareToGet": "Share your tree so people can leave you gifts.",
+  "shareFirst": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "christmas": "It's Christmas.",
+  "leaveGift": "Leave a gift",
+  "createYours": "Make yours",
+  "share": "Share my tree",
+  "shareShort": "Share",
+  "openNext": "Open the next one",
+  "myCode": "My access code",
+  "customize": "Customize tree",
+  "colors": "Customize tree",
+  "shareText": "Leave me a gift on my tree, I'll open it on the 25th.",
+  "linkCopied": "Link copied. Paste it anywhere.",
+  "yourGift": "Your gift",
+  "from": {
+   "fn": [
+    "From 1",
+    "From 3",
+    "From 5"
+   ]
+  },
+  "giftLanded": {
+   "fn": [
+    "Your gift is under 1's tree. They'll open it on the 25th.",
+    "Your gift is under 3's tree. They'll open it on the 25th.",
+    "Your gift is under 5's tree. They'll open it on the 25th."
+   ]
+  },
+  "opensOn25": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "listLabel": "Gifts under the tree",
+  "openGiftOf": {
+   "fn": [
+    "Open 1's gift",
+    "Open 3's gift",
+    "Open 5's gift"
+   ]
+  },
+  "giftOf": {
+   "fn": [
+    "Gift from 1",
+    "Gift from 3",
+    "Gift from 5"
+   ]
+  },
+  "aGift": "A gift"
+ },
+ "shareSheet": {
+  "title": "Share your tree",
+  "hint": "Anyone with this link can leave you a gift. Only you open them.",
+  "copy": "Copy link",
+  "copied": "Copied",
+  "send": "Send link",
+  "storyTitle": "For your status or story",
+  "storyHint": "Your link is written on the image. On WhatsApp it also goes under the photo.",
+  "storyStatus": "WhatsApp status",
+  "storyInstagram": "Instagram story",
+  "storySave": "Download image",
+  "storyView": "See image",
+  "shotTitle": "Take a screenshot",
+  "shotHint": "Post it to your status or story. Your link is already copied.",
+  "igTitle": "Add your link to your story",
+  "igSteps": [
+   "Tap “Share image”, choose Instagram, then “Stories”.",
+   "In your story, tap the sticker icon and choose “Link”.",
+   "Paste your link (it’s already copied) and place it over the dotted outline."
+  ],
+  "igGo": "Share image"
+ },
+ "story": {
+  "days": {
+   "fn": [
+    "1 day to go",
+    "3 days to go",
+    "5 days to go"
+   ]
+  },
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "when": {
+   "fn": [
+    "It's Christmas.",
+    "It's Christmas.",
+    "It's Christmas."
+   ]
+  },
+  "ask": "Leave me one here:",
+  "file": "beewishes-story.jpg",
+  "downloaded": "Image saved and link copied. Paste the link when you post it to your status or story.",
+  "failed": "Couldn't make the image. Try again."
+ },
+ "note": {
+  "title": "Save your access code",
+  "body": "With these two codes you can open your tree from any phone and open your gifts on the 25th. If you lose the access code, **there's no way to get it back**.",
+  "treeLink": "This one you can share: it's the end of your tree's link:",
+  "secret": "Secret: don't share it with anyone",
+  "inApp": {
+   "fn": [
+    "You're inside 1: your tree is saved only here. If you later open beewishes.app in Safari or Chrome, you'll need this code.",
+    "You're inside 3: your tree is saved only here. If you later open beewishes.app in Safari or Chrome, you'll need this code.",
+    "You're inside 5: your tree is saved only here. If you later open beewishes.app in Safari or Chrome, you'll need this code."
+   ]
+  },
+  "sure": "Are you sure you saved it? Without this code you can't open your gifts on the 25th, and **there's no way to get it back**.",
+  "sureYes": "Yes, I saved it",
+  "back": "Back to the card",
+  "save": "Save as image",
+  "saveHint": "It stays on your phone like a photo. It's private: don't post it to your status or stories.",
+  "saved": "Image saved",
+  "copy": "Copy access code",
+  "copied": "Copied",
+  "done": "I saved it",
+  "shot": "Take a screenshot of this card so it's in your photos. It's private: don't post it to your status or stories.",
+  "shotDone": "I took the screenshot",
+  "card": {
+   "badge": "Private",
+   "link": "Your tree's link",
+   "use": "With this code you can open your tree from any phone and open your gifts on the 25th.",
+   "warning": "Don't post it to your status or send it to anyone.",
+   "file": "beewishes-my-code.jpg"
+  }
+ },
+ "look": {
+  "title": "Your tree",
+  "hint": "Each change shows on the tree right away.",
+  "error": "Couldn't save. Try again.",
+  "color": "Glaze",
+  "topper": "Topper",
+  "save": "Save",
+  "saving": "Saving…",
+  "saved": "Done, your tree changed.",
+  "colors": {
+   "pino": "Pine",
+   "salvia": "Sage",
+   "tinta": "Ink blue",
+   "lacre": "Sealing red",
+   "marfil": "Ivory",
+   "morado": "Plum",
+   "rosado": "Pink",
+   "cian": "Teal",
+   "lavanda": "Lavender",
+   "esmeralda": "Emerald",
+   "nevado": "Snow",
+   "champan": "Champagne",
+   "hielo": "Ice",
+   "carbon": "Charcoal",
+   "plata": "Silver"
+  },
+  "toppers": {
+   "rombo": "Diamond",
+   "estrella": "Star",
+   "corazon": "Heart",
+   "luna": "Moon",
+   "flor": "Flower"
+  },
+  "lights": "Lights",
+  "lightsOpts": {
+   "calidas": "Warm",
+   "colores": "Colorful",
+   "ninguna": "No lights"
+  },
+  "ornaments": "Ornaments",
+  "ornamentsOpts": {
+   "cristal": "Glass",
+   "antiguas": "Vintage",
+   "ceramica": "Ceramic",
+   "bastones": "Candy canes",
+   "galletas": "Gingerbread",
+   "ninguna": "No ornaments"
+  },
+  "floor": "Floor",
+  "floorOpts": {
+   "yeso": "Plaster",
+   "madera": "Wood",
+   "hierba": "Grass",
+   "nieve": "Snow",
+   "faldon": "Tree skirt"
+  }
+ },
+ "sheet": {
+  "titleBox": {
+   "fn": [
+    "A gift for 1",
+    "A gift for 3",
+    "A gift for 5"
+   ]
+  },
+  "stepBox": "Choose the box",
+  "titleMessage": "Your message",
+  "shape": "Shape",
+  "material": "Material",
+  "color": "Color",
+  "ribbon": "Ribbon",
+  "next": "Next: your message",
+  "back": "Change the box",
+  "yourName": "Your name",
+  "namePlaceholder": "So they know who it's from",
+  "yourMessage": "Your message",
+  "messagePlaceholder": {
+   "fn": [
+    "Whatever you want to tell 1",
+    "Whatever you want to tell 3",
+    "Whatever you want to tell 5"
+   ]
+  },
+  "hint": {
+   "fn": [
+    "Only 1 will read it, on December 25.",
+    "Only 3 will read it, on December 25.",
+    "Only 5 will read it, on December 25."
+   ]
+  },
+  "submit": "Leave it under the tree",
+  "submitting": "Leaving your gift…",
+  "needName": "Sign your gift with your name.",
+  "needMessage": {
+   "fn": [
+    "Write a message: it's what 1 opens on the 25th.",
+    "Write a message: it's what 3 opens on the 25th.",
+    "Write a message: it's what 5 opens on the 25th."
+   ]
+  },
+  "checking": "Checking…",
+  "captchaTap": "Tap the box below to confirm you're not a robot. Your gift sends right after.",
+  "captchaSlow": "This is taking a moment. Your message is still here and sends as soon as it's done.",
+  "captchaBlocked": "This browser won't let us run the check. Open the link in Chrome or Safari and leave your gift there.",
+  "offline": "You're offline. Your message is still here; try again.",
+  "failed": "We couldn't leave your gift. Try again."
+ },
+ "gift": {
+  "shapes": {
+   "cubo": "Cube",
+   "alta": "Tall",
+   "sobre": "Envelope",
+   "sombrerera": "Round box",
+   "petardo": "Cracker",
+   "bolsa": "Gift bag",
+   "plana": "Flat"
+  },
+  "materials": {
+   "terciopelo": "Velvet",
+   "ceramica": "Lacquer",
+   "laton": "Foil",
+   "kraft": "Kraft",
+   "madera": "Wood",
+   "punto": "Knit",
+   "botanico": "Botanical",
+   "marmol": "Marbled",
+   "holografico": "Holographic",
+   "estampado": "Polka dots",
+   "rayas": "Stripes",
+   "escoces": "Tartan",
+   "copos": "Snowflakes",
+   "vidrio": "Glass"
+  },
+  "notes": {
+   "terciopelo": "soft nap",
+   "ceramica": "high gloss",
+   "laton": "mirror shine",
+   "kraft": "laid paper",
+   "madera": "carved grain",
+   "punto": "wool stitch",
+   "botanico": "pressed sprigs",
+   "marmol": "swirled ink",
+   "holografico": "iridescent",
+   "estampado": "classic",
+   "rayas": "candy cane",
+   "escoces": "plaid",
+   "copos": "wintry",
+   "vidrio": "blown"
+  },
+  "colors": {
+   "pino": "Pine",
+   "lacre": "Sealing red",
+   "marfil": "Ivory",
+   "tinta": "Ink blue",
+   "ciruela": "Plum",
+   "mostaza": "Mustard",
+   "salvia": "Sage",
+   "carbon": "Charcoal",
+   "morado": "Purple",
+   "rosado": "Pink",
+   "cian": "Teal",
+   "lavanda": "Lavender",
+   "rojo": "Red",
+   "terracota": "Terracotta",
+   "esmeralda": "Emerald",
+   "celeste": "Sky blue"
+  },
+  "ribbons": {
+   "laton": "Brass",
+   "plata": "Silver",
+   "marfil": "Ivory",
+   "rosado": "Pink",
+   "lacre": "Sealing red",
+   "pino": "Pine",
+   "carbon": "Charcoal"
+  },
+  "describe": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "letter": {
+  "from": {
+   "fn": [
+    "From 1",
+    "From 3",
+    "From 5"
+   ]
+  },
+  "left": {
+   "fn": [
+    "Left on 1.",
+    "Left on 3.",
+    "Left on 5."
+   ]
+  },
+  "back": "Back to the tree",
+  "share": "Share",
+  "withName": "Show who sent it",
+  "season": {
+   "fn": [
+    "Christmas 1",
+    "Christmas 3",
+    "Christmas 5"
+   ]
+  },
+  "file": "beewishes-gift.jpg",
+  "saved": "Image saved.",
+  "next": "Next gift",
+  "progress": {
+   "fn": [
+    "1 of gift",
+    "3 of gift",
+    "5 of gift"
+   ]
+  }
+ },
+ "letters": {
+  "open": {
+   "fn": [
+    "My letters (1)",
+    "My letters (3)",
+    "My letters (5)"
+   ]
+  },
+  "readAll": "Read them all",
+  "title": "My letters",
+  "body": {
+   "fn": [
+    "The one you opened. Tap it to read it again.",
+    "The 3 you opened. Tap one to read it again.",
+    "The 5 you opened. Tap one to read it again."
+   ]
+  },
+  "search": "Search by name",
+  "none": "No letters from anyone with that name.",
+  "anonymous": "No name"
+ },
+ "create": {
+  "title": "Make your tree",
+  "subtitle": "Choose how it looks. You can change it any time.",
+  "failed": "We couldn't make your tree. Check your connection and try again.",
+  "captchaTap": "Tap the box below to confirm you're not a robot. Your tree is made right after.",
+  "captchaSlow": "This is taking a moment. Your tree is made as soon as it's done.",
+  "captchaBlocked": "This browser won't let us run the check. Open beewishes.app in Chrome or Safari and make your tree there.",
+  "inApp": {
+   "fn": [
+    "You're inside 1. Your tree will only know it's yours here: open it again from 1, or keep your access code safe.",
+    "You're inside 3. Your tree will only know it's yours here: open it again from 3, or keep your access code safe.",
+    "You're inside 5. Your tree will only know it's yours here: open it again from 5, or keep your access code safe."
+   ]
+  }
+ },
+ "coffee": {
+  "ask": "Enjoying BeeWishes?",
+  "cta": "Support me with a donation",
+  "giftsTitle": "BeeWishes is free, and I make it on my own",
+  "giftsBody": "If your tree made you smile, your support helps BeeWishes keep going.",
+  "sentTitle": "Thanks for leaving a gift",
+  "sentBody": "I make BeeWishes on my own, with no ads. I need your help to make it a success this Christmas.",
+  "xmasTitle": "Did you enjoy opening your gifts?",
+  "xmasBody": "I made BeeWishes myself, with no ads. A donation helps me bring it back next December.",
+  "later": "Not now"
+ },
+ "social": {
+  "madeBy": "Made by Francis"
+ },
+ "help": {
+  "open": "Help",
+  "title": "How it works",
+  "subtitle": "What people ask us most.",
+  "filters": {
+   "all": "All",
+   "gifts": "Gifts",
+   "tree": "My tree",
+   "access": "My code"
+  },
+  "qs": {
+   "nogift": {
+    "q": "What if I can't leave a gift?",
+    "a": {
+     "intro": "If it says “This browser won't let us run the check” or nothing happens when you send it:",
+     "steps": [
+      "Turn off your VPN or ad blocker.",
+      "Try mobile data instead of wifi.",
+      "Open the link in Safari or Chrome."
+     ],
+     "note": "If it says the tree has no more room, it reached the gift limit."
+    }
+   },
+   "what": {
+    "q": "What is BeeWishes?",
+    "a": "A Christmas tree where your friends and family leave you gifts with a message inside. You open them on December 25."
+   },
+   "share": {
+    "q": "How do people leave me gifts?",
+    "a": {
+     "steps": [
+      "Tap “Share my tree”.",
+      "Send your link on WhatsApp or anywhere you like.",
+      "Or tap “WhatsApp status” or “Instagram story” to post your tree’s image with the link."
+     ],
+     "note": "Anyone who opens your link can leave you a gift."
+    }
+   },
+   "why": {
+    "q": "Why do I have to share it?",
+    "a": "Because other people leave the gifts, and they can only get in with your link. If nobody has it, the tree stays empty."
+   },
+   "leave": {
+    "q": "How do I leave a gift?",
+    "a": {
+     "steps": [
+      "Tap “Leave a gift”.",
+      "Choose the box.",
+      "Write your message and sign it with your name."
+     ],
+     "note": "Only the tree’s owner opens it, on the 25th."
+    }
+   },
+   "private": {
+    "q": "Who can read the messages?",
+    "a": {
+     "intro": "Only the tree's owner, and only from December 25.",
+     "points": [
+      "Visitors see the boxes, but not who left them or what they say.",
+      "When you leave a gift, the message and signature are checked by a filter that detects hurtful messages."
+     ]
+    }
+   },
+   "when": {
+    "q": "When do the gifts open?",
+    "a": {
+     "intro": "At midnight on December 25, in the time zone of whoever made the tree.",
+     "note": "Before that, they see how many gifts there are and who they're from, but can't open them."
+    }
+   },
+   "code": {
+    "q": "What's the access code for?",
+    "a": {
+     "intro": "It proves the tree is yours: with it you open your gifts from any phone.",
+     "points": [
+      "You see it when you make the tree and under “My access code”.",
+      "Keep it safe: without it you can't open your gifts from another phone, and if you lose it **there's no way to get it back**."
+     ]
+    }
+   },
+   "back": {
+    "q": "How do I get back to my tree?",
+    "a": {
+     "intro": "On the phone where you made it, open your tree’s link: it already knows you. On another phone:",
+     "steps": [
+      "Go to beewishes.app.",
+      "Tap “Open it with your code”.",
+      "Type the tree code and your access code."
+     ]
+    }
+   },
+   "undo": {
+    "q": "Can I delete a gift I left?",
+    "a": {
+     "intro": "Yes, for 24 hours after you leave it:",
+     "steps": [
+      "Open that tree on the same phone and in the same app where you left it. If it was inside Instagram or TikTok, open it from there, not from Safari or Chrome.",
+      "Tap “Delete my gift”, below “Make yours”."
+     ],
+     "note": "If you open it in another app, another browser or a private tab, the option doesn’t show up. After 24 hours it can’t be deleted anymore."
+    }
+   },
+   "lost": {
+    "q": "I lost my access code",
+    "a": {
+     "intro": "Try this in order:",
+     "steps": [
+      "Open your tree’s link on the same phone and in the same app where you made it. If it was inside Instagram or TikTok, open it from there, not from Safari or Chrome.",
+      "If it knows you, tap “My access code” and it’s there.",
+      "If not, look in your photos (the image or screenshot) or in any email you sent yourself."
+     ],
+     "note": "Keep it safe once you find it: if it isn’t in any of those places, **there’s no way to get it back**."
+    }
+   },
+   "look": {
+    "q": "Can I change how my tree looks?",
+    "a": "Yes. Tap “Customize tree” next to the tree to change the glaze, the topper, the lights, the ornaments and the floor."
+   },
+   "limit": {
+    "q": "How many gifts can a tree hold?",
+    "a": {
+     "intro": "Each tree has a maximum number of gifts, and it's quite high. Once it's reached, no more can be added.",
+     "note": "Only about 11 boxes show under the tree, but that's just the drawing: every gift counts and you open them on December 25."
+    }
+   },
+   "rename": {
+    "q": "Can I change my tree's name?",
+    "a": {
+     "intro": "No, the name can't be changed once the tree is created.",
+     "points": [
+      "If you want another one, make a new tree (it's free).",
+      "The gifts you already got stay on the old tree."
+     ]
+    }
+   },
+   "free": {
+    "q": "Does it cost anything? Do I need an account?",
+    "a": "No. It's free and you don't need to make an account."
+   }
+  }
+ },
+ "undo": {
+  "open": "Delete my gift",
+  "title": "Delete your gift",
+  "body": {
+   "fn": [
+    "If you picked the wrong tree, you can take it back. 1 won't see it anymore. You can do this up to 24 hours after leaving it.",
+    "If you picked the wrong tree, you can take it back. 3 won't see it anymore. You can do this up to 24 hours after leaving it.",
+    "If you picked the wrong tree, you can take it back. 5 won't see it anymore. You can do this up to 24 hours after leaving it."
+   ]
+  },
+  "signed": {
+   "fn": [
+    "Signed as 1, at gift",
+    "Signed as 3, at gift",
+    "Signed as 5, at gift"
+   ]
+  },
+  "delete": "Delete",
+  "deleting": "Deleting…",
+  "done": "You deleted your gift."
+ },
+ "errors": {
+  "tooFast": "You're going too fast. Wait a minute and try again.",
+  "needName": "Type your name to put it on the tree.",
+  "giftsTooFast": "You left several gifts in a row. Wait a minute.",
+  "giftsHourLimit": "You've left 5 gifts on this tree in the last hour. Come back later to leave another.",
+  "treeBusy": "This tree is getting a lot of gifts right now. Wait a minute and try again.",
+  "treeGone": "This tree no longer exists.",
+  "signGift": "Sign your gift with your name.",
+  "needMessage": "Write a message: it's what opens on the 25th.",
+  "badGift": "That gift isn't valid. Pick a shape, material and color.",
+  "robot": "We couldn't check you're not a robot. Try again.",
+  "reload": "BeeWishes was updated. Reload the page and try again.",
+  "hurtful": "This message can't be left because it looks hurtful. Change it and try again.",
+  "hurtfulName": "That name can't be used because it looks hurtful. Change it and try again.",
+  "full": "This tree has no room for more gifts.",
+  "giftGone": "That gift is no longer on the tree.",
+  "notYourGift": "That gift wasn't left from this phone.",
+  "undoExpired": "It can't be deleted anymore: 24 hours have passed or the gifts are already open."
+ },
+ "notFound": {
+  "title": "This tree doesn't exist",
+  "body": "Check that the link is complete. Links sent over WhatsApp sometimes get cut when copied.",
+  "cta": "Make my tree"
+ },
+ "og": {
+  "tree": "The tree",
+  "of": {
+   "fn": [
+    "of 1",
+    "of 3",
+    "of 5"
+   ]
+  },
+  "sub": "Leave a gift with a message. It opens on December 25.",
+  "none": "No gifts yet",
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "homeTitle": "Make your tree and let your friends fill it with gifts.",
+  "homeSub1": "They open on December 25.",
+  "homeSub2": "Free, no account needed."
+ }
+}

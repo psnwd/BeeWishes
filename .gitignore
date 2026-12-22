@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/trees.json
+data/encryption.key
+*.log
+.DS_Store
+.env
+.env.local
+
+.music
+
+.next/
+*.tsbuildinfo
+.pnpm-debug.log*
+.env*.local

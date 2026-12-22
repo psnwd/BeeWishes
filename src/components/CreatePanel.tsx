@@ -1,0 +1,342 @@
+import { useEffect, useRef, useState } from 'react';
+import { Overlay, PanelHeader } from './ui';
+import { LookEditor } from './LookEditor';
+import { MusicPicker } from './MusicPicker';
+import { MusicIcon } from './Icons';
+import { TurnstileWidget, type TurnstileHandle, type TurnstileStatus } from './Turnstile';
+import { formatDate, useI18n } from '../lib/i18n';
+import { OCCASIONS, getFeatureCopy, unlockAtForOccasion } from '../lib/features';
+import type { Occasion } from '../types';
+import { useIsDesktop } from '../lib/hooks';
+import { useSound } from '../lib/sound';
+import { useSiteConfig } from '../lib/siteConfig';
+import { musicSummary, useMusicLibrary } from '../lib/music';
+import type { TreeLook } from '../types';
+import { createTree } from '../lib/api';
+import { defaultUnlockAt } from '../lib/codes';
+import { saveOwnedTree } from '../lib/storage';
+
+export function CreatePanel({
+  open,
+  onClose,
+  look,
+  onLookChange,
+  onCreated,
+}: {
+  open: boolean;
+  onClose: () => void;
+  look: TreeLook;
+  onLookChange: (look: TreeLook) => void;
+  onCreated: (id: string, ownerKey: string) => void;
+}) {
+  const { t, locale } = useI18n();
+  const isDesktop = useIsDesktop();
+  const { play } = useSound();
+  const config = useSiteConfig();
+  const [name, setName] = useState('');
+  const [occasion, setOccasion] = useState<Occasion>('navidad');
+  const [busy, setBusy] = useState(false);
+  const fc = getFeatureCopy(locale);
+  const comingSoon = ({ en: 'Coming soon', es: 'Próximamente', pt: 'Em breve', fr: 'Bientôt', de: 'Bald verfügbar' } as Record<string, string>)[locale] ?? 'Coming soon';
+  const [error, setError] = useState('');
+  const [namePopupOpen, setNamePopupOpen] = useState(false);
+  const [popupName, setPopupName] = useState('');
+  const [popupError, setPopupError] = useState('');
+  const popupInputRef = useRef<HTMLInputElement | null>(null);
+  const [musicIds, setMusicIds] = useState<string[]>([]);
+  const [musicOpen, setMusicOpen] = useState(false);
+  const { tracks: musicTracks } = useMusicLibrary(open);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>('loading');
+  const turnstileRef = useRef<TurnstileHandle | null>(null);
+  const captchaActive = Boolean(config.turnstileEnabled && config.turnstileSiteKey);
+
+  useEffect(() => {
+    if (open) {
+      setError('');
+      setBusy(false);
+      setCaptchaToken(null);
+      setCaptchaStatus('loading');
+      setMusicIds([]);
+      setMusicOpen(false);
+      setOccasion('navidad');
+    } else {
+      setNamePopupOpen(false);
+      setPopupError('');
+      setMusicOpen(false);
+    }
+  }, [open]);
+
+  function openNamePopup() {
+    setPopupName(name);
+    setPopupError('');
+    setNamePopupOpen(true);
+  }
+
+  function closeNamePopup() {
+    if (busy) return;
+    setNamePopupOpen(false);
+    setPopupError('');
+    // Keep the reminder visible in the panel if the name is still missing.
+    if (!name.trim()) setError(t.create.needName);
+  }
+
+  async function createWithName(ownerName: string) {
+    if (captchaActive && !captchaToken) {
+      setError(t.captcha.required);
+      return;
+    }
+    setError('');
+    setBusy(true);
+    try {
+      const res = await createTree({
+        ownerName,
+        unlockAt: occasion === 'navidad' ? defaultUnlockAt() : unlockAtForOccasion(occasion),
+        lang: locale,
+        occasion,
+        look,
+        music: musicIds,
+        captcha: captchaToken,
+      });
+      saveOwnedTree(res.id, res.ownerKey, { name: ownerName, at: new Date().toISOString() });
+      play('success');
+      setBusy(false);
+      setName('');
+      setMusicIds([]);
+      onCreated(res.id, res.ownerKey);
+    } catch (err) {
+      setBusy(false);
+      const code = (err as { code?: string }).code ?? '';
+      if (code === 'need_name') {
+        // Server says the name is missing: ask for it in the popup.
+        openNamePopup();
+      } else if (code === 'too_many_requests') setError(t.errors?.tooFast ?? t.create.failed);
+      else if (code === 'captcha_unavailable') {
+        setError(t.captcha.unavailable);
+        turnstileRef.current?.reset();
+        setCaptchaToken(null);
+      } else if (code === 'captcha_required' || code === 'captcha_failed') {
+        setError(t.captcha.failed);
+        turnstileRef.current?.reset();
+        setCaptchaToken(null);
+      } else setError(t.create.failed);
+      play('error');
+    }
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const ownerName = name.trim();
+    if (!ownerName) {
+      // No name yet: open a popup that has the message and the input box together.
+      play('tap');
+      openNamePopup();
+      return;
+    }
+    void createWithName(ownerName);
+  }
+
+  function submitNamePopup(e: React.FormEvent) {
+    e.preventDefault();
+    const value = popupName.trim();
+    if (!value) {
+      setPopupError(t.create.needName);
+      popupInputRef.current?.focus();
+      play('error');
+      return;
+    }
+    setName(value);
+    setNamePopupOpen(false);
+    setPopupError('');
+    play('tap');
+    // Continue straight to creating the tree — the user does not have to submit twice.
+    void createWithName(value);
+  }
+
+  return (
+    <>
+      <Overlay
+        open={open}
+        onClose={onClose}
+        variant={isDesktop ? 'right' : 'bottom'}
+        className="panel--create"
+        overlayClassName="overlay--live"
+        labelledBy="create-title"
+      >
+        <PanelHeader
+          title={t.create.title}
+          subtitle={t.create.subtitle}
+          onClose={onClose}
+          titleId="create-title"
+        />
+        <form className="panel-form" onSubmit={submit} noValidate>
+          <div className="panel-body create-body">
+            <div className="field">
+              <label className="field-label" htmlFor="owner-name">
+                {t.create.nameLabel}
+              </label>
+              <input
+                id="owner-name"
+                data-autofocus="true"
+                className="input"
+                placeholder={t.create.namePlaceholder}
+                autoComplete="given-name"
+                maxLength={40}
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (error) setError('');
+                }}
+                aria-invalid={Boolean(error)}
+              />
+            </div>
+            <fieldset className="look-group occasion-field">
+              <legend className="group-label">
+                {fc.occasions.label} <span className="group-value">{fc.occasions.opts[occasion].label}</span>
+              </legend>
+              <div className="occasion-opts">
+                {OCCASIONS.map((id) => {
+                  const locked = id !== 'navidad';
+                  return (
+                    <label
+                      key={id}
+                      className={`opt opt--text ${occasion === id ? 'is-selected' : ''} ${locked ? 'is-disabled is-locked' : ''}`}
+                      title={locked ? comingSoon : undefined}
+                    >
+                      <input
+                        type="radio"
+                        name="occasion"
+                        checked={occasion === id}
+                        disabled={locked}
+                        onChange={() => {
+                          if (locked) return;
+                          setOccasion(id);
+                          play('tap');
+                        }}
+                      />
+                      <span>
+                        {fc.occasions.opts[id].label}
+                        {locked && <em className="occasion-soon">{comingSoon}</em>}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="hint occasion-hint">
+                {fc.occasions.opensLabel(formatDate(unlockAtForOccasion(occasion), locale))} · {fc.occasions.opts[occasion].blurb}
+              </p>
+            </fieldset>
+            <div className="music-pick">
+              <div className="music-pick__text">
+                <span className="music-pick__label">{t.music?.label ?? 'Background music'}</span>
+                <span className="music-pick__value">
+                  {musicIds.length ? musicSummary(musicIds, musicTracks) : (t.music?.none ?? 'No music')}
+                </span>
+              </div>
+              <button type="button" className="btn btn--ghost btn--sm music-pick__btn" onClick={() => setMusicOpen(true)}>
+                <MusicIcon size={15} />
+                {musicIds.length ? (t.music?.change ?? 'Change songs') : (t.music?.choose ?? 'Choose songs')}
+              </button>
+            </div>
+            <div className="look-editor-wrap">
+              <div className="section-caption">
+                <span>{t.create.previewHint}</span>
+                <span className="section-caption__line" />
+              </div>
+              <LookEditor look={look} onChange={onLookChange} idPrefix="create" ownerName={name} showPattern={false} />
+            </div>
+          </div>
+          <div className="panel-foot">
+            {captchaActive && (
+              <div className="captcha-block">
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  siteKey={config.turnstileSiteKey}
+                  action="tree"
+                  onToken={setCaptchaToken}
+                  onStatus={setCaptchaStatus}
+                />
+                {captchaStatus === 'error' && <p className="hint captcha-hint">{t.captcha.error}</p>}
+                {captchaStatus === 'expired' && <p className="hint captcha-hint">{t.captcha.expired}</p>}
+              </div>
+            )}
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
+            <button
+              className="btn btn--primary btn--block"
+              type="submit"
+              disabled={busy || (captchaActive && !captchaToken)}
+            >
+              {busy ? t.create.creating : t.create.submit}
+            </button>
+            <p className="fine">{t.create.fine}</p>
+          </div>
+        </form>
+      </Overlay>
+
+      <Overlay
+        open={namePopupOpen}
+        onClose={closeNamePopup}
+        variant="center"
+        className="panel--name-popup"
+        labelledBy="name-popup-title"
+      >
+        <PanelHeader
+          title={t.create.namePopupTitle ?? 'Add your name'}
+          onClose={closeNamePopup}
+          titleId="name-popup-title"
+        />
+        <form className="panel-form" onSubmit={submitNamePopup} noValidate>
+          <div className="panel-body name-popup-body">
+            <div className="field">
+              <label className="field-label" htmlFor="owner-name-popup">
+                {t.create.nameLabel}
+              </label>
+              <input
+                ref={popupInputRef}
+                id="owner-name-popup"
+                data-autofocus="true"
+                className="input"
+                placeholder={t.create.namePlaceholder}
+                autoComplete="given-name"
+                maxLength={40}
+                value={popupName}
+                onChange={(e) => {
+                  setPopupName(e.target.value);
+                  if (popupError) setPopupError('');
+                }}
+                aria-invalid={Boolean(popupError)}
+                aria-describedby="name-popup-msg"
+              />
+            </div>
+            <p
+              id="name-popup-msg"
+              className={`name-popup-msg ${popupError ? 'is-error' : ''}`}
+              role={popupError ? 'alert' : undefined}
+            >
+              {popupError || t.create.needName}
+            </p>
+          </div>
+          <div className="panel-foot">
+            <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
+              {busy ? t.create.creating : t.create.submit}
+            </button>
+            <button className="btn btn--ghost btn--block" type="button" onClick={closeNamePopup} disabled={busy}>
+              {t.common?.cancel ?? 'Cancel'}
+            </button>
+          </div>
+        </form>
+      </Overlay>
+
+      <MusicPicker
+        open={musicOpen}
+        onClose={() => setMusicOpen(false)}
+        selected={musicIds}
+        onSave={setMusicIds}
+      />
+    </>
+  );
+}

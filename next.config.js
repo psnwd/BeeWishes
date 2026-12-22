@@ -1,0 +1,73 @@
+/**
+ * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially useful
+ * for Docker builds.
+ */
+import "./src/env.js";
+
+// React/Next use eval() in development for enhanced stack traces and debugging;
+// production must never include 'unsafe-eval'.
+const isDev = process.env.NODE_ENV === "development";
+
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} 'wasm-unsafe-eval' https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://storage.ko-fi.com",
+  "font-src 'self'",
+  "connect-src 'self' blob: data: https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "media-src 'self' blob: https://utfs.io https://*.ufs.sh https://*.ingest.uploadthing.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+/** @type {import("next").NextConfig} */
+const config = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  serverExternalPackages: ["@resvg/resvg-js"],
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "Content-Security-Policy", value: CSP },
+        ],
+      },
+      {
+        // Loader animation archive + dotLottie WASM, both served same-origin
+        // (the CSP allows 'wasm-unsafe-eval' but no third-party scripts).
+        source: "/lottie/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/guide", destination: "/how-it-works", permanent: true },
+      { source: "/codigo", destination: "/es/codigo", permanent: true },
+      { source: "/es/code", destination: "/es/codigo", permanent: true },
+      { source: "/pt/code", destination: "/pt/codigo", permanent: true },
+      { source: "/es/how-it-works", destination: "/es/como-funciona", permanent: true },
+      { source: "/pt/how-it-works", destination: "/pt/como-funciona", permanent: true },
+      { source: "/fr/guide", destination: "/fr/comment-ca-marche", permanent: true },
+      { source: "/fr/how-it-works", destination: "/fr/comment-ca-marche", permanent: true },
+      { source: "/de/guide", destination: "/de/so-funktioniert-es", permanent: true },
+      { source: "/de/how-it-works", destination: "/de/so-funktioniert-es", permanent: true },
+    ];
+  },
+};
+
+export default config;

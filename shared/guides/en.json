@@ -1,0 +1,206 @@
+{
+  "title": "How BeeWishes Works: A Christmas Tree Friends Fill with Gifts",
+  "description": "BeeWishes is a free 3D Christmas tree you share with friends. They leave gifts and letters, and you open them on December 25. Codes, privacy, tips and FAQs.",
+  "eyebrow": "How it works",
+  "h1": "A Christmas tree your friends fill with gifts",
+  "lede": "BeeWishes turns one link into a shared Christmas ritual: friends leave wrapped gifts and letters under your tree, and you open them all on December 25.",
+  "byline": "By Francis",
+  "updatedLabel": "Updated December 22, 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "On this page",
+  "intro": "BeeWishes is a free web app that gives you a 3D Christmas tree to share with friends and family. You make the tree, send one link, and anyone you invite can leave a wrapped gift with a personal message. The tree stays sealed until December 25, when you open each letter one by one. No account, no app and no ads.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "What is BeeWishes?",
+      "paragraphs": [
+        "BeeWishes is a free, browser-based Christmas tree you share with a single link. Named for the busy bees who fill the tree and the wishes they leave under it, it pairs a realistic 3D fir, with warm lights, ornaments, a topper and patterned gift boxes, with an editorial paper interface for writing and reading letters.",
+        "Anyone with your tree link can leave a gift. Only you, the tree's owner, can open the letters, and only from December 25. It works on phones and computers in English, Spanish, Portuguese, French and German."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "How does BeeWishes work?",
+      "paragraphs": [
+        "BeeWishes takes about a minute to set up and needs no account. There are three steps: make your tree, share one link, and open the gifts on December 25."
+      ],
+      "steps": [
+        {
+          "title": "Make your tree.",
+          "text": "Pick your name, colour, topper, lights, ornaments and scene, then open the compact Scene section for the main light, wall tone, garland and falling snow. Every change appears on the 3D tree right away. BeeWishes gives you a 6-character tree code and a secret 8-character access code."
+        },
+        {
+          "title": "Share one link.",
+          "text": "Tap “Share my tree” to copy your link, use your phone's share sheet, or save a paper story card with a snapshot of your tree and a QR code for your WhatsApp status or Instagram story."
+        },
+        {
+          "title": "Open on December 25.",
+          "text": "Gifts stay locked for everyone until midnight on December 25. When the tree unlocks, open each letter one by one; opened letters stay in your searchable “My letters” archive."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "How do you leave a gift under a tree?",
+      "paragraphs": [
+        "Open the tree link someone sent you. You never need an account, an email address or the tree's access code. Visitors see the wrapped boxes and the gift count. They never see the messages or who sent them."
+      ],
+      "steps": [
+        {
+          "title": "Tap “Leave a gift”.",
+          "text": "A two-step flow opens with a live 3D preview of the box you are building."
+        },
+        {
+          "title": "Choose the box.",
+          "text": "Pick a shape (cube, tall, flat or hatbox), a material such as matte, glossy, metallic, holographic, stripes, tartan or snowflakes, a colour and a ribbon."
+        },
+        {
+          "title": "Write your message.",
+          "text": "Add up to 400 characters, sign it with your name or leave it anonymous, and place it under the tree. You can delete a gift within 24 hours of leaving it."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "When do the gifts open?",
+      "paragraphs": [
+        "Every BeeWishes tree opens at midnight on December 25 (Christmas Day), in the time zone of whoever made the tree. Until then a countdown sits on the tree page: the owner can see how many gifts have arrived and who they are from, while guests see only wrapped boxes and the total count.",
+        "Each tree holds up to 48 gifts. After a gift is opened, its letter stays on your device in “My letters”, where you can search by the sender's name and read it again."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Who can read your message?",
+      "paragraphs": [
+        "Only the tree's owner can read a gift message, and only after the tree unlocks on December 25. Guests never receive messages or sender names, and opening a gift before December 25 is blocked by the server."
+      ],
+      "list": [
+        "Gift messages and sender names pass through a built-in filter that catches abusive or threatening language in English, Spanish, Portuguese, French and German before a gift is saved.",
+        "Anonymous gifts stay anonymous even to the owner.",
+        "Names and messages are never shown to visitors; they see wrapped boxes only.",
+        "Creating a tree and sending a gift can be protected by Cloudflare Turnstile human verification.",
+        "There are no accounts, no passwords and no third-party ad trackers."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "What is the difference between a tree code and an access code?",
+      "paragraphs": [
+        "BeeWishes uses two codes. The tree code is public and identifies your tree; the access code is secret and proves the tree is yours on any device."
+      ],
+      "table": {
+        "headers": [
+          "Detail",
+          "Tree code",
+          "Access code"
+        ],
+        "rows": [
+          [
+            "Length",
+            "6 characters",
+            "8 characters, like ABCD-EFGH"
+          ],
+          [
+            "Purpose",
+            "The end of your tree link; anyone with it can leave a gift",
+            "Signs you in as the owner so you can open gifts from any phone"
+          ],
+          [
+            "Who sees it",
+            "Anyone you share the link with",
+            "Only you. Never share it"
+          ],
+          [
+            "Where to find it",
+            "In your shared link, for example beewishes.app/a/k7qm2x",
+            "On the card shown when you make the tree, and under “My access code”"
+          ]
+        ]
+      },
+      "callout": "Keep your access code safe. For security, BeeWishes never sends it by message, and if you lose it there is no way to recover it from the server."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "How do you get back to your tree or recover a lost code?",
+      "paragraphs": [
+        "On the phone and browser where you made the tree, opening your tree link signs you in automatically. On another device, tap “Open it with your code”, paste the tree link or type the 6-character tree code plus your optional 8-character access code."
+      ],
+      "list": [
+        "Open the tree link in the same browser or in-app browser you used before (for example Instagram or TikTok): trees are saved per browser.",
+        "If it recognises you, tap “My access code” and it appears there.",
+        "Look in your photos for the saved code card or a screenshot, or search your messages for the tree link you shared.",
+        "Visit the code recovery page to see every tree saved in this browser and copy its link."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Can you change how your tree looks?",
+      "paragraphs": [
+        "Yes. Open “Customize tree” to change the colour, topper, lights, ornaments and base at any time, with a live 3D preview of every change. In the Scene section you can switch the main light between Bright, Soft and Dusk, choose a Cream, Sage or Clay wall, add a pearl or wooden bead garland, and turn falling snow on or off. The tree's name is fixed once it is created."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "How do you get friends to fill your tree?",
+      "paragraphs": [
+        "A tree fills when people see the link and the date. A few things that work:"
+      ],
+      "list": [
+        "Post your story card to WhatsApp Status or your Instagram story: it carries a snapshot of your tree, the date and a QR code for your link.",
+        "Send the link directly to the friends and family who always write the best messages.",
+        "Mention that gifts open on December 25 and that leaving one takes less than a minute, with no account required.",
+        "Share early in December so people can enjoy the countdown."
+      ]
+    }
+  ],
+  "faqHeading": "Frequently asked questions",
+  "faqs": [
+    {
+      "q": "Is BeeWishes free?",
+      "a": "Yes. BeeWishes is completely free, has no ads and needs no account. You can support it with an optional donation."
+    },
+    {
+      "q": "Do I need to download an app?",
+      "a": "No. BeeWishes runs in your web browser on iPhone, Android, tablet or computer. On a phone you can add it to your home screen like any other website."
+    },
+    {
+      "q": "Can I open my gifts before December 25?",
+      "a": "No. Gifts stay locked for everyone until midnight on December 25, in the time zone of whoever made the tree."
+    },
+    {
+      "q": "Who can see the gifts I leave?",
+      "a": "Anyone with the tree link sees that a wrapped gift was added and how many gifts the tree holds. Only the tree's owner can open it and read the message, starting December 25."
+    },
+    {
+      "q": "Can I delete a gift I left under someone's tree?",
+      "a": "Yes, within 24 hours of leaving it. Open the same tree on the same phone and browser where you left the gift, then tap “Delete my gift”."
+    },
+    {
+      "q": "How many gifts can one tree hold?",
+      "a": "Up to 48 gifts. Every gift counts, even though only about eleven boxes are drawn under the tree in 3D."
+    },
+    {
+      "q": "Can I make more than one tree?",
+      "a": "Yes. You can make as many trees as you like, for family, friends, a class or coworkers, and switch between the trees saved in this browser."
+    },
+    {
+      "q": "What happens to my tree after Christmas?",
+      "a": "Your tree and its opened letters stay available at its link. If December 25 has passed, a newly created tree sets its opening date to the next December 25."
+    },
+    {
+      "q": "Which languages does BeeWishes support?",
+      "a": "BeeWishes is available in English, Spanish, Portuguese, French and German, including the help centre."
+    }
+  ],
+  "cta": {
+    "heading": "Start your tree in under a minute",
+    "body": "Pick a name and a look, share one link, and let the gifts arrive.",
+    "primary": "Make your tree",
+    "secondary": "Open with a code"
+  },
+  "footer": {
+    "home": "BeeWishes home",
+    "code": "Recover your code",
+    "note": "Free, no account needed. Made with care by Francis."
+  }
+}

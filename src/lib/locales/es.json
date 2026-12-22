@@ -1,0 +1,840 @@
+{
+ "meta": {
+  "title": "BeeWishes: un árbol para que te dejen regalos",
+  "description": "Crea tu árbol, comparte el link y deja que te llenen de regalos con mensajes. Se abren el 25 de diciembre.",
+  "treeTitle": {
+   "fn": [
+    "El árbol de 1",
+    "El árbol de 3",
+    "El árbol de 5"
+   ]
+  },
+  "treeDescription": {
+   "fn": [
+    "Déjale un regalo con un mensaje a 1. Se abre el 25 de diciembre.",
+    "Déjale un regalo con un mensaje a 3. Se abre el 25 de diciembre.",
+    "Déjale un regalo con un mensaje a 5. Se abre el 25 de diciembre."
+   ]
+  },
+  "notFound": "Árbol no encontrado"
+ },
+ "common": {
+  "home": "BeeWishes, inicio",
+  "soundOn": "Activar sonido",
+  "soundOff": "Silenciar",
+  "close": "Cerrar",
+  "languageLabel": "Idioma"
+ },
+ "home": {
+  "headline": "Deja que tus amigos llenen tu árbol.",
+  "lede": "Te dejan regalos con un mensaje dentro. Los abres el 25 de diciembre.",
+  "nameLabel": "Tu nombre",
+  "namePlaceholder": "Lucía",
+  "create": "Crear mi árbol",
+  "creating": "Creando…",
+  "fine": "Gratis, sin crear cuenta.",
+  "haveTree": "¿Ya tienes un árbol?",
+  "enterCode": "Entra con tu código",
+  "mine": "Ver mi árbol",
+  "mineOther": "Otro árbol",
+  "mineOf": {
+   "fn": [
+    "Árbol de 1",
+    "Árbol de 3",
+    "Árbol de 5"
+   ]
+  },
+  "mineGifts": {
+   "fn": [
+    "1 regalo",
+    "3 regalos",
+    "5 regalos"
+   ]
+  },
+  "createAnother": "Crear otro árbol",
+  "color": "Color",
+  "topper": "Remate"
+ },
+ "enter": {
+  "title": "Entrar a tu árbol",
+  "subtitle": "Pega el link de tu árbol, o escribe sus códigos.",
+  "treeCode": "Código del árbol",
+  "treePlaceholder": "k7qm2x",
+  "treeCodeHint": "Son las 6 letras y números del final de tu link.",
+  "whereLink": "¿Cuál es mi link?",
+  "linkHelp": {
+   "is": "Es el link que mandaste para que te dejen regalos.",
+   "steps": [
+    "Búscalo en el chat de WhatsApp o donde lo compartiste.",
+    "Cópialo y pégalo aquí completo, o escribe solo las 6 letras del final."
+   ],
+   "lost": "¿No lo encuentras? Pídeselo a alguien a quien se lo mandaste."
+  },
+  "accessCode": "Código de acceso",
+  "optional": "Solo si es tuyo",
+  "accessCodeHint": "8 letras y números, como ABCD-EFGH. Te lo dimos al crear tu árbol y es secreto. Sin él entras como visitante.",
+  "go": "Ver el árbol",
+  "goOwner": "Entrar a mi árbol",
+  "checking": "Buscando tu árbol…",
+  "needCode": "Escribe el código del árbol o pega su link.",
+  "badTree": "Ese no parece el código de un árbol. Son las letras del final del link, como k7qm2x.",
+  "movedAccess": "Ese es tu código de acceso, no el del árbol: lo pasamos a su lugar. Ahora escribe el código del árbol (6 letras y números, al final del link).",
+  "accessInTree": "Pusiste un código de acceso donde va el código del árbol. El del árbol tiene 6 letras y números y está al final del link, como k7qm2x.",
+  "swapped": "Los códigos estaban al revés: los pusimos en su lugar.",
+  "treeLength": {
+   "fn": [
+    "El código del árbol tiene 6 letras y números, y escribiste 1. Revisa que esté completo.",
+    "El código del árbol tiene 6 letras y números, y escribiste 3. Revisa que esté completo.",
+    "El código del árbol tiene 6 letras y números, y escribiste 5. Revisa que esté completo."
+   ]
+  },
+  "keyLength": {
+   "fn": [
+    "El código de acceso tiene 8 letras y números (como ABCD-EFGH), y escribiste 1. Revisa que esté completo.",
+    "El código de acceso tiene 8 letras y números (como ABCD-EFGH), y escribiste 3. Revisa que esté completo.",
+    "El código de acceso tiene 8 letras y números (como ABCD-EFGH), y escribiste 5. Revisa que esté completo."
+   ]
+  },
+  "treeChars": "El código del árbol no lleva 0, 1, o, i ni l. Revisa esa letra: quizá es otra parecida.",
+  "keyChars": "El código de acceso no lleva 0, 1, O ni I. Revisa esa letra: quizá es otra parecida.",
+  "notFound": {
+   "fn": [
+    "No hay ningún árbol con el código 1. Revisa letra por letra, o pega el link que compartiste con tus amigos.",
+    "No hay ningún árbol con el código 3. Revisa letra por letra, o pega el link que compartiste con tus amigos.",
+    "No hay ningún árbol con el código 5. Revisa letra por letra, o pega el link que compartiste con tus amigos."
+   ]
+  },
+  "wrongKey": "Ese código de acceso no es de este árbol. Revisa que sean los dos del mismo árbol.",
+  "asGuest": "Entrar como visitante",
+  "lost": "¿Perdiste tu código de acceso?"
+ },
+ "recover": {
+  "metaTitle": "Recupera tu código de acceso | BeeWishes",
+  "title": "Tu código de acceso",
+  "lede": "Se guarda en el navegador donde creaste tu árbol: el de Instagram, el de TikTok, Safari o Chrome. Si fue aquí, aparece abajo.",
+  "checking": "Buscando tus árboles en este navegador…",
+  "found": {
+   "fn": [
+    "Encontramos tu árbol en este navegador.",
+    "Encontramos 3 árboles en este navegador.",
+    "Encontramos 5 árboles en este navegador."
+   ]
+  },
+  "treeOf": {
+   "fn": [
+    "Árbol de 1",
+    "Árbol de 3",
+    "Árbol de 5"
+   ]
+  },
+  "made": {
+   "fn": [
+    "Creado el 1",
+    "Creado el 3",
+    "Creado el 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "1 regalo",
+    "3 regalos",
+    "5 regalos"
+   ]
+  },
+  "keep": "Guarda tu código ahora: toma captura o cópialo en tus notas.",
+  "notMine": "¿Ves un árbol que no es tuyo? Pasa cuando abres el link privado de otra persona (el que lleva su código de acceso): también se guarda aquí.",
+  "copy": "Copiar código",
+  "copied": "Copiado",
+  "open": "Entrar a mi árbol",
+  "noneTitle": "En este navegador no hay ningún árbol tuyo",
+  "noneInApp": {
+   "fn": [
+    "Estás dentro de 1. Si creaste tu árbol en otra app, tu código está allá. Haz esto en el teléfono donde lo creaste:",
+    "Estás dentro de 3. Si creaste tu árbol en otra app, tu código está allá. Haz esto en el teléfono donde lo creaste:",
+    "Estás dentro de 5. Si creaste tu árbol en otra app, tu código está allá. Haz esto en el teléfono donde lo creaste:"
+   ]
+  },
+  "noneOut": "Tu código está en la app donde creaste tu árbol. Haz esto en el teléfono donde lo creaste:",
+  "steps": [
+   "Copia este link.",
+   "Ábrelo dentro de la app donde creaste tu árbol:"
+  ],
+  "where": [
+   "Instagram: mándatelo en un mensaje de Instagram y tócalo ahí.",
+   "TikTok: pégalo en un mensaje de TikTok y tócalo ahí.",
+   "Safari o Chrome: pégalo en la barra de direcciones."
+  ],
+  "copyLink": "Copiar este link",
+  "linkCopied": "Link copiado",
+  "elsewhereTitle": "Otros lugares donde puede estar",
+  "elsewhere": "En tu galería: la imagen «beewishes-mi-codigo» o una captura. Y en tu correo, si te lo mandaste («Mi código de BeeWishes»).",
+  "noWay": "Si no aparece en ninguno de esos lugares, **no hay forma de recuperarlo**. Por seguridad, el código no se manda por mensaje: quien lo tiene puede abrir tus regalos.",
+  "codesTitle": "¿Qué es cada código?",
+  "treeCodeWhat": "Código del árbol",
+  "treeCodeIs": "Es público. Va al final del link que compartes para que te dejen regalos.",
+  "accessCodeWhat": "Código de acceso",
+  "accessCodeIs": "Es secreto: solo tú lo tienes. Con él entras como dueño y abres tus regalos el 25.",
+  "back": "Volver al inicio"
+ },
+ "tree": {
+  "title": {
+   "fn": [
+    "El árbol de 1",
+    "El árbol de 3",
+    "El árbol de 5"
+   ]
+  },
+  "created": {
+   "fn": [
+    "Creado el 1",
+    "Creado el 3",
+    "Creado el 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "visible": {
+   "fn": [
+    " (se ven 1)",
+    " (se ven 3)",
+    " (se ven 5)"
+   ]
+  },
+  "firstGift": "Sé la primera persona en dejarle algo.",
+  "opensIn": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "canOpen": "Ya puedes abrirlos.",
+  "openedAll": {
+   "fn": [
+    "Abriste tu regalo.",
+    "Abriste los 3 regalos.",
+    "Abriste los 5 regalos."
+   ]
+  },
+  "shareToGet": "Comparte tu árbol para que te dejen regalos.",
+  "shareFirst": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "christmas": "Ya es Navidad.",
+  "leaveGift": "Dejar un regalo",
+  "createYours": "Crea el tuyo",
+  "share": "Compartir mi árbol",
+  "shareShort": "Compartir",
+  "openNext": "Abrir el siguiente",
+  "myCode": "Mi código de acceso",
+  "customize": "Personalizar árbol",
+  "colors": "Personalizar árbol",
+  "shareText": "Déjame un regalo en mi árbol, lo abro el 25.",
+  "linkCopied": "Link copiado. Pégalo donde quieras.",
+  "yourGift": "Tu regalo",
+  "from": {
+   "fn": [
+    "De 1",
+    "De 3",
+    "De 5"
+   ]
+  },
+  "giftLanded": {
+   "fn": [
+    "Tu regalo ya está bajo el árbol de 1. Lo abrirá el 25.",
+    "Tu regalo ya está bajo el árbol de 3. Lo abrirá el 25.",
+    "Tu regalo ya está bajo el árbol de 5. Lo abrirá el 25."
+   ]
+  },
+  "opensOn25": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "listLabel": "Regalos bajo el árbol",
+  "openGiftOf": {
+   "fn": [
+    "Abrir el regalo de 1",
+    "Abrir el regalo de 3",
+    "Abrir el regalo de 5"
+   ]
+  },
+  "giftOf": {
+   "fn": [
+    "Regalo de 1",
+    "Regalo de 3",
+    "Regalo de 5"
+   ]
+  },
+  "aGift": "Un regalo"
+ },
+ "shareSheet": {
+  "title": "Comparte tu árbol",
+  "hint": "Quien entre con este link puede dejarte un regalo. Solo tú los abres.",
+  "copy": "Copiar link",
+  "copied": "Copiado",
+  "send": "Enviar link",
+  "storyTitle": "Para tu estado o historia",
+  "storyHint": "Tu link va escrito en la imagen. En WhatsApp también va debajo de la foto.",
+  "storyStatus": "Estado de WhatsApp",
+  "storyInstagram": "Historia de Instagram",
+  "storySave": "Descargar imagen",
+  "storyView": "Ver imagen",
+  "shotTitle": "Toma captura de pantalla",
+  "shotHint": "Súbela a tu estado o historia. Tu link ya está copiado.",
+  "igTitle": "Pon tu link en la historia",
+  "igSteps": [
+   "Toca «Compartir imagen» y elige Instagram y luego «Historias».",
+   "En la historia, toca el ícono de stickers y elige «Enlace».",
+   "Pega tu link (ya está copiado) y ponlo encima del recuadro punteado."
+  ],
+  "igGo": "Compartir imagen"
+ },
+ "story": {
+  "days": {
+   "fn": [
+    "Falta 1 día",
+    "Faltan 3 días",
+    "Faltan 5 días"
+   ]
+  },
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "when": {
+   "fn": [
+    "Ya es Navidad.",
+    "Ya es Navidad.",
+    "Ya es Navidad."
+   ]
+  },
+  "ask": "Déjame uno aquí:",
+  "file": "beewishes-historia.jpg",
+  "downloaded": "Imagen guardada y link copiado. Pega el link al subirla a tu estado o historia.",
+  "failed": "No se pudo crear la imagen. Inténtalo otra vez."
+ },
+ "note": {
+  "title": "Guarda tu código de acceso",
+  "body": "Con estos dos códigos entras a tu árbol desde cualquier teléfono y abres tus regalos el 25. Si pierdes el código de acceso, **no hay forma de recuperarlo**.",
+  "treeLink": "Este sí se comparte: va al final del link de tu árbol:",
+  "secret": "Secreto: no lo compartas con nadie",
+  "inApp": {
+   "fn": [
+    "Estás dentro de 1: tu árbol queda guardado solo aquí. Si después abres beewishes.app en Safari o Chrome, vas a necesitar este código.",
+    "Estás dentro de 3: tu árbol queda guardado solo aquí. Si después abres beewishes.app en Safari o Chrome, vas a necesitar este código.",
+    "Estás dentro de 5: tu árbol queda guardado solo aquí. Si después abres beewishes.app en Safari o Chrome, vas a necesitar este código."
+   ]
+  },
+  "sure": "¿Seguro que lo guardaste? Sin este código no podrás abrir tus regalos el 25, y **no hay forma de recuperarlo**.",
+  "sureYes": "Sí, ya lo guardé",
+  "back": "Volver a la tarjeta",
+  "save": "Guardar como imagen",
+  "saveHint": "Queda en tu teléfono, como una foto. Es privada: no la subas a tus estados ni historias.",
+  "saved": "Imagen guardada",
+  "copy": "Copiar código de acceso",
+  "copied": "Copiado",
+  "done": "Ya lo guardé",
+  "shot": "Toma captura de pantalla de esta tarjeta para que quede en tu galería. Es privada: no la subas a tus estados ni historias.",
+  "shotDone": "Ya tomé la captura",
+  "card": {
+   "badge": "Privado",
+   "link": "Link de tu árbol",
+   "use": "Con este código entras a tu árbol desde cualquier teléfono y abres tus regalos el 25.",
+   "warning": "No lo subas a tus estados ni se lo mandes a nadie.",
+   "file": "beewishes-mi-codigo.jpg"
+  }
+ },
+ "look": {
+  "title": "Tu árbol",
+  "hint": "Cada cambio se ve en el árbol al momento.",
+  "error": "No se pudo guardar. Inténtalo otra vez.",
+  "color": "Esmalte",
+  "topper": "Remate",
+  "save": "Guardar",
+  "saving": "Guardando…",
+  "saved": "Listo, tu árbol cambió.",
+  "colors": {
+   "pino": "Pino",
+   "salvia": "Salvia",
+   "tinta": "Azul tinta",
+   "lacre": "Lacre",
+   "marfil": "Marfil",
+   "morado": "Morado",
+   "rosado": "Rosa",
+   "cian": "Cian",
+   "lavanda": "Lavanda",
+   "esmeralda": "Esmeralda",
+   "nevado": "Nevado",
+   "champan": "Champán",
+   "hielo": "Hielo",
+   "carbon": "Carbón",
+   "plata": "Plata"
+  },
+  "toppers": {
+   "rombo": "Rombo",
+   "estrella": "Estrella",
+   "corazon": "Corazón",
+   "luna": "Luna",
+   "flor": "Flor"
+  },
+  "lights": "Luces",
+  "lightsOpts": {
+   "calidas": "Cálidas",
+   "colores": "De colores",
+   "ninguna": "Sin luces"
+  },
+  "ornaments": "Adornos",
+  "ornamentsOpts": {
+   "cristal": "Cristal",
+   "antiguas": "Antiguas",
+   "ceramica": "Cerámica",
+   "bastones": "Bastones",
+   "galletas": "Galletas",
+   "ninguna": "Sin adornos"
+  },
+  "floor": "Suelo",
+  "floorOpts": {
+   "yeso": "Yeso",
+   "madera": "Madera",
+   "hierba": "Hierba",
+   "nieve": "Nieve",
+   "faldon": "Faldón"
+  }
+ },
+ "sheet": {
+  "titleBox": {
+   "fn": [
+    "Un regalo para 1",
+    "Un regalo para 3",
+    "Un regalo para 5"
+   ]
+  },
+  "stepBox": "Elige la caja",
+  "titleMessage": "Tu mensaje",
+  "shape": "Forma",
+  "material": "Material",
+  "color": "Color",
+  "ribbon": "Lazo",
+  "next": "Siguiente: tu mensaje",
+  "back": "Cambiar la caja",
+  "yourName": "Tu nombre",
+  "namePlaceholder": "Así sabrá de quién es",
+  "yourMessage": "Tu mensaje",
+  "messagePlaceholder": {
+   "fn": [
+    "Lo que quieras decirle a 1",
+    "Lo que quieras decirle a 3",
+    "Lo que quieras decirle a 5"
+   ]
+  },
+  "hint": {
+   "fn": [
+    "Solo 1 lo leerá, el 25 de diciembre.",
+    "Solo 3 lo leerá, el 25 de diciembre.",
+    "Solo 5 lo leerá, el 25 de diciembre."
+   ]
+  },
+  "submit": "Dejar bajo el árbol",
+  "submitting": "Dejando tu regalo…",
+  "needName": "Firma tu regalo con tu nombre.",
+  "needMessage": {
+   "fn": [
+    "Escribe un mensaje: es lo que 1 abrirá el 25.",
+    "Escribe un mensaje: es lo que 3 abrirá el 25.",
+    "Escribe un mensaje: es lo que 5 abrirá el 25."
+   ]
+  },
+  "checking": "Comprobando…",
+  "captchaTap": "Toca la casilla de abajo para confirmar que no eres un robot. Tu regalo se manda solo después.",
+  "captchaSlow": "Está tardando un poco. Tu mensaje sigue aquí y se manda solo en cuanto termine.",
+  "captchaBlocked": "Este navegador no deja hacer la comprobación. Abre el link en Chrome o Safari y deja tu regalo ahí.",
+  "offline": "No hay conexión. Tu mensaje sigue aquí; inténtalo otra vez.",
+  "failed": "No pudimos dejar tu regalo. Inténtalo otra vez."
+ },
+ "gift": {
+  "shapes": {
+   "cubo": "Cubo",
+   "alta": "Alta",
+   "sobre": "Sobre",
+   "sombrerera": "Redonda",
+   "petardo": "Petardo",
+   "bolsa": "Bolsa",
+   "plana": "Plana"
+  },
+  "materials": {
+   "terciopelo": "Terciopelo",
+   "ceramica": "Laca",
+   "laton": "Lámina",
+   "kraft": "Kraft",
+   "madera": "Madera",
+   "punto": "Punto",
+   "botanico": "Botánico",
+   "marmol": "Mármol",
+   "holografico": "Holográfico",
+   "estampado": "Lunares",
+   "rayas": "Rayas",
+   "escoces": "Escocés",
+   "copos": "Copos",
+   "vidrio": "Vidrio"
+  },
+  "notes": {
+   "terciopelo": "aterciopelado",
+   "ceramica": "laca",
+   "laton": "lámina",
+   "kraft": "papel",
+   "madera": "tallada",
+   "punto": "lana",
+   "botanico": "prensado",
+   "marmol": "marmolado",
+   "holografico": "tornasol",
+   "estampado": "clásico",
+   "rayas": "caramelo",
+   "escoces": "tartán",
+   "copos": "nieve",
+   "vidrio": "soplado"
+  },
+  "colors": {
+   "pino": "Pino",
+   "lacre": "Lacre",
+   "marfil": "Marfil",
+   "tinta": "Azul tinta",
+   "ciruela": "Ciruela",
+   "mostaza": "Mostaza",
+   "salvia": "Salvia",
+   "carbon": "Carbón",
+   "morado": "Morado",
+   "rosado": "Rosa",
+   "cian": "Cian",
+   "lavanda": "Lavanda",
+   "rojo": "Rojo",
+   "terracota": "Terracota",
+   "esmeralda": "Esmeralda",
+   "celeste": "Celeste"
+  },
+  "ribbons": {
+   "laton": "Latón",
+   "plata": "Plata",
+   "marfil": "Marfil",
+   "rosado": "Rosa",
+   "lacre": "Lacre",
+   "pino": "Pino",
+   "carbon": "Carbón"
+  },
+  "describe": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "letter": {
+  "from": {
+   "fn": [
+    "De 1",
+    "De 3",
+    "De 5"
+   ]
+  },
+  "left": {
+   "fn": [
+    "Dejado el 1.",
+    "Dejado el 3.",
+    "Dejado el 5."
+   ]
+  },
+  "back": "Volver al árbol",
+  "share": "Compartir",
+  "withName": "Mostrar quién lo envió",
+  "season": {
+   "fn": [
+    "Navidad 1",
+    "Navidad 3",
+    "Navidad 5"
+   ]
+  },
+  "file": "beewishes-regalo.jpg",
+  "saved": "Imagen guardada.",
+  "next": "Siguiente regalo",
+  "progress": {
+   "fn": [
+    "1 de gift",
+    "3 de gift",
+    "5 de gift"
+   ]
+  }
+ },
+ "letters": {
+  "open": {
+   "fn": [
+    "Mis cartas (1)",
+    "Mis cartas (3)",
+    "Mis cartas (5)"
+   ]
+  },
+  "readAll": "Leer todas",
+  "title": "Mis cartas",
+  "body": {
+   "fn": [
+    "La que ya abriste. Tócala para volver a leerla.",
+    "Las 3 que ya abriste. Toca una para volver a leerla.",
+    "Las 5 que ya abriste. Toca una para volver a leerla."
+   ]
+  },
+  "search": "Buscar por nombre",
+  "none": "Ninguna carta de alguien con ese nombre.",
+  "anonymous": "Sin nombre"
+ },
+ "create": {
+  "title": "Crea tu árbol",
+  "subtitle": "Elige cómo se ve. Lo puedes cambiar cuando quieras.",
+  "failed": "No pudimos crear tu árbol. Revisa tu conexión e inténtalo de nuevo.",
+  "captchaTap": "Toca la casilla de abajo para confirmar que no eres un robot. Tu árbol se crea solo después.",
+  "captchaSlow": "Está tardando un poco. Tu árbol se crea solo en cuanto termine.",
+  "captchaBlocked": "Este navegador no deja hacer la comprobación. Abre beewishes.app en Chrome o Safari y crea tu árbol ahí.",
+  "inApp": {
+   "fn": [
+    "Estás dentro de 1. Tu árbol solo sabrá que es tuyo aquí: vuelve a abrirlo desde 1 o guarda bien tu código de acceso.",
+    "Estás dentro de 3. Tu árbol solo sabrá que es tuyo aquí: vuelve a abrirlo desde 3 o guarda bien tu código de acceso.",
+    "Estás dentro de 5. Tu árbol solo sabrá que es tuyo aquí: vuelve a abrirlo desde 5 o guarda bien tu código de acceso."
+   ]
+  }
+ },
+ "coffee": {
+  "ask": "¿Te gusta BeeWishes?",
+  "cta": "Apóyame con una donación",
+  "giftsTitle": "BeeWishes es gratis y lo hago yo solo",
+  "giftsBody": "Si tu árbol te sacó una sonrisa, tu apoyo me ayuda a que BeeWishes siga adelante.",
+  "sentTitle": "Gracias por dejar un regalo",
+  "sentBody": "BeeWishes lo hago yo solo y sin anuncios. Necesito tu ayuda para que sea un éxito esta Navidad.",
+  "xmasTitle": "¿Te gustó abrir tus regalos?",
+  "xmasBody": "BeeWishes lo hice yo, sin anuncios. Una donación me ayuda a tenerlo de vuelta el próximo diciembre.",
+  "later": "Ahora no"
+ },
+ "social": {
+  "madeBy": "Hecho por Francis"
+ },
+ "help": {
+  "open": "Ayuda",
+  "title": "Cómo funciona",
+  "subtitle": "Lo que más nos preguntan.",
+  "filters": {
+   "all": "Todo",
+   "gifts": "Regalos",
+   "tree": "Mi árbol",
+   "access": "Mi código"
+  },
+  "qs": {
+   "nogift": {
+    "q": "¿Qué hago si no puedo dejar un regalo?",
+    "a": {
+     "intro": "Si sale «Este navegador no deja hacer la comprobación» o no pasa nada al enviarlo:",
+     "steps": [
+      "Apaga la VPN o el bloqueador de anuncios.",
+      "Prueba con datos móviles en vez de wifi.",
+      "Abre el link en Safari o Chrome."
+     ],
+     "note": "Si dice que el árbol ya no tiene espacio, llegó al máximo de regalos."
+    }
+   },
+   "what": {
+    "q": "¿Qué es BeeWishes?",
+    "a": "Un árbol de Navidad para que tus amigos y tu familia te dejen regalos con un mensaje dentro. Los abres el 25 de diciembre."
+   },
+   "share": {
+    "q": "¿Cómo hago que me dejen regalos?",
+    "a": {
+     "steps": [
+      "Toca «Compartir mi árbol».",
+      "Manda tu link por WhatsApp o donde quieras.",
+      "O toca «Estado de WhatsApp» o «Historia de Instagram» para subir la imagen de tu árbol con el link."
+     ],
+     "note": "Cualquiera que abra tu link puede dejarte un regalo."
+    }
+   },
+   "why": {
+    "q": "¿Por qué tengo que compartirlo?",
+    "a": "Porque los regalos te los dejan otras personas, y solo pueden entrar con tu link. Si nadie lo tiene, el árbol se queda vacío."
+   },
+   "leave": {
+    "q": "¿Cómo dejo un regalo?",
+    "a": {
+     "steps": [
+      "Toca «Dejar un regalo».",
+      "Elige la caja.",
+      "Escribe tu mensaje y fírmalo con tu nombre."
+     ],
+     "note": "Solo la persona dueña del árbol lo abre, el 25."
+    }
+   },
+   "private": {
+    "q": "¿Quién puede leer los mensajes?",
+    "a": {
+     "intro": "Solo la persona dueña del árbol, y solo desde el 25 de diciembre.",
+     "points": [
+      "Quien visita el árbol ve las cajas, pero no quién las dejó ni qué dicen.",
+      "Al dejar un regalo, el mensaje y la firma pasan por un filtro que detecta mensajes hirientes."
+     ]
+    }
+   },
+   "when": {
+    "q": "¿Cuándo se abren los regalos?",
+    "a": {
+     "intro": "El 25 de diciembre a medianoche, en la hora de quien creó el árbol.",
+     "note": "Antes, esa persona ve cuántos regalos hay y de quién son, pero no puede abrirlos."
+    }
+   },
+   "code": {
+    "q": "¿Para qué es el código de acceso?",
+    "a": {
+     "intro": "Demuestra que el árbol es tuyo: con él abres tus regalos desde cualquier teléfono.",
+     "points": [
+      "Lo ves al crear el árbol y en «Mi código de acceso».",
+      "Guárdalo bien: sin él no puedes abrir tus regalos desde otro teléfono, y si lo pierdes **no hay forma de recuperarlo**."
+     ]
+    }
+   },
+   "back": {
+    "q": "¿Cómo vuelvo a entrar a mi árbol?",
+    "a": {
+     "intro": "En el teléfono donde lo creaste, abre el link de tu árbol: ya te reconoce. En otro teléfono:",
+     "steps": [
+      "Entra a beewishes.app.",
+      "Toca «Entra con tu código».",
+      "Escribe el código del árbol y tu código de acceso."
+     ]
+    }
+   },
+   "undo": {
+    "q": "¿Puedo borrar un regalo que dejé?",
+    "a": {
+     "intro": "Sí, durante las 24 horas siguientes:",
+     "steps": [
+      "Abre ese árbol en el mismo teléfono y en la misma app donde lo dejaste. Si fue dentro de Instagram o TikTok, ábrelo desde ahí, no desde Safari o Chrome.",
+      "Toca «Borrar mi regalo», debajo de «Crea el tuyo»."
+     ],
+     "note": "Si lo abres en otra app, en otro navegador o en modo privado, la opción no aparece. Después de 24 horas ya no se puede borrar."
+    }
+   },
+   "lost": {
+    "q": "Perdí mi código de acceso",
+    "a": {
+     "intro": "Prueba esto en orden:",
+     "steps": [
+      "Abre el link de tu árbol en el mismo teléfono y en la misma app donde lo creaste. Si fue dentro de Instagram o TikTok, ábrelo desde ahí, no desde Safari o Chrome.",
+      "Si te reconoce, toca «Mi código de acceso» y ahí está.",
+      "Si no, búscalo en tu galería (la imagen o la captura) o en el correo que te hayas mandado."
+     ],
+     "note": "Guárdalo bien cuando lo encuentres: si no aparece en ninguno de esos lugares, **no hay forma de recuperarlo**."
+    }
+   },
+   "look": {
+    "q": "¿Puedo cambiar cómo se ve mi árbol?",
+    "a": "Sí. Toca «Personalizar árbol» junto al árbol para cambiar el esmalte, el remate, las luces, los adornos y el suelo."
+   },
+   "limit": {
+    "q": "¿Cuántos regalos caben en el árbol?",
+    "a": {
+     "intro": "Cada árbol tiene un máximo de regalos, que es bastante alto. Cuando llega, ya no deja agregar más.",
+     "note": "Debajo del árbol se ven solo unas 11 cajas, pero es lo que se dibuja: todos los regalos cuentan y los abres el 25 de diciembre."
+    }
+   },
+   "rename": {
+    "q": "¿Puedo cambiar el nombre de mi árbol?",
+    "a": {
+     "intro": "No, el nombre no se cambia después de crear el árbol.",
+     "points": [
+      "Si quieres otro, crea un árbol nuevo (es gratis).",
+      "Los regalos que ya te dejaron se quedan en el árbol anterior."
+     ]
+    }
+   },
+   "free": {
+    "q": "¿Cuesta algo? ¿Necesito una cuenta?",
+    "a": "No. Es gratis y no hace falta crear ninguna cuenta."
+   }
+  }
+ },
+ "undo": {
+  "open": "Borrar mi regalo",
+  "title": "Borrar tu regalo",
+  "body": {
+   "fn": [
+    "Si te equivocaste de árbol, puedes quitarlo. 1 ya no lo verá. Se puede hasta 24 horas después de dejarlo.",
+    "Si te equivocaste de árbol, puedes quitarlo. 3 ya no lo verá. Se puede hasta 24 horas después de dejarlo.",
+    "Si te equivocaste de árbol, puedes quitarlo. 5 ya no lo verá. Se puede hasta 24 horas después de dejarlo."
+   ]
+  },
+  "signed": {
+   "fn": [
+    "Firmado como 1, a las gift",
+    "Firmado como 3, a las gift",
+    "Firmado como 5, a las gift"
+   ]
+  },
+  "delete": "Borrar",
+  "deleting": "Borrando…",
+  "done": "Borraste tu regalo."
+ },
+ "errors": {
+  "tooFast": "Vas muy rápido. Espera un minuto e inténtalo otra vez.",
+  "needName": "Escribe tu nombre para ponerlo en el árbol.",
+  "giftsTooFast": "Dejaste varios regalos seguidos. Espera un minuto.",
+  "giftsHourLimit": "Ya dejaste 5 regalos en este árbol en la última hora. Vuelve más tarde para dejar otro.",
+  "treeBusy": "Este árbol está recibiendo muchos regalos ahora mismo. Espera un minuto e inténtalo otra vez.",
+  "treeGone": "Este árbol ya no existe.",
+  "signGift": "Firma tu regalo con tu nombre.",
+  "needMessage": "Escribe un mensaje: es lo que se abre el 25.",
+  "badGift": "Ese regalo no es válido. Elige forma, material y color.",
+  "robot": "No pudimos comprobar que no eres un robot. Vuelve a intentarlo.",
+  "reload": "BeeWishes se actualizó. Recarga la página e inténtalo de nuevo.",
+  "hurtful": "Este mensaje no se puede dejar porque parece hiriente. Cámbialo y vuelve a intentarlo.",
+  "hurtfulName": "Ese nombre no se puede usar porque parece hiriente. Cámbialo y vuelve a intentarlo.",
+  "full": "Este árbol ya no tiene espacio para más regalos.",
+  "giftGone": "Ese regalo ya no está en el árbol.",
+  "notYourGift": "Ese regalo no se dejó desde este teléfono.",
+  "undoExpired": "Ya no se puede borrar: pasaron 24 horas o los regalos ya se abrieron."
+ },
+ "notFound": {
+  "title": "Este árbol no existe",
+  "body": "Revisa que el link esté completo. Si te lo mandaron por WhatsApp, a veces se corta al copiarlo.",
+  "cta": "Crear mi árbol"
+ },
+ "og": {
+  "tree": "El árbol",
+  "of": {
+   "fn": [
+    "de 1",
+    "de 3",
+    "de 5"
+   ]
+  },
+  "sub": "Déjale un regalo con un mensaje. Se abre el 25 de diciembre.",
+  "none": "Todavía no tiene regalos",
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "homeTitle": "Crea tu árbol y deja que te llenen de regalos.",
+  "homeSub1": "Se abren el 25 de diciembre.",
+  "homeSub2": "Gratis y sin cuentas."
+ }
+}

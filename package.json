@@ -1,0 +1,56 @@
+{
+  "name": "beewishes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "dev": "next dev",
+    "preview": "next build && next start",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lottie:build": "node scripts/build-loader-lottie.mjs",
+    "music:upload": "node scripts/upload-music.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/edu-vic-wa-nt-hand": "^5.3.1",
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@lottiefiles/dotlottie-react": "^0.22.4",
+    "@react-three/fiber": "9.8.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "@t3-oss/env-nextjs": "^0.13.11",
+    "@trpc/client": "^11.37.2",
+    "@trpc/server": "^11.37.2",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "15.0.3",
+    "next": "^16.5.3",
+    "postgres": "^4.3.0",
+    "qrcode": "1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "superjson": "^2.2.7",
+    "three": "0.188.0",
+    "uploadthing": "^7.7.4",
+    "zod": "^4.6.7",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.188.0",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2"
+  },
+  "ct3aMetadata": {
+    "initVersion": "7.40.0"
+  },
+  "packageManager": "pnpm@10.15.0"
+}

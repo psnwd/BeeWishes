@@ -1,0 +1,206 @@
+{
+  "title": "Comment fonctionne BeeWishes : un sapin de Noël que tes amis remplissent de cadeaux",
+  "description": "BeeWishes est un sapin de Noël 3D gratuit à partager avec tes amis. Ils laissent des cadeaux et des lettres, et tu les ouvres le 25 décembre. Codes, confidentialité, astuces et FAQ.",
+  "eyebrow": "Comment ça marche",
+  "h1": "Un sapin de Noël que tes amis remplissent de cadeaux",
+  "lede": "BeeWishes transforme un lien en rituel de Noël partagé : tes amis laissent des cadeaux emballés et des lettres sous ton sapin, et tu les ouvres tous le 25 décembre.",
+  "byline": "Par Francis",
+  "updatedLabel": "Mis à jour le 22 décembre 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "Sur cette page",
+  "intro": "BeeWishes est une application web gratuite qui offre un sapin de Noël 3D à partager avec tes amis et ta famille. Tu crées le sapin, tu envoies un lien, et toute personne invitée peut laisser un cadeau emballé avec un message personnel. Le sapin reste scellé jusqu'au 25 décembre, quand tu ouvres chaque lettre une par une. Sans compte, sans appli et sans publicité.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "Qu'est-ce que BeeWishes ?",
+      "paragraphs": [
+        "BeeWishes est un sapin de Noël gratuit dans le navigateur, que tu partages avec un seul lien. Son nom évoque les abeilles qui remplissent le sapin et les vœux qu'elles laissent dessous ; il associe un sapin 3D réaliste, avec des lumières chaudes, des décorations, une cime et des boîtes cadeaux à motifs, à une interface de papier éditoriale pour écrire et lire des lettres.",
+        "Toute personne qui a le lien de ton sapin peut laisser un cadeau. Toi seul, en tant que propriétaire du sapin, peux ouvrir les lettres, et seulement à partir du 25 décembre. Cela fonctionne sur téléphone et sur ordinateur en anglais, espagnol, portugais, français et allemand."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "Comment fonctionne BeeWishes ?",
+      "paragraphs": [
+        "BeeWishes se prépare en une minute environ et ne demande aucun compte. Il y a trois étapes : créer ton sapin, partager un lien et ouvrir les cadeaux le 25 décembre."
+      ],
+      "steps": [
+        {
+          "title": "Crée ton sapin.",
+          "text": "Choisis ton prénom, la couleur, la cime, les lumières, les décorations et la scène, puis ouvre la section Scène pour la lumière principale, la couleur du mur, la guirlande et la neige. Chaque changement apparaît tout de suite sur le sapin 3D. BeeWishes te donne un code de sapin de 6 caractères et un code d'accès secret de 8 caractères."
+        },
+        {
+          "title": "Partage un lien.",
+          "text": "Appuie sur « Partager mon sapin » pour copier ton lien, utiliser le partage de ton téléphone ou enregistrer une carte au format story avec un aperçu de ton sapin et un QR code pour ton statut WhatsApp ou ta story Instagram."
+        },
+        {
+          "title": "Ouvre le 25 décembre.",
+          "text": "Les cadeaux restent verrouillés pour tout le monde jusqu'à minuit le 25 décembre. Quand le sapin s'ouvre, ouvre chaque lettre une par une ; les lettres ouvertes restent dans ton archive « Mes lettres », où tu peux les rechercher."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Comment laisser un cadeau sous un sapin ?",
+      "paragraphs": [
+        "Ouvre le lien du sapin que quelqu'un t'a envoyé. Tu n'as jamais besoin d'un compte, d'une adresse e-mail ou du code d'accès du sapin. Les visiteurs voient les boîtes emballées et le nombre de cadeaux. Ils ne voient jamais les messages ni qui les a envoyés."
+      ],
+      "steps": [
+        {
+          "title": "Appuie sur « Laisser un cadeau ».",
+          "text": "Un parcours en deux étapes s'ouvre avec un aperçu 3D en direct de la boîte que tu prépares."
+        },
+        {
+          "title": "Choisis la boîte.",
+          "text": "Choisis une forme (cube, haut, plat ou boîte ronde), une matière comme mat, brillant, métallique, holographique, rayures, tartan ou flocons, une couleur et un ruban."
+        },
+        {
+          "title": "Écris ton message.",
+          "text": "Ajoute jusqu'à 400 caractères, signe avec ton prénom ou reste anonyme, puis dépose-le sous le sapin. Tu peux supprimer un cadeau dans les 24 heures après l'avoir laissé."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Quand les cadeaux s'ouvrent-ils ?",
+      "paragraphs": [
+        "Chaque sapin BeeWishes s'ouvre à minuit le 25 décembre (le jour de Noël), dans le fuseau horaire de la personne qui a créé le sapin. Jusque-là, un compte à rebours s'affiche sur la page du sapin : le propriétaire voit combien de cadeaux sont arrivés et de qui ils viennent, tandis que les invités ne voient que les boîtes emballées et le nombre total.",
+        "Chaque sapin peut contenir jusqu'à 48 cadeaux. Une fois un cadeau ouvert, sa lettre reste sur ton appareil dans « Mes lettres », où tu peux la rechercher par le prénom de l'expéditeur et la relire."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Qui peut lire ton message ?",
+      "paragraphs": [
+        "Seul le propriétaire du sapin peut lire le message d'un cadeau, et seulement après l'ouverture du sapin le 25 décembre. Les invités ne reçoivent jamais les messages ni les noms des expéditeurs, et le serveur bloque l'ouverture d'un cadeau avant le 25 décembre."
+      ],
+      "list": [
+        "Les messages et les noms des expéditeurs passent par un filtre intégré qui repère les propos injurieux ou menaçants en anglais, espagnol, portugais, français et allemand avant d'enregistrer le cadeau.",
+        "Les cadeaux anonymes restent anonymes, même pour le propriétaire.",
+        "Les noms et les messages ne sont jamais montrés aux visiteurs ; ils ne voient que les boîtes emballées.",
+        "La création d'un sapin et l'envoi d'un cadeau peuvent être protégés par la vérification humaine Cloudflare Turnstile.",
+        "Il n'y a ni compte, ni mot de passe, ni traceur publicitaire tiers."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Quelle est la différence entre le code du sapin et le code d'accès ?",
+      "paragraphs": [
+        "BeeWishes utilise deux codes. Le code du sapin est public et identifie ton sapin ; le code d'accès est secret et prouve que le sapin est à toi sur n'importe quel appareil."
+      ],
+      "table": {
+        "headers": [
+          "Détail",
+          "Code du sapin",
+          "Code d'accès"
+        ],
+        "rows": [
+          [
+            "Longueur",
+            "6 caractères",
+            "8 caractères, comme ABCD-EFGH"
+          ],
+          [
+            "Rôle",
+            "La fin du lien de ton sapin ; toute personne qui l'a peut laisser un cadeau",
+            "Prouve que tu es le propriétaire pour ouvrir les cadeaux depuis n'importe quel téléphone"
+          ],
+          [
+            "Qui le voit",
+            "Toute personne à qui tu partages le lien",
+            "Toi seulement. Ne le partage jamais"
+          ],
+          [
+            "Où le trouver",
+            "Dans ton lien partagé, par exemple beewishes.app/a/k7qm2x",
+            "Sur la carte affichée à la création du sapin, et sous « Mon code d'accès »"
+          ]
+        ]
+      },
+      "callout": "Garde ton code d'accès en sécurité. Par sécurité, BeeWishes ne l'envoie jamais par message, et si tu le perds, il n'y a aucun moyen de le récupérer depuis le serveur."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Comment retrouver ton sapin ou récupérer un code perdu ?",
+      "paragraphs": [
+        "Sur le téléphone et le navigateur où tu as créé le sapin, ouvrir le lien de ton sapin te reconnaît automatiquement. Sur un autre appareil, appuie sur « Ouvre-le avec ton code », colle le lien du sapin ou saisis le code du sapin de 6 caractères et, si tu l'as, ton code d'accès de 8 caractères."
+      ],
+      "list": [
+        "Ouvre le lien du sapin dans le même navigateur ou le même navigateur intégré qu'avant (par exemple Instagram ou TikTok) : les sapins sont enregistrés par navigateur.",
+        "S'il te reconnaît, appuie sur « Mon code d'accès » et il s'affiche.",
+        "Regarde dans tes photos la carte de code enregistrée ou une capture, ou cherche dans tes messages le lien du sapin que tu as partagé.",
+        "Va sur la page de récupération de code pour voir tous les sapins enregistrés dans ce navigateur et copier leur lien."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Peut-on changer l'apparence de son sapin ?",
+      "paragraphs": [
+        "Oui. Ouvre « Personnaliser le sapin » pour changer la couleur, la cime, les lumières, les décorations et le sol à tout moment, avec un aperçu 3D en direct. Dans la section Scène, tu peux passer la lumière principale entre Lumineuse, Douce et Crépuscule, choisir un mur Crème, Sauge ou Argile, ajouter une guirlande de perles ou de bois et activer ou couper la neige. Le nom du sapin est fixé une fois qu'il est créé."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Comment faire remplir ton sapin par tes amis ?",
+      "paragraphs": [
+        "Un sapin se remplit quand les gens voient le lien et la date. Voici quelques idées qui marchent :"
+      ],
+      "list": [
+        "Publie ta carte story sur ton statut WhatsApp ou ta story Instagram : elle contient un aperçu de ton sapin, la date et un QR code vers ton lien.",
+        "Envoie le lien directement aux amis et à la famille qui écrivent toujours les plus beaux messages.",
+        "Précise que les cadeaux s'ouvrent le 25 décembre et qu'en laisser un prend moins d'une minute, sans compte.",
+        "Partage-le tôt en décembre pour que les gens profitent du compte à rebours."
+      ]
+    }
+  ],
+  "faqHeading": "Questions fréquentes",
+  "faqs": [
+    {
+      "q": "BeeWishes est-il gratuit ?",
+      "a": "Oui. BeeWishes est entièrement gratuit, sans publicité et sans compte. Tu peux le soutenir par un don facultatif."
+    },
+    {
+      "q": "Faut-il télécharger une appli ?",
+      "a": "Non. BeeWishes fonctionne dans ton navigateur sur iPhone, Android, tablette ou ordinateur. Sur téléphone, tu peux l'ajouter à ton écran d'accueil comme n'importe quel site."
+    },
+    {
+      "q": "Puis-je ouvrir mes cadeaux avant le 25 décembre ?",
+      "a": "Non. Les cadeaux restent verrouillés pour tout le monde jusqu'à minuit le 25 décembre, dans le fuseau horaire de la personne qui a créé le sapin."
+    },
+    {
+      "q": "Qui peut voir les cadeaux que je laisse ?",
+      "a": "Toute personne avec le lien du sapin voit qu'un cadeau emballé a été ajouté et combien de cadeaux contient le sapin. Seul le propriétaire du sapin peut l'ouvrir et lire le message, à partir du 25 décembre."
+    },
+    {
+      "q": "Puis-je supprimer un cadeau laissé sous le sapin de quelqu'un ?",
+      "a": "Oui, dans les 24 heures après l'avoir laissé. Ouvre le même sapin sur le même téléphone et le même navigateur où tu as laissé le cadeau, puis appuie sur « Supprimer mon cadeau »."
+    },
+    {
+      "q": "Combien de cadeaux un sapin peut-il contenir ?",
+      "a": "Jusqu'à 48 cadeaux. Tous comptent, même si seule une dizaine de boîtes est dessinée sous le sapin en 3D."
+    },
+    {
+      "q": "Puis-je créer plusieurs sapins ?",
+      "a": "Oui. Tu peux créer autant de sapins que tu veux, pour la famille, les amis, une classe ou des collègues, et passer de l'un à l'autre parmi ceux enregistrés dans ce navigateur."
+    },
+    {
+      "q": "Que devient mon sapin après Noël ?",
+      "a": "Ton sapin et ses lettres ouvertes restent disponibles à son lien. Si le 25 décembre est passé, un nouveau sapin fixe sa date d'ouverture au 25 décembre suivant."
+    },
+    {
+      "q": "Quelles langues BeeWishes prend-il en charge ?",
+      "a": "BeeWishes est disponible en anglais, espagnol, portugais, français et allemand, y compris le centre d'aide."
+    }
+  ],
+  "cta": {
+    "heading": "Crée ton sapin en moins d'une minute",
+    "body": "Choisis un prénom et un style, partage un lien et laisse les cadeaux arriver.",
+    "primary": "Créer mon sapin",
+    "secondary": "Ouvrir avec un code"
+  },
+  "footer": {
+    "home": "Accueil BeeWishes",
+    "code": "Récupérer mon code",
+    "note": "Gratuit, sans compte. Fait avec soin par Francis."
+  }
+}

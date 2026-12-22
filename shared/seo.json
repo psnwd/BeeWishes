@@ -1,0 +1,540 @@
+{
+  "site": {
+    "name": "BeeWishes",
+    "defaultUrl": "https://beewishes.app",
+    "author": "Francis",
+    "kofi": "https://ko-fi.com/B1U228EJ3B",
+    "updatedISO": "2026-12-22",
+    "ogImage": {
+      "en": "/og-image.png",
+      "es": "/og-image-es.png",
+      "pt": "/og-image-pt.png",
+      "fr": "/og-image.png",
+      "de": "/og-image.png"
+    },
+    "ogImageAlt": {
+      "en": "BeeWishes: a paper-style illustration of a Christmas tree with wrapped gifts and the words: Your friends fill the tree.",
+      "es": "BeeWishes: ilustración de un árbol de Navidad con regalos envueltos y el texto: Tus amigos llenan el árbol.",
+      "pt": "BeeWishes: ilustração de uma árvore de Natal com presentes embrulhados e o texto: Seus amigos enchem a árvore.",
+      "fr": "BeeWishes : illustration sur papier d’un sapin de Noël avec des cadeaux emballés et le texte : Tes amis remplissent le sapin.",
+      "de": "BeeWishes: eine Papier-Illustration eines Weihnachtsbaums mit verpackten Geschenken und dem Text: Deine Freunde füllen den Baum."
+    },
+    "applicationCategory": "LifestyleApplication",
+    "featureList": [
+      "Shareable 3D Christmas tree in the browser",
+      "Friends leave wrapped gifts with private messages",
+      "Gifts unlock on December 25 in the tree creator's time zone",
+      "Up to 48 gifts per tree with private messages that open on Christmas Day",
+      "Customizable colours, toppers, lights, ornaments, pets and scene",
+      "Tree music: choose songs that play while friends visit the tree",
+      "Thank-you notes and downloadable cards after a gift is opened",
+      "Story card with QR code, calendar reminder and installable web app",
+      "English, Spanish, Portuguese, French and German"
+    ],
+    "github": "https://github.com/psnwd",
+    "sameAs": [
+      "https://ko-fi.com/B1U228EJ3B",
+      "https://github.com/psnwd"
+    ],
+    "keywords": [
+      "virtual Christmas tree",
+      "group Christmas gift exchange",
+      "friends leave gifts online",
+      "free online Christmas card",
+      "Secret Santa alternative",
+      "3D Christmas tree"
+    ]
+  },
+  "locales": {
+    "en": {
+      "label": "English",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "ogLocale": "en_US",
+      "topbar": {
+        "home": "BeeWishes, home",
+        "guide": "How it works",
+        "code": "Open with a code",
+        "nav": "Site"
+      },
+      "home": {
+        "title": "BeeWishes: A Christmas tree your friends fill with gifts",
+        "description": "Make a free 3D Christmas tree, share one link and let friends leave gifts with messages. You open every gift on December 25. No account needed.",
+        "h1a": "Your friends",
+        "h1b": "fill the tree.",
+        "lede": "They leave gifts and letters here; you open them on December 25.",
+        "facts": [
+          {
+            "value": "6",
+            "label": "letters in a tree code"
+          },
+          {
+            "value": "8",
+            "label": "characters in an access code"
+          },
+          {
+            "value": "25",
+            "label": "December, when gifts open"
+          }
+        ],
+        "make": "Make a tree",
+        "enterCode": "Open it with your code",
+        "howItWorks": "How BeeWishes works",
+        "support": "Support with a donation",
+        "noscript": "BeeWishes is a 3D Christmas tree your friends fill with gifts and letters. The interactive tree needs JavaScript. Read how BeeWishes works in the guide, or open your tree with your code."
+      },
+      "code": {
+        "title": "Recover your tree code and access code | BeeWishes",
+        "description": "Find the trees saved in this browser, open your tree with its 6-character tree code and 8-character access code, or learn what each code is for.",
+        "eyebrow": "Code recovery",
+        "h1": "Your access code",
+        "lede": "The trees made or opened in this browser. Open one with its code, or start over.",
+        "caption": "Open a tree with its code",
+        "cards": [
+          {
+            "h": "What is each code?",
+            "p": "The 6-character tree code is public and lives at the end of your link. The 8-character access code is secret and proves the tree is yours."
+          },
+          {
+            "h": "Where else to look",
+            "p": "Check your photos for a saved code card or screenshot of your code, or search your own messages for the tree link you shared."
+          }
+        ],
+        "lookup": {
+          "h": "Open a tree with its code",
+          "p": "Paste a tree link, or type the tree code and optional access code. If it's yours, we'll save it to this browser.",
+          "cta": "Make a new tree"
+        },
+        "howTitle": "How BeeWishes works",
+        "howBody": "BeeWishes is a free 3D Christmas tree your friends fill with gifts and letters that open on December 25.",
+        "footer": {
+          "home": "Back to home",
+          "guide": "How BeeWishes works"
+        }
+      },
+      "tree": {
+        "title": "{name}'s Christmas tree: leave a gift | BeeWishes",
+        "description": "{name} has a BeeWishes Christmas tree. Leave a gift with a message under the tree. {name} opens every gift on December 25.",
+        "h1": "{name}'s tree",
+        "badgeGuest": "Visiting",
+        "badgeOwner": "Your tree",
+        "madeOn": "Made on {date}",
+        "giftsOne": "1 gift",
+        "giftsMany": "{n} gifts",
+        "opensIn": "Gifts open in",
+        "days": "days",
+        "hrs": "hrs",
+        "min": "min",
+        "season": "Christmas {year}",
+        "openedNote": "The gifts are ready to open.",
+        "waitNote": "Who left a gift stays hidden until it opens.",
+        "leaveGift": "Leave a gift for {name}",
+        "firstGift": "The tree is waiting for its first gift.",
+        "makeOwn": "Make your own tree",
+        "noscript": "Leaving a gift and opening the tree need JavaScript. Read how BeeWishes works, or open the link in a browser with JavaScript enabled."
+      },
+      "notFound": {
+        "title": "Page not found",
+        "body": "The page you're looking for doesn't exist or has moved.",
+        "cta": "Go to BeeWishes home",
+        "guideCta": "How BeeWishes works",
+        "treeMetaTitle": "Tree not found | BeeWishes",
+        "treeTitle": "This tree doesn't exist",
+        "treeBody": "Check that the link is complete. Links sent over WhatsApp sometimes get cut when copied.",
+        "treeCta": "Make my tree"
+      }
+    },
+    "es": {
+      "label": "Español",
+      "htmlLang": "es",
+      "hreflang": "es",
+      "ogLocale": "es_ES",
+      "topbar": {
+        "home": "BeeWishes, inicio",
+        "guide": "Cómo funciona",
+        "code": "Abrir con un código",
+        "nav": "Sitio"
+      },
+      "home": {
+        "title": "BeeWishes: Un árbol de Navidad que tus amigos llenan de regalos",
+        "description": "Crea gratis un árbol de Navidad en 3D, comparte un link y deja que tus amigos te dejen regalos con mensajes. Los abres todos el 25 de diciembre.",
+        "h1a": "Tus amigos",
+        "h1b": "llenan el árbol.",
+        "lede": "Te dejan regalos y cartas aquí; los abres el 25 de diciembre.",
+        "facts": [
+          {
+            "value": "6",
+            "label": "letras tiene el código de árbol"
+          },
+          {
+            "value": "8",
+            "label": "caracteres tiene el código de acceso"
+          },
+          {
+            "value": "25",
+            "label": "diciembre, cuando se abren los regalos"
+          }
+        ],
+        "make": "Crear un árbol",
+        "enterCode": "Ábrelo con tu código",
+        "howItWorks": "Cómo funciona BeeWishes",
+        "support": "Apóyalo con una donación",
+        "noscript": "BeeWishes es un árbol de Navidad en 3D que tus amigos llenan de regalos y cartas. El árbol interactivo necesita JavaScript: lee cómo funciona BeeWishes en la guía o abre tu árbol con tu código."
+      },
+      "code": {
+        "title": "Recupera tu código de árbol y tu código de acceso | BeeWishes",
+        "description": "Encuentra los árboles guardados en este navegador, abre tu árbol con su código de 6 caracteres y su código de acceso de 8, o descubre para qué sirve cada uno.",
+        "eyebrow": "Recuperar código",
+        "h1": "Tu código de acceso",
+        "lede": "Los árboles creados o abiertos en este navegador. Abre uno con su código o empieza de nuevo.",
+        "caption": "Abre un árbol con su código",
+        "cards": [
+          {
+            "h": "¿Para qué es cada código?",
+            "p": "El código de árbol de 6 caracteres es público y va al final de tu link. El código de acceso de 8 caracteres es secreto y demuestra que el árbol es tuyo."
+          },
+          {
+            "h": "Dónde más buscar",
+            "p": "Mira tus fotos por si guardaste la tarjeta de tu código o una captura, o busca en tus mensajes el link del árbol que compartiste."
+          }
+        ],
+        "lookup": {
+          "h": "Abre un árbol con su código",
+          "p": "Pega el link del árbol o escribe el código del árbol y el código de acceso si es tuyo. Si es tuyo, lo guardaremos en este navegador.",
+          "cta": "Crear un árbol nuevo"
+        },
+        "howTitle": "Cómo funciona BeeWishes",
+        "howBody": "BeeWishes es un árbol de Navidad 3D gratis que tus amigos llenan de regalos y cartas que se abren el 25 de diciembre.",
+        "footer": {
+          "home": "Volver al inicio",
+          "guide": "Cómo funciona BeeWishes"
+        }
+      },
+      "tree": {
+        "title": "El árbol de Navidad de {name}: deja un regalo | BeeWishes",
+        "description": "{name} tiene un árbol de Navidad en BeeWishes. Déjale un regalo con un mensaje debajo del árbol: {name} abrirá todos los regalos el 25 de diciembre.",
+        "h1": "El árbol de {name}",
+        "badgeGuest": "De visita",
+        "badgeOwner": "Tu árbol",
+        "madeOn": "Creado el {date}",
+        "giftsOne": "1 regalo",
+        "giftsMany": "{n} regalos",
+        "opensIn": "Los regalos se abren en",
+        "days": "días",
+        "hrs": "horas",
+        "min": "min",
+        "season": "Navidad {year}",
+        "openedNote": "Los regalos ya se pueden abrir.",
+        "waitNote": "Quién dejó cada regalo se revela cuando se abre.",
+        "leaveGift": "Dejar un regalo a {name}",
+        "firstGift": "El árbol espera su primer regalo.",
+        "makeOwn": "Crear mi propio árbol",
+        "noscript": "Para dejar un regalo y abrir el árbol hace falta JavaScript. Lee cómo funciona BeeWishes o abre el link en un navegador con JavaScript activado."
+      },
+      "notFound": {
+        "title": "Página no encontrada",
+        "body": "La página que buscas no existe o se ha movido.",
+        "cta": "Ir al inicio de BeeWishes",
+        "guideCta": "Cómo funciona BeeWishes",
+        "treeMetaTitle": "Árbol no encontrado | BeeWishes",
+        "treeTitle": "Este árbol no existe",
+        "treeBody": "Revisa que el link esté completo. A veces los links de WhatsApp se cortan al copiarlos.",
+        "treeCta": "Crear mi árbol"
+      }
+    },
+    "pt": {
+      "label": "Português",
+      "htmlLang": "pt-BR",
+      "hreflang": "pt-BR",
+      "ogLocale": "pt_BR",
+      "topbar": {
+        "home": "BeeWishes, início",
+        "guide": "Como funciona",
+        "code": "Abrir com um código",
+        "nav": "Site"
+      },
+      "home": {
+        "title": "BeeWishes: Uma árvore de Natal que seus amigos enchem de presentes",
+        "description": "Crie grátis uma árvore de Natal em 3D, compartilhe um link e deixe seus amigos te deixarem presentes com mensagens. Você abre tudo em 25 de dezembro.",
+        "h1a": "Seus amigos",
+        "h1b": "enchem a árvore.",
+        "lede": "Eles deixam presentes e cartas aqui; você abre em 25 de dezembro.",
+        "facts": [
+          {
+            "value": "6",
+            "label": "letras tem o código da árvore"
+          },
+          {
+            "value": "8",
+            "label": "caracteres tem o código de acesso"
+          },
+          {
+            "value": "25",
+            "label": "dezembro, quando os presentes abrem"
+          }
+        ],
+        "make": "Criar uma árvore",
+        "enterCode": "Abra com seu código",
+        "howItWorks": "Como funciona o BeeWishes",
+        "support": "Apoie com uma doação",
+        "noscript": "O BeeWishes é uma árvore de Natal em 3D que seus amigos enchem de presentes e cartas. A árvore interativa precisa de JavaScript: leia como funciona o BeeWishes no guia ou abra sua árvore com seu código."
+      },
+      "code": {
+        "title": "Recupere o código da árvore e o código de acesso | BeeWishes",
+        "description": "Encontre as árvores salvas neste navegador, abra sua árvore com o código de 6 caracteres e o código de acesso de 8, ou entenda para que serve cada código.",
+        "eyebrow": "Recuperar código",
+        "h1": "Seu código de acesso",
+        "lede": "As árvores criadas ou abertas neste navegador. Abra uma com o código ou comece de novo.",
+        "caption": "Abra uma árvore com o código",
+        "cards": [
+          {
+            "h": "Para que serve cada código?",
+            "p": "O código da árvore, de 6 caracteres, é público e fica no final do seu link. O código de acesso, de 8 caracteres, é secreto e prova que a árvore é sua."
+          },
+          {
+            "h": "Onde mais procurar",
+            "p": "Veja nas suas fotos se salvou o cartão do código ou uma captura de tela, ou procure nas mensagens o link da árvore que você compartilhou."
+          }
+        ],
+        "lookup": {
+          "h": "Abrir uma árvore com o código",
+          "p": "Cole o link da árvore ou digite o código da árvore e o código de acesso, se for sua. Se for sua, vamos salvá-la neste navegador.",
+          "cta": "Criar uma nova árvore"
+        },
+        "howTitle": "Como funciona o BeeWishes",
+        "howBody": "O BeeWishes é uma árvore de Natal 3D grátis que seus amigos enchem de presentes e cartas que abrem em 25 de dezembro.",
+        "footer": {
+          "home": "Voltar ao início",
+          "guide": "Como funciona o BeeWishes"
+        }
+      },
+      "tree": {
+        "title": "A árvore de Natal de {name}: deixe um presente | BeeWishes",
+        "description": "{name} tem uma árvore de Natal no BeeWishes. Deixe um presente com uma mensagem embaixo da árvore: {name} abre todos os presentes em 25 de dezembro.",
+        "h1": "A árvore de {name}",
+        "badgeGuest": "Visitando",
+        "badgeOwner": "Sua árvore",
+        "madeOn": "Criada em {date}",
+        "giftsOne": "1 presente",
+        "giftsMany": "{n} presentes",
+        "opensIn": "Os presentes abrem em",
+        "days": "dias",
+        "hrs": "horas",
+        "min": "min",
+        "season": "Natal {year}",
+        "openedNote": "Os presentes já podem ser abertos.",
+        "waitNote": "Quem deixou cada presente só aparece quando abrir.",
+        "leaveGift": "Deixar um presente para {name}",
+        "firstGift": "A árvore espera o primeiro presente.",
+        "makeOwn": "Criar minha própria árvore",
+        "noscript": "Para deixar um presente e abrir a árvore é preciso JavaScript. Leia como funciona o BeeWishes ou abra o link em um navegador com JavaScript ativado."
+      },
+      "notFound": {
+        "title": "Página não encontrada",
+        "body": "A página que você procura não existe ou mudou de lugar.",
+        "cta": "Ir para o início do BeeWishes",
+        "guideCta": "Como funciona o BeeWishes",
+        "treeMetaTitle": "Árvore não encontrada | BeeWishes",
+        "treeTitle": "Esta árvore não existe",
+        "treeBody": "Confira se o link está completo. Às vezes os links do WhatsApp ficam cortados ao copiar.",
+        "treeCta": "Criar minha árvore"
+      }
+    },
+    "fr": {
+      "label": "Français",
+      "htmlLang": "fr",
+      "hreflang": "fr",
+      "ogLocale": "fr_FR",
+      "topbar": {
+        "home": "BeeWishes, accueil",
+        "guide": "Comment ça marche",
+        "code": "Ouvrir avec un code",
+        "nav": "Site"
+      },
+      "home": {
+        "title": "BeeWishes : un sapin de Noël que tes amis remplissent de cadeaux",
+        "description": "Crée un sapin de Noël 3D gratuit, partage un lien et laisse tes amis te laisser des cadeaux avec des messages. Tu ouvres chaque cadeau le 25 décembre. Sans compte.",
+        "h1a": "Tes amis",
+        "h1b": "remplissent le sapin.",
+        "lede": "Ils laissent ici cadeaux et lettres ; tu les ouvres le 25 décembre.",
+        "facts": [
+          {
+            "value": "6",
+            "label": "lettres dans un code de sapin"
+          },
+          {
+            "value": "8",
+            "label": "caractères dans un code d’accès"
+          },
+          {
+            "value": "25",
+            "label": "décembre, jour d’ouverture des cadeaux"
+          }
+        ],
+        "make": "Créer un sapin",
+        "enterCode": "Ouvre-le avec ton code",
+        "howItWorks": "Comment fonctionne BeeWishes",
+        "support": "Soutenir avec un don",
+        "noscript": "BeeWishes est un sapin de Noël 3D que tes amis remplissent de cadeaux et de lettres. Le sapin interactif a besoin de JavaScript. Lis comment fonctionne BeeWishes dans le guide, ou ouvre ton sapin avec ton code."
+      },
+      "code": {
+        "title": "Retrouve ton code de sapin et ton code d’accès | BeeWishes",
+        "description": "Retrouve les sapins enregistrés dans ce navigateur, ouvre ton sapin avec son code de 6 caractères et son code d’accès de 8 caractères, ou découvre à quoi sert chaque code.",
+        "eyebrow": "Récupérer un code",
+        "h1": "Ton code d’accès",
+        "lede": "Les sapins créés ou ouverts dans ce navigateur. Ouvre-en un avec son code, ou repars de zéro.",
+        "caption": "Ouvre un sapin avec son code",
+        "cards": [
+          {
+            "h": "À quoi sert chaque code ?",
+            "p": "Le code de sapin de 6 caractères est public et se trouve à la fin de ton lien. Le code d’accès de 8 caractères est secret et prouve que le sapin est à toi."
+          },
+          {
+            "h": "Où chercher ailleurs",
+            "p": "Regarde tes photos pour une carte de code enregistrée ou une capture de ton code, ou cherche dans tes messages le lien du sapin que tu as partagé."
+          }
+        ],
+        "lookup": {
+          "h": "Ouvre un sapin avec son code",
+          "p": "Colle un lien de sapin, ou saisis le code du sapin et le code d’accès facultatif. S’il est à toi, nous l’enregistrerons dans ce navigateur.",
+          "cta": "Créer un nouveau sapin"
+        },
+        "howTitle": "Comment fonctionne BeeWishes",
+        "howBody": "BeeWishes est un sapin de Noël 3D gratuit que tes amis remplissent de cadeaux et de lettres qui s’ouvrent le 25 décembre.",
+        "footer": {
+          "home": "Retour à l’accueil",
+          "guide": "Comment fonctionne BeeWishes"
+        }
+      },
+      "tree": {
+        "title": "Le sapin de Noël de {name} : laisse un cadeau | BeeWishes",
+        "description": "{name} a un sapin de Noël sur BeeWishes. Laisse un cadeau avec un message sous le sapin. {name} ouvre chaque cadeau le 25 décembre.",
+        "h1": "Le sapin de {name}",
+        "badgeGuest": "Visite",
+        "badgeOwner": "Ton sapin",
+        "madeOn": "Créé le {date}",
+        "giftsOne": "1 cadeau",
+        "giftsMany": "{n} cadeaux",
+        "opensIn": "Les cadeaux s’ouvrent dans",
+        "days": "jours",
+        "hrs": "h",
+        "min": "min",
+        "season": "Noël {year}",
+        "openedNote": "Les cadeaux sont prêts à être ouverts.",
+        "waitNote": "L’auteur d’un cadeau reste caché jusqu’à son ouverture.",
+        "leaveGift": "Laisser un cadeau pour {name}",
+        "firstGift": "Le sapin attend son premier cadeau.",
+        "makeOwn": "Crée ton propre sapin",
+        "noscript": "Laisser un cadeau et ouvrir le sapin nécessitent JavaScript. Lis comment fonctionne BeeWishes, ou ouvre le lien dans un navigateur avec JavaScript activé."
+      },
+      "notFound": {
+        "title": "Page introuvable",
+        "body": "La page que tu cherches n’existe pas ou a été déplacée.",
+        "cta": "Aller à l’accueil de BeeWishes",
+        "guideCta": "Comment fonctionne BeeWishes",
+        "treeMetaTitle": "Sapin introuvable | BeeWishes",
+        "treeTitle": "Ce sapin n’existe pas",
+        "treeBody": "Vérifie que le lien est complet. Les liens envoyés par WhatsApp sont parfois coupés au copier-coller.",
+        "treeCta": "Créer mon sapin"
+      }
+    },
+    "de": {
+      "label": "Deutsch",
+      "htmlLang": "de",
+      "hreflang": "de",
+      "ogLocale": "de_DE",
+      "topbar": {
+        "home": "BeeWishes, Startseite",
+        "guide": "So funktioniert es",
+        "code": "Mit Code öffnen",
+        "nav": "Seite"
+      },
+      "home": {
+        "title": "BeeWishes: Ein Weihnachtsbaum, den deine Freunde mit Geschenken füllen",
+        "description": "Erstelle einen kostenlosen 3D-Weihnachtsbaum, teile einen Link und lass Freunde dir Geschenke mit Nachrichten hinterlassen. Du öffnest jedes Geschenk am 25. Dezember. Ohne Konto.",
+        "h1a": "Deine Freunde",
+        "h1b": "füllen den Baum.",
+        "lede": "Sie lassen hier Geschenke und Briefe; du öffnest sie am 25. Dezember.",
+        "facts": [
+          {
+            "value": "6",
+            "label": "Zeichen hat ein Baumcode"
+          },
+          {
+            "value": "8",
+            "label": "Zeichen hat ein Zugangscode"
+          },
+          {
+            "value": "25",
+            "label": "Dezember, wenn die Geschenke öffnen"
+          }
+        ],
+        "make": "Baum erstellen",
+        "enterCode": "Mit deinem Code öffnen",
+        "howItWorks": "So funktioniert BeeWishes",
+        "support": "Mit einer Spende unterstützen",
+        "noscript": "BeeWishes ist ein 3D-Weihnachtsbaum, den deine Freunde mit Geschenken und Briefen füllen. Der interaktive Baum braucht JavaScript. Lies im Leitfaden, wie BeeWishes funktioniert, oder öffne deinen Baum mit deinem Code."
+      },
+      "code": {
+        "title": "Baumcode und Zugangscode wiederfinden | BeeWishes",
+        "description": "Finde die in diesem Browser gespeicherten Bäume, öffne deinen Baum mit seinem 6-stelligen Baumcode und 8-stelligen Zugangscode, oder erfahre, wofür jeder Code ist.",
+        "eyebrow": "Code wiederfinden",
+        "h1": "Dein Zugangscode",
+        "lede": "Die Bäume, die in diesem Browser erstellt oder geöffnet wurden. Öffne einen mit seinem Code oder starte neu.",
+        "caption": "Einen Baum mit Code öffnen",
+        "cards": [
+          {
+            "h": "Wofür ist welcher Code?",
+            "p": "Der 6-stellige Baumcode ist öffentlich und steht am Ende deines Links. Der 8-stellige Zugangscode ist geheim und beweist, dass der Baum dir gehört."
+          },
+          {
+            "h": "Wo du noch suchen kannst",
+            "p": "Schau in deinen Fotos nach einer gespeicherten Code-Karte oder einem Screenshot deines Codes, oder suche in deinen Nachrichten nach dem geteilten Baumlink."
+          }
+        ],
+        "lookup": {
+          "h": "Einen Baum mit Code öffnen",
+          "p": "Füge einen Baumlink ein oder gib den Baumcode und optional den Zugangscode ein. Gehört er dir, speichern wir ihn in diesem Browser.",
+          "cta": "Neuen Baum erstellen"
+        },
+        "howTitle": "So funktioniert BeeWishes",
+        "howBody": "BeeWishes ist ein kostenloser 3D-Weihnachtsbaum, den deine Freunde mit Geschenken und Briefen füllen, die am 25. Dezember öffnen.",
+        "footer": {
+          "home": "Zurück zur Startseite",
+          "guide": "So funktioniert BeeWishes"
+        }
+      },
+      "tree": {
+        "title": "{name}s Weihnachtsbaum: Geschenk hinterlassen | BeeWishes",
+        "description": "{name} hat einen Weihnachtsbaum auf BeeWishes. Hinterlasse ein Geschenk mit Nachricht unter dem Baum. {name} öffnet jedes Geschenk am 25. Dezember.",
+        "h1": "{name}s Baum",
+        "badgeGuest": "Zu Besuch",
+        "badgeOwner": "Dein Baum",
+        "madeOn": "Erstellt am {date}",
+        "giftsOne": "1 Geschenk",
+        "giftsMany": "{n} Geschenke",
+        "opensIn": "Geschenke öffnen in",
+        "days": "Tage",
+        "hrs": "Std",
+        "min": "Min",
+        "season": "Weihnachten {year}",
+        "openedNote": "Die Geschenke sind bereit zum Öffnen.",
+        "waitNote": "Wer ein Geschenk hinterlassen hat, bleibt bis zum Öffnen verborgen.",
+        "leaveGift": "Geschenk für {name} hinterlassen",
+        "firstGift": "Der Baum wartet auf sein erstes Geschenk.",
+        "makeOwn": "Erstelle deinen eigenen Baum",
+        "noscript": "Zum Hinterlassen eines Geschenks und Öffnen des Baums brauchst du JavaScript. Lies, wie BeeWishes funktioniert, oder öffne den Link in einem Browser mit JavaScript."
+      },
+      "notFound": {
+        "title": "Seite nicht gefunden",
+        "body": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+        "cta": "Zur BeeWishes-Startseite",
+        "guideCta": "So funktioniert BeeWishes",
+        "treeMetaTitle": "Baum nicht gefunden | BeeWishes",
+        "treeTitle": "Diesen Baum gibt es nicht",
+        "treeBody": "Prüfe, ob der Link vollständig ist. Über WhatsApp verschickte Links werden beim Kopieren manchmal abgeschnitten.",
+        "treeCta": "Meinen Baum erstellen"
+      }
+    }
+  }
+}

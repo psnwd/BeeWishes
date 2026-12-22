@@ -1,0 +1,206 @@
+{
+  "title": "So funktioniert BeeWishes: Ein Weihnachtsbaum, den deine Freunde mit Geschenken füllen",
+  "description": "BeeWishes ist ein kostenloser 3D-Weihnachtsbaum zum Teilen mit Freunden. Sie hinterlassen Geschenke und Briefe, und du öffnest sie am 25. Dezember. Codes, Datenschutz, Tipps und FAQs.",
+  "eyebrow": "So funktioniert es",
+  "h1": "Ein Weihnachtsbaum, den deine Freunde mit Geschenken füllen",
+  "lede": "BeeWishes macht aus einem Link ein gemeinsames Weihnachtsritual: Freunde hinterlassen verpackte Geschenke und Briefe unter deinem Baum, und du öffnest sie alle am 25. Dezember.",
+  "byline": "Von Francis",
+  "updatedLabel": "Aktualisiert am 22. Dezember 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "Auf dieser Seite",
+  "intro": "BeeWishes ist eine kostenlose Web-App, die dir einen 3D-Weihnachtsbaum schenkt, den du mit Freunden und Familie teilen kannst. Du erstellst den Baum, schickst einen Link, und alle Eingeladenen können ein verpacktes Geschenk mit persönlicher Nachricht hinterlassen. Der Baum bleibt bis zum 25. Dezember versiegelt, dann öffnest du jeden Brief einzeln. Kein Konto, keine App und keine Werbung.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "Was ist BeeWishes?",
+      "paragraphs": [
+        "BeeWishes ist ein kostenloser Weihnachtsbaum im Browser, den du mit einem einzigen Link teilst. Der Name spielt auf die fleißigen Bienen an, die den Baum füllen, und auf die Wünsche, die sie darunter hinterlassen. Er verbindet eine realistische 3D-Tanne mit warmen Lichtern, Schmuck, Baumspitze und gemusterten Geschenkboxen mit einer redaktionellen Papier-Oberfläche zum Schreiben und Lesen von Briefen.",
+        "Alle mit deinem Baumlink können ein Geschenk hinterlassen. Nur du als Besitzer des Baums kannst die Briefe öffnen, und erst ab dem 25. Dezember. Es funktioniert auf Telefonen und Computern auf Englisch, Spanisch, Portugiesisch, Französisch und Deutsch."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "Wie funktioniert BeeWishes?",
+      "paragraphs": [
+        "BeeWishes ist in etwa einer Minute eingerichtet und braucht kein Konto. Es gibt drei Schritte: Baum erstellen, einen Link teilen und die Geschenke am 25. Dezember öffnen."
+      ],
+      "steps": [
+        {
+          "title": "Erstelle deinen Baum.",
+          "text": "Wähle deinen Namen, Farbe, Baumspitze, Lichter, Schmuck und Szene, und öffne dann den kompakten Bereich Szene für Hauptlicht, Wandton, Girlande und Schnee. Jede Änderung erscheint sofort am 3D-Baum. BeeWishes gibt dir einen 6-stelligen Baumcode und einen geheimen 8-stelligen Zugangscode."
+        },
+        {
+          "title": "Teile einen Link.",
+          "text": "Tippe auf „Meinen Baum teilen“, um deinen Link zu kopieren, das Teilen-Menü deines Telefons zu nutzen oder eine Story-Karte mit einem Bild deines Baums und einem QR-Code für deinen WhatsApp-Status oder deine Instagram-Story zu speichern."
+        },
+        {
+          "title": "Öffne am 25. Dezember.",
+          "text": "Geschenke bleiben für alle bis Mitternacht am 25. Dezember gesperrt. Wenn der Baum sich öffnet, öffne jeden Brief einzeln; geöffnete Briefe bleiben in deinem durchsuchbaren Archiv „Meine Briefe“."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Wie hinterlässt du ein Geschenk unter einem Baum?",
+      "paragraphs": [
+        "Öffne den Baumlink, den jemand dir geschickt hat. Du brauchst nie ein Konto, eine E-Mail-Adresse oder den Zugangscode des Baums. Besucher sehen die verpackten Boxen und die Anzahl der Geschenke. Sie sehen nie die Nachrichten oder wer sie geschickt hat."
+      ],
+      "steps": [
+        {
+          "title": "Tippe auf „Geschenk hinterlassen“.",
+          "text": "Ein Ablauf in zwei Schritten öffnet sich mit einer Live-3D-Vorschau der Box, die du gestaltest."
+        },
+        {
+          "title": "Wähle die Box.",
+          "text": "Wähle eine Form (Würfel, hoch, flach oder Hutbox), ein Material wie matt, glänzend, metallisch, holografisch, Streifen, Karo oder Schneeflocken, eine Farbe und ein Band."
+        },
+        {
+          "title": "Schreib deine Nachricht.",
+          "text": "Füge bis zu 400 Zeichen hinzu, unterschreibe mit deinem Namen oder bleib anonym, und lege sie unter den Baum. Du kannst ein Geschenk innerhalb von 24 Stunden nach dem Ablegen löschen."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Wann öffnen die Geschenke?",
+      "paragraphs": [
+        "Jeder BeeWishes-Baum öffnet um Mitternacht am 25. Dezember (am ersten Weihnachtstag), in der Zeitzone der Person, die den Baum erstellt hat. Bis dahin steht auf der Baumsseite ein Countdown: Der Besitzer sieht, wie viele Geschenke angekommen sind und von wem sie stammen, während Gäste nur verpackte Boxen und die Gesamtzahl sehen.",
+        "Jeder Baum fasst bis zu 48 Geschenke. Nachdem ein Geschenk geöffnet wurde, bleibt sein Brief auf deinem Gerät unter „Meine Briefe“, wo du nach dem Namen des Absenders suchen und ihn erneut lesen kannst."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Wer kann deine Nachricht lesen?",
+      "paragraphs": [
+        "Nur der Besitzer des Baums kann eine Geschenknachricht lesen, und erst nachdem der Baum am 25. Dezember geöffnet wurde. Gäste erhalten nie Nachrichten oder Namen der Absender, und das Öffnen eines Geschenks vor dem 25. Dezember wird vom Server blockiert."
+      ],
+      "list": [
+        "Geschenknachrichten und Absendernamen laufen durch einen eingebauten Filter, der beleidigende oder bedrohliche Sprache auf Englisch, Spanisch, Portugiesisch, Französisch und Deutsch erkennt, bevor ein Geschenk gespeichert wird.",
+        "Anonyme Geschenke bleiben anonym, auch für den Besitzer.",
+        "Namen und Nachrichten werden Besuchern nie gezeigt; sie sehen nur verpackte Boxen.",
+        "Das Erstellen eines Baums und das Senden eines Geschenks können durch die Cloudflare-Turnstile-Menschenprüfung geschützt werden.",
+        "Es gibt keine Konten, keine Passwörter und keine Werbetracker von Drittanbietern."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Was ist der Unterschied zwischen Baumcode und Zugangscode?",
+      "paragraphs": [
+        "BeeWishes nutzt zwei Codes. Der Baumcode ist öffentlich und identifiziert deinen Baum; der Zugangscode ist geheim und beweist auf jedem Gerät, dass der Baum dir gehört."
+      ],
+      "table": {
+        "headers": [
+          "Merkmal",
+          "Baumcode",
+          "Zugangscode"
+        ],
+        "rows": [
+          [
+            "Länge",
+            "6 Zeichen",
+            "8 Zeichen, wie ABCD-EFGH"
+          ],
+          [
+            "Zweck",
+            "Das Ende deines Baumlinks; alle damit können ein Geschenk hinterlassen",
+            "Meldet dich als Besitzer an, damit du Geschenke von jedem Telefon öffnen kannst"
+          ],
+          [
+            "Wer ihn sieht",
+            "Alle, mit denen du den Link teilst",
+            "Nur du. Teile ihn niemals"
+          ],
+          [
+            "Wo du ihn findest",
+            "In deinem geteilten Link, zum Beispiel beewishes.app/a/k7qm2x",
+            "Auf der Karte beim Erstellen des Baums und unter „Mein Zugangscode“"
+          ]
+        ]
+      },
+      "callout": "Bewahre deinen Zugangscode gut auf. Aus Sicherheitsgründen sendet BeeWishes ihn nie per Nachricht, und wenn du ihn verlierst, kann der Server ihn nicht wiederherstellen."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Wie kommst du zu deinem Baum zurück oder findest einen verlorenen Code wieder?",
+      "paragraphs": [
+        "Auf dem Telefon und im Browser, in dem du den Baum erstellt hast, meldet dich das Öffnen deines Baumlinks automatisch an. Auf einem anderen Gerät tippe auf „Mit deinem Code öffnen“, füge den Baumlink ein oder gib den 6-stelligen Baumcode und deinen optionalen 8-stelligen Zugangscode ein."
+      ],
+      "list": [
+        "Öffne den Baumlink im selben Browser oder In-App-Browser wie zuvor (zum Beispiel Instagram oder TikTok): Bäume werden pro Browser gespeichert.",
+        "Wenn er dich erkennt, tippe auf „Mein Zugangscode“, dort erscheint er.",
+        "Schau in deinen Fotos nach der gespeicherten Code-Karte oder einem Screenshot, oder suche in deinen Nachrichten nach dem geteilten Baumlink.",
+        "Besuche die Seite zum Wiederfinden des Codes, um alle in diesem Browser gespeicherten Bäume zu sehen und ihren Link zu kopieren."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Kannst du das Aussehen deines Baums ändern?",
+      "paragraphs": [
+        "Ja. Öffne „Baum anpassen“, um Farbe, Baumspitze, Lichter, Schmuck und Boden jederzeit zu ändern, mit einer Live-3D-Vorschau jeder Änderung. Im Bereich Szene kannst du das Hauptlicht zwischen Hell, Weich und Dämmerung wechseln, eine Wand in Creme, Salbei oder Ton wählen, eine Perlen- oder Holzperlen-Girlande hinzufügen und fallenden Schnee ein- oder ausschalten. Der Name des Baums ist nach dem Erstellen fest."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Wie bringst du Freunde dazu, deinen Baum zu füllen?",
+      "paragraphs": [
+        "Ein Baum füllt sich, wenn Leute den Link und das Datum sehen. Ein paar Dinge, die funktionieren:"
+      ],
+      "list": [
+        "Poste deine Story-Karte im WhatsApp-Status oder in deiner Instagram-Story: Sie enthält ein Bild deines Baums, das Datum und einen QR-Code zu deinem Link.",
+        "Schick den Link direkt an Freunde und Familie, die immer die schönsten Nachrichten schreiben.",
+        "Erwähne, dass Geschenke am 25. Dezember öffnen und dass ein Geschenk weniger als eine Minute dauert, ohne Konto.",
+        "Teile früh im Dezember, damit die Leute den Countdown genießen können."
+      ]
+    }
+  ],
+  "faqHeading": "Häufige Fragen",
+  "faqs": [
+    {
+      "q": "Ist BeeWishes kostenlos?",
+      "a": "Ja. BeeWishes ist völlig kostenlos, hat keine Werbung und braucht kein Konto. Du kannst es mit einer freiwilligen Spende unterstützen."
+    },
+    {
+      "q": "Muss ich eine App herunterladen?",
+      "a": "Nein. BeeWishes läuft in deinem Browser auf iPhone, Android, Tablet oder Computer. Auf dem Telefon kannst du es wie jede andere Website zum Startbildschirm hinzufügen."
+    },
+    {
+      "q": "Kann ich meine Geschenke vor dem 25. Dezember öffnen?",
+      "a": "Nein. Geschenke bleiben für alle bis Mitternacht am 25. Dezember gesperrt, in der Zeitzone der Person, die den Baum erstellt hat."
+    },
+    {
+      "q": "Wer kann die Geschenke sehen, die ich hinterlasse?",
+      "a": "Alle mit dem Baumlink sehen, dass ein verpacktes Geschenk hinzugefügt wurde und wie viele Geschenke der Baum enthält. Nur der Besitzer des Baums kann es öffnen und ab dem 25. Dezember die Nachricht lesen."
+    },
+    {
+      "q": "Kann ich ein Geschenk löschen, das ich unter dem Baum von jemandem hinterlassen habe?",
+      "a": "Ja, innerhalb von 24 Stunden nach dem Ablegen. Öffne denselben Baum auf demselben Telefon und im selben Browser, in dem du das Geschenk hinterlassen hast, und tippe auf „Mein Geschenk löschen“."
+    },
+    {
+      "q": "Wie viele Geschenke passen an einen Baum?",
+      "a": "Bis zu 48 Geschenke. Jedes Geschenk zählt, obwohl unter dem Baum in 3D nur etwa elf Boxen gezeichnet werden."
+    },
+    {
+      "q": "Kann ich mehr als einen Baum erstellen?",
+      "a": "Ja. Du kannst so viele Bäume erstellen, wie du möchtest, für Familie, Freunde, eine Klasse oder Kollegen, und zwischen den in diesem Browser gespeicherten Bäumen wechseln."
+    },
+    {
+      "q": "Was passiert nach Weihnachten mit meinem Baum?",
+      "a": "Dein Baum und seine geöffneten Briefe bleiben unter seinem Link verfügbar. Wenn der 25. Dezember vorbei ist, setzt ein neu erstellter Baum sein Öffnungsdatum auf den nächsten 25. Dezember."
+    },
+    {
+      "q": "Welche Sprachen unterstützt BeeWishes?",
+      "a": "BeeWishes ist auf Englisch, Spanisch, Portugiesisch, Französisch und Deutsch verfügbar, einschließlich des Hilfebereichs."
+    }
+  ],
+  "cta": {
+    "heading": "Erstelle deinen Baum in unter einer Minute",
+    "body": "Wähle einen Namen und ein Aussehen, teile einen Link und lass die Geschenke kommen.",
+    "primary": "Baum erstellen",
+    "secondary": "Mit einem Code öffnen"
+  },
+  "footer": {
+    "home": "BeeWishes-Startseite",
+    "code": "Code wiederfinden",
+    "note": "Kostenlos, ohne Konto. Mit Sorgfalt gemacht von Francis."
+  }
+}

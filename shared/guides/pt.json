@@ -1,0 +1,206 @@
+{
+  "title": "Como funciona o BeeWishes: uma árvore de Natal que os amigos enchem",
+  "description": "O BeeWishes é uma árvore de Natal 3D grátis para compartilhar com amigos: eles deixam presentes e cartas, e você abre em 25 de dezembro. Códigos e privacidade.",
+  "eyebrow": "Como funciona",
+  "h1": "Uma árvore de Natal que seus amigos enchem de presentes",
+  "lede": "O BeeWishes transforma um link em um ritual de Natal compartilhado: seus amigos deixam presentes embrulhados e cartas embaixo da sua árvore, e você abre tudo em 25 de dezembro.",
+  "byline": "Por Francis",
+  "updatedLabel": "Atualizado em 22 de dezembro de 2026",
+  "updatedISO": "2026-12-22",
+  "tocTitle": "Nesta página",
+  "intro": "O BeeWishes é um aplicativo web gratuito que dá a você uma árvore de Natal em 3D para compartilhar com amigos e família. Você cria a árvore, envia um link e qualquer pessoa convidada pode deixar um presente embrulhado com uma mensagem pessoal. A árvore fica fechada até 25 de dezembro, quando você abre cada carta uma por uma. Sem conta, sem aplicativo e sem anúncios.",
+  "sections": [
+    {
+      "id": "what-is-beewishes",
+      "heading": "O que é o BeeWishes?",
+      "paragraphs": [
+        "O BeeWishes é uma árvore de Natal gratuita que funciona no navegador e é compartilhada com um único link. O nome brinca com as abelhas que enchem a árvore e os desejos que elas deixam embaixo dela, e mistura um pinheiro realista em 3D, com luzes quentes, enfeites, ponteira e caixas de presente estampadas, e uma interface de papel editorial para escrever e ler cartas.",
+        "Qualquer pessoa com o link da sua árvore pode deixar um presente. Só você, dono da árvore, pode abrir as cartas, e apenas a partir de 25 de dezembro. Funciona em celulares e computadores em inglês, espanhol, português, francês e alemão."
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "Como funciona o BeeWishes?",
+      "paragraphs": [
+        "O BeeWishes fica pronto em menos de um minuto e não precisa de conta. São três passos: crie sua árvore, compartilhe um link e abra os presentes em 25 de dezembro."
+      ],
+      "steps": [
+        {
+          "title": "Crie sua árvore.",
+          "text": "Escolha seu nome, cor, ponteira, luzes, enfeites e cena, e abra a seção Cena para a luz principal, o tom da parede, a guirlanda e a neve caindo. Cada mudança aparece na hora na árvore 3D. O BeeWishes gera um código de árvore de 6 caracteres e um código de acesso secreto de 8."
+        },
+        {
+          "title": "Compartilhe um link.",
+          "text": "Toque em “Compartilhar minha árvore” para copiar o link, use o menu de compartilhamento do celular ou salve um cartão vertical com uma imagem da sua árvore e um QR code para o seu status do WhatsApp ou story do Instagram."
+        },
+        {
+          "title": "Abra em 25 de dezembro.",
+          "text": "Os presentes ficam bloqueados para todos até a meia-noite de 25 de dezembro. Quando a árvore abrir, leia cada carta uma por uma; as cartas abertas ficam no seu arquivo “Minhas cartas”, com busca por nome."
+        }
+      ]
+    },
+    {
+      "id": "leave-a-gift",
+      "heading": "Como deixar um presente embaixo de uma árvore?",
+      "paragraphs": [
+        "Abra o link da árvore que você recebeu. Você não precisa de conta, e-mail nem do código de acesso da árvore. Quem visita vê as caixas embrulhadas e quantos presentes existem, mas nunca vê as mensagens nem quem as deixou."
+      ],
+      "steps": [
+        {
+          "title": "Toque em “Deixar um presente”.",
+          "text": "Abre um fluxo em duas etapas com uma prévia 3D da caixa que você está montando."
+        },
+        {
+          "title": "Escolha a caixa.",
+          "text": "Escolha o formato (cubo, alta, plana ou chapéu), o material (fosco, brilhante, metálico, holográfico, bolinhas, listras, xadrez ou flocos de neve), a cor e o laço."
+        },
+        {
+          "title": "Escreva sua mensagem.",
+          "text": "Adicione até 400 caracteres, assine com seu nome ou deixe anônimo e coloque embaixo da árvore. Você pode apagar um presente em até 24 horas depois de deixá-lo."
+        }
+      ]
+    },
+    {
+      "id": "when-gifts-open",
+      "heading": "Quando os presentes abrem?",
+      "paragraphs": [
+        "Todas as árvores do BeeWishes abrem à meia-noite de 25 de dezembro (dia de Natal), no fuso horário de quem criou a árvore. Até lá, a página da árvore mostra uma contagem regressiva: o dono vê quantos presentes chegaram e de quem são, enquanto os visitantes veem apenas caixas embrulhadas e o total.",
+        "Cada árvore comporta até 48 presentes. Depois de abrir um presente, a carta fica salva no seu dispositivo em “Minhas cartas”, onde você pode buscar pelo nome de quem enviou e ler de novo."
+      ]
+    },
+    {
+      "id": "privacy-and-safety",
+      "heading": "Quem pode ler sua mensagem?",
+      "paragraphs": [
+        "Somente o dono da árvore pode ler a mensagem de um presente, e apenas depois que a árvore abrir em 25 de dezembro. Os visitantes nunca recebem mensagens nem nomes, e o servidor bloqueia qualquer tentativa de abrir um presente antes dessa data."
+      ],
+      "list": [
+        "As mensagens e os nomes passam por um filtro próprio que detecta linguagem ofensiva ou ameaças em inglês, espanhol, português, francês e alemão antes de salvar o presente.",
+        "Presentes anônimos continuam anônimos até para o dono.",
+        "Nomes e mensagens nunca aparecem para visitantes: eles veem apenas caixas embrulhadas.",
+        "A criação de árvores e o envio de presentes podem ser protegidos pela verificação humana do Cloudflare Turnstile.",
+        "Não há contas, senhas nem rastreadores de anúncios de terceiros."
+      ]
+    },
+    {
+      "id": "codes",
+      "heading": "Qual é a diferença entre o código da árvore e o código de acesso?",
+      "paragraphs": [
+        "O BeeWishes usa dois códigos. O código da árvore é público e identifica sua árvore; o código de acesso é secreto e prova que a árvore é sua em qualquer dispositivo."
+      ],
+      "table": {
+        "headers": [
+          "Detalhe",
+          "Código da árvore",
+          "Código de acesso"
+        ],
+        "rows": [
+          [
+            "Tamanho",
+            "6 caracteres",
+            "8 caracteres, como ABCD-EFGH"
+          ],
+          [
+            "Para que serve",
+            "É o final do seu link; quem tiver pode deixar um presente",
+            "Identifica você como dono para abrir os presentes de qualquer celular"
+          ],
+          [
+            "Quem vê",
+            "Qualquer pessoa com quem você compartilhar o link",
+            "Só você: não compartilhe"
+          ],
+          [
+            "Onde aparece",
+            "No link compartilhado, por exemplo beewishes.app/a/k7qm2x",
+            "No cartão mostrado ao criar a árvore e em “Meu código de acesso”"
+          ]
+        ]
+      },
+      "callout": "Guarde bem o seu código de acesso. Por segurança, o BeeWishes nunca o envia por mensagem e, se você perdê-lo, não há como recuperá-lo pelo servidor."
+    },
+    {
+      "id": "recover-your-code",
+      "heading": "Como voltar para sua árvore ou recuperar um código perdido?",
+      "paragraphs": [
+        "No celular e no navegador em que você criou a árvore, abrir o link da árvore identifica você automaticamente. Em outro dispositivo, toque em “Abra com seu código”, cole o link da árvore ou digite o código de 6 caracteres junto com o código de acesso de 8."
+      ],
+      "list": [
+        "Abra o link da árvore no mesmo navegador ou navegador integrado que usou antes (por exemplo, Instagram ou TikTok): as árvores são salvas por navegador.",
+        "Se ele reconhecer você, toque em “Meu código de acesso” e ele aparece ali.",
+        "Procure nas suas fotos o cartão do código ou uma captura de tela, ou busque nas mensagens o link que você compartilhou.",
+        "Acesse a página de recuperação para ver todas as árvores salvas neste navegador e copiar o link."
+      ]
+    },
+    {
+      "id": "customize",
+      "heading": "Dá para mudar o visual da sua árvore?",
+      "paragraphs": [
+        "Sim. Abra “Personalizar árvore” para mudar a cor, a ponteira, as luzes, os enfeites e a base quando quiser, com prévia em 3D de cada mudança. Na seção Cena você escolhe a luz principal (Clara, Suave ou Crepúsculo), o tom da parede (Creme, Sálvia ou Argila), uma guirlanda de pérolas ou de madeira e liga ou desliga a neve. O nome da árvore não pode ser alterado depois de criada."
+      ]
+    },
+    {
+      "id": "get-friends-to-fill-it",
+      "heading": "Como fazer seus amigos encherem sua árvore?",
+      "paragraphs": [
+        "Uma árvore enche quando as pessoas veem o link e a data. Algumas ideias que funcionam:"
+      ],
+      "list": [
+        "Publique seu cartão no status do WhatsApp ou no story do Instagram: ele traz uma imagem da sua árvore, a data e um QR code do seu link.",
+        "Envie o link diretamente para as pessoas que sempre escrevem as melhores mensagens.",
+        "Conte que os presentes abrem em 25 de dezembro e que deixar um leva menos de um minuto, sem conta.",
+        "Compartilhe no começo de dezembro para todos curtirem a contagem regressiva."
+      ]
+    }
+  ],
+  "faqHeading": "Perguntas frequentes",
+  "faqs": [
+    {
+      "q": "O BeeWishes é grátis?",
+      "a": "Sim. O BeeWishes é totalmente grátis, não tem anúncios e não precisa de conta. Você pode apoiá-lo com uma doação opcional."
+    },
+    {
+      "q": "Preciso baixar um aplicativo?",
+      "a": "Não. O BeeWishes funciona no navegador do iPhone, Android, tablet ou computador. No celular, você pode adicioná-lo à tela de início como qualquer site."
+    },
+    {
+      "q": "Posso abrir meus presentes antes de 25 de dezembro?",
+      "a": "Não. Os presentes ficam bloqueados para todos até a meia-noite de 25 de dezembro, no fuso horário de quem criou a árvore."
+    },
+    {
+      "q": "Quem vê os presentes que eu deixo?",
+      "a": "Qualquer pessoa com o link da árvore vê que um presente embrulhado foi adicionado e quantos presentes existem. Só o dono da árvore pode abri-lo e ler a mensagem a partir de 25 de dezembro."
+    },
+    {
+      "q": "Posso apagar um presente que deixei na árvore de outra pessoa?",
+      "a": "Sim, em até 24 horas depois de deixá-lo. Abra a mesma árvore no mesmo celular e navegador em que deixou o presente e toque em “Apagar meu presente”."
+    },
+    {
+      "q": "Quantos presentes cabem em uma árvore?",
+      "a": "Até 48 presentes. Todos contam, embora só cerca de onze caixas sejam desenhadas na árvore 3D."
+    },
+    {
+      "q": "Posso criar mais de uma árvore?",
+      "a": "Sim. Você pode criar quantas árvores quiser, para família, amigos, turma ou colegas de trabalho, e alternar entre as árvores salvas neste navegador."
+    },
+    {
+      "q": "O que acontece com minha árvore depois do Natal?",
+      "a": "Sua árvore e as cartas abertas continuam disponíveis no link. Se 25 de dezembro já passou, uma árvore nova define a data de abertura para o próximo 25 de dezembro."
+    },
+    {
+      "q": "Em quais idiomas o BeeWishes está disponível?",
+      "a": "O BeeWishes está disponível em inglês, espanhol, português, francês e alemão, incluindo a central de ajuda."
+    }
+  ],
+  "cta": {
+    "heading": "Comece sua árvore em menos de um minuto",
+    "body": "Escolha um nome e um visual, compartilhe um link e deixe os presentes chegarem.",
+    "primary": "Criar minha árvore",
+    "secondary": "Abrir com um código"
+  },
+  "footer": {
+    "home": "Início do BeeWishes",
+    "code": "Recuperar meu código",
+    "note": "Grátis e sem conta. Feito com carinho por Francis."
+  }
+}
