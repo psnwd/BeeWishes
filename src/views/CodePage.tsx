@@ -3,6 +3,7 @@ import { useNavigate } from '../lib/router';
 import { motion } from 'framer-motion';
 import { TopBar } from '../components/TopBar';
 import { KofiButton } from '../components/KofiButton';
+import { LegalLinks } from '../components/LegalLinks';
 import { EnterTreeModal } from '../components/EnterTreeModal';
 import { HelpModal } from '../components/HelpModal';
 import { useToast } from '../components/ui';
@@ -217,6 +218,7 @@ export function CodePage() {
             {R.backHome}
           </button>
           <KofiButton />
+          <LegalLinks />
         </footer>
       </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition } from 'framer-motion';
 import { EASE_OUT, springPanel } from '../lib/motion';
 import { useEscape, useScrollLock } from '../lib/hooks';
 import { XIcon } from './Icons';
@@ -29,8 +29,16 @@ export function Overlay({
   closeOnBackdrop = true,
 }: OverlayProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
   useEscape(open, onClose);
   useScrollLock(open);
+
+  // Shared motion tokens: springs settle the panel in, a soft ease carries it out.
+  const panelTransition = reduceMotion ? { duration: 0 } : springPanel;
+  const panelExit = (exit: TargetAndTransition): TargetAndTransition => ({
+    ...exit,
+    transition: reduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.4, 0, 0.2, 1] },
+  });
 
   // Keep keyboard focus inside the dialog while it is open.
   useEffect(() => {
@@ -89,10 +97,10 @@ export function Overlay({
           aria-modal="true"
           aria-labelledby={labelledBy}
           tabIndex={-1}
-          initial={{ x: '104%', opacity: 0.6 }}
+          initial={reduceMotion ? false : { x: '104%', opacity: 0.65 }}
           animate={{ x: 0, opacity: 1 }}
-          exit={{ x: '104%', opacity: 0, transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
-          transition={springPanel}
+          exit={panelExit({ x: '104%', opacity: 0.65 })}
+          transition={panelTransition}
         >
           {children}
         </motion.div>
@@ -106,10 +114,10 @@ export function Overlay({
           aria-modal="true"
           aria-labelledby={labelledBy}
           tabIndex={-1}
-          initial={{ y: '104%' }}
+          initial={reduceMotion ? false : { y: '104%' }}
           animate={{ y: 0 }}
-          exit={{ y: '104%', transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
-          transition={springPanel}
+          exit={panelExit({ y: '104%' })}
+          transition={panelTransition}
         >
           {children}
         </motion.div>
@@ -123,10 +131,10 @@ export function Overlay({
           aria-modal="true"
           aria-labelledby={labelledBy}
           tabIndex={-1}
-          initial={{ opacity: 0, scale: 0.94, y: 18 }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 10, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
-          transition={springPanel}
+          exit={panelExit({ opacity: 0, scale: 0.96, y: 10 })}
+          transition={panelTransition}
         >
           {children}
         </motion.div>
@@ -139,10 +147,10 @@ export function Overlay({
         <motion.div
           key="overlay-root"
           className="overlay-root"
-          initial={{ opacity: 0 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.2 } }}
-          transition={{ duration: 0.24, ease: EASE_OUT }}
+          exit={{ opacity: 0, transition: reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT } }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: EASE_OUT }}
         >
           {content}
         </motion.div>

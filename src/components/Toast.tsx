@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CheckIcon } from './Icons';
+import { EASE_OUT } from '../lib/motion';
 import './toast.css';
 
 interface ToastItem {
@@ -21,6 +23,7 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const timers = useRef<number[]>([]);
+  const reduceMotion = useReducedMotion();
 
   const remove = useCallback((id: number) => {
     setItems((prev) => prev.filter((it) => it.id !== id));
@@ -51,24 +54,34 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {typeof document !== 'undefined' &&
         createPortal(
           <div className="toast-slot" role="status" aria-live="polite">
-            {items.map((item) => (
-              <div key={item.id} className={`toast toast--${item.tone}`}>
-                <span className="toast__icon">{item.tone === 'success' ? <CheckIcon size={16} /> : null}</span>
-                <span className="toast__message">{item.message}</span>
-                {item.actionLabel && item.onAction && (
-                  <button
-                    type="button"
-                    className="toast__action"
-                    onClick={() => {
-                      item.onAction?.();
-                      remove(item.id);
-                    }}
-                  >
-                    {item.actionLabel}
-                  </button>
-                )}
-              </div>
-            ))}
+            <AnimatePresence initial={false}>
+              {items.map((item) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  className={`toast toast--${item.tone}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: -12, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.96, transition: { duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT } }}
+                  transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30, mass: 0.7 }}
+                >
+                  <span className="toast__icon">{item.tone === 'success' ? <CheckIcon size={16} /> : null}</span>
+                  <span className="toast__message">{item.message}</span>
+                  {item.actionLabel && item.onAction && (
+                    <button
+                      type="button"
+                      className="toast__action"
+                      onClick={() => {
+                        item.onAction?.();
+                        remove(item.id);
+                      }}
+                    >
+                      {item.actionLabel}
+                    </button>
+                  )}
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>,
           document.body,
         )}

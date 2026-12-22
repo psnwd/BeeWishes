@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { TopBar } from '../components/TopBar';
 import { ContactButton, GitHubButton } from '../components/KofiButton';
+import { LegalLinks } from '../components/LegalLinks';
 import { Link } from '../lib/router';
 import { useI18n } from '../lib/i18n';
 import { getSite } from '../lib/seo';
@@ -156,15 +157,14 @@ export function GuidePage() {
           </a>
           <GitHubButton />
           <ContactButton />
+          <LegalLinks />
           <span className="guide-footer__note">{guide.footer.note}</span>
         </footer>
       </article>
 
-      {helpOpen && (
-        <Suspense fallback={null}>
-          <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+      </Suspense>
     </main>
   );
 }

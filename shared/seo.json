@@ -2,7 +2,7 @@
   "site": {
     "name": "BeeWishes",
     "defaultUrl": "https://beewishes.app",
-    "author": "Francis",
+    "author": "BlackCAT",
     "email": "contact@beewishes.app",
     "kofi": "https://ko-fi.com/B1U228EJ3B",
     "updatedISO": "2026-12-22",
@@ -81,7 +81,7 @@
         "description": "Make a free 3D Christmas tree, share one link and let friends leave gifts with messages. You open every gift on December 25. No account needed.",
         "h1a": "Your friends",
         "h1b": "fill the tree.",
-        "lede": "They leave gifts and letters here; you open them on December 25.",
+        "lede": "They leave gifts and letters here. On December 25, you open them one by one.",
         "facts": [
           {
             "value": "6",
@@ -179,7 +179,7 @@
         "description": "Crea gratis un árbol de Navidad en 3D, comparte un link y deja que tus amigos te dejen regalos con mensajes. Los abres todos el 25 de diciembre.",
         "h1a": "Tus amigos",
         "h1b": "llenan el árbol.",
-        "lede": "Te dejan regalos y cartas aquí; los abres el 25 de diciembre.",
+        "lede": "Te dejan regalos y cartas aquí. El 25 de diciembre los abres uno a uno.",
         "facts": [
           {
             "value": "6",
@@ -277,7 +277,7 @@
         "description": "Crie grátis uma árvore de Natal em 3D, compartilhe um link e deixe seus amigos te deixarem presentes com mensagens. Você abre tudo em 25 de dezembro.",
         "h1a": "Seus amigos",
         "h1b": "enchem a árvore.",
-        "lede": "Eles deixam presentes e cartas aqui; você abre em 25 de dezembro.",
+        "lede": "Eles deixam presentes e cartas aqui. No dia 25 de dezembro, você abre um por um.",
         "facts": [
           {
             "value": "6",
@@ -375,7 +375,7 @@
         "description": "Crée un sapin de Noël 3D gratuit, partage un lien et laisse tes amis te laisser des cadeaux avec des messages. Tu ouvres chaque cadeau le 25 décembre. Sans compte.",
         "h1a": "Tes amis",
         "h1b": "remplissent le sapin.",
-        "lede": "Ils laissent ici cadeaux et lettres ; tu les ouvres le 25 décembre.",
+        "lede": "Ils laissent ici des cadeaux et des lettres. Le 25 décembre, tu les ouvres un par un.",
         "facts": [
           {
             "value": "6",
@@ -473,7 +473,7 @@
         "description": "Erstelle einen kostenlosen 3D-Weihnachtsbaum, teile einen Link und lass Freunde dir Geschenke mit Nachrichten hinterlassen. Du öffnest jedes Geschenk am 25. Dezember. Ohne Konto.",
         "h1a": "Deine Freunde",
         "h1b": "füllen den Baum.",
-        "lede": "Sie lassen hier Geschenke und Briefe; du öffnest sie am 25. Dezember.",
+        "lede": "Sie lassen hier Geschenke und Briefe. Am 25. Dezember öffnest du sie eins nach dem anderen.",
         "facts": [
           {
             "value": "6",
@@ -571,7 +571,7 @@
         "description": "無料の 3D クリスマス ツリーを作成し、リンクを 1 つ共有して、友達にメッセージ付きのギフトを残してもらいましょう。すべてのギフトは 12 月 25 日に開封します。アカウントは必要ありません。",
         "h1a": "あなたの友達が",
         "h1b": "ツリーをいっぱいに。",
-        "lede": "友達がここにプレゼントと手紙を残してくれます。12月25日に開けられます。",
+        "lede": "友だちがここにプレゼントと手紙を残してくれます。12月25日に、ひとつずつ開けられます。",
         "facts": [
           {
             "value": "6",
@@ -669,7 +669,7 @@
         "description": "制作一棵免费的 3D 圣诞树，分享一个链接，并让朋友留言留下礼物。您可以在 12 月 25 日打开所有礼物。无需帐户。",
         "h1a": "你的朋友",
         "h1b": "把树填满。",
-        "lede": "他们在这里留下礼物和信件，你在 12 月 25 日打开它们。",
+        "lede": "朋友会在这里留下礼物和信。到了 12 月 25 日，你就可以一件一件打开。",
         "facts": [
           {
             "value": "6",
@@ -767,7 +767,7 @@
         "description": "무료 3D 크리스마스 트리를 만들고, 링크 하나를 공유하고, 친구들이 메시지와 함께 선물을 남길 수 있도록 하세요. 12월 25일에 모든 선물을 열 수 있습니다. 계정이 필요하지 않습니다.",
         "h1a": "당신의 친구",
         "h1b": "나무를 채우다.",
-        "lede": "그들은 여기에 선물과 편지를 남깁니다. 12월 25일에 열어요.",
+        "lede": "친구들이 여기에 선물과 편지를 남겨요. 12월 25일에 하나씩 열어 보세요.",
         "facts": [
           {
             "value": "6",
@@ -865,7 +865,7 @@
         "description": "एक निःशुल्क 3डी क्रिसमस ट्री बनाएं, एक लिंक साझा करें और मित्रों को संदेशों के साथ उपहार छोड़ने दें। आप प्रत्येक उपहार 25 दिसंबर को खोलते हैं। किसी खाते की आवश्यकता नहीं है।",
         "h1a": "आपके दोस्त",
         "h1b": "पेड़ भरें.",
-        "lede": "वे यहां उपहार और पत्र छोड़ते हैं; आप इन्हें 25 दिसंबर को खोलें.",
+        "lede": "वे यहाँ उपहार और पत्र छोड़ते हैं। 25 दिसंबर को आप उन्हें एक-एक करके खोलते हैं।",
         "facts": [
           {
             "value": "6",
@@ -963,7 +963,7 @@
         "description": "Создайте бесплатную 3D-елку, поделитесь одной ссылкой и позвольте друзьям оставлять подарки в сообщениях. Каждый подарок вы открываете 25 декабря. Аккаунт не требуется.",
         "h1a": "Ваши друзья",
         "h1b": "заполнить дерево.",
-        "lede": "Здесь оставляют подарки и письма; вы откроете их 25 декабря.",
+        "lede": "Они оставляют здесь подарки и письма. 25 декабря вы открываете их по одному.",
         "facts": [
           {
             "value": "6",
@@ -1061,7 +1061,7 @@
         "description": "Crea un albero di Natale 3D gratuito, condividi un link e lascia che gli amici lascino regali con messaggi. Apri tutti i regali il 25 dicembre. Non è necessario alcun account.",
         "h1a": "I tuoi amici",
         "h1b": "riempire l'albero.",
-        "lede": "Lasciano qui regali e lettere; li apri il 25 dicembre.",
+        "lede": "Lasciano qui regali e lettere. Il 25 dicembre li apri uno alla volta.",
         "facts": [
           {
             "value": "6",
@@ -1159,7 +1159,7 @@
         "description": "Ücretsiz bir 3D Noel ağacı yapın, bir bağlantıyı paylaşın ve arkadaşlarınızın mesajla birlikte hediyeler bırakmasına izin verin. Her hediyeyi 25 Aralık'ta açıyorsunuz. Hesaba gerek yok.",
         "h1a": "Arkadaşların",
         "h1b": "ağacı doldur.",
-        "lede": "Buraya hediyeler ve mektuplar bırakıyorlar; 25 Aralık'ta açarsınız.",
+        "lede": "Buraya hediyeler ve mektuplar bırakırlar. 25 Aralık'ta onları tek tek açarsın.",
         "facts": [
           {
             "value": "6",
@@ -1257,7 +1257,7 @@
         "description": "Tạo cây thông Noel 3D miễn phí, chia sẻ một liên kết và để bạn bè để lại quà tặng kèm tin nhắn. Bạn mở mọi quà vào ngày 25/12. Không cần tài khoản.",
         "h1a": "Bạn bè của bạn",
         "h1b": "lấp đầy cây.",
-        "lede": "Họ để lại quà và thư ở đây; bạn mở chúng vào ngày 25 tháng 12.",
+        "lede": "Họ để lại quà và thư ở đây. Vào ngày 25 tháng 12, bạn mở từng món một.",
         "facts": [
           {
             "value": "6",
@@ -1355,7 +1355,7 @@
         "description": "Buat pohon Natal 3D gratis, bagikan satu tautan dan biarkan teman meninggalkan hadiah dengan pesan. Anda membuka setiap hadiah pada tanggal 25 Desember. Tidak perlu akun.",
         "h1a": "Temanmu",
         "h1b": "mengisi pohon.",
-        "lede": "Mereka meninggalkan hadiah dan surat di sini; Anda membukanya pada tanggal 25 Desember.",
+        "lede": "Mereka meninggalkan hadiah dan surat di sini. Pada 25 Desember, kamu membukanya satu per satu.",
         "facts": [
           {
             "value": "6",

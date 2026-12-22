@@ -130,11 +130,13 @@ export const TurnstileWidget = forwardRef<TurnstileHandle, TurnstileWidgetProps>
       .then(() => {
         if (cancelled || !containerRef.current || !window.turnstile) return;
         try {
+          // The standard widget needs ~300px; very narrow phones get the compact one.
+          const availableWidth = containerRef.current.getBoundingClientRect().width;
           widgetIdRef.current = window.turnstile.render(containerRef.current, {
             sitekey: siteKey,
             action,
             theme: 'light',
-            size: 'flexible',
+            size: availableWidth > 0 && availableWidth < 300 ? 'compact' : 'flexible',
             appearance: 'always',
             retry: 'auto',
             'refresh-expired': 'auto',

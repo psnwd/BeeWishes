@@ -27,7 +27,7 @@
  },
  "home": {
   "headline": "Deja que tus amigos llenen tu árbol.",
-  "lede": "Te dejan regalos con un mensaje dentro. Los abres el 25 de diciembre.",
+  "lede": "Te dejan regalos y cartas aquí. El 25 de diciembre los abres uno a uno.",
   "nameLabel": "Tu nombre",
   "namePlaceholder": "Lucía",
   "create": "Crear mi árbol",
@@ -463,7 +463,7 @@
   "captchaTap": "Toca la casilla de abajo para confirmar que no eres un robot. Tu regalo se manda solo después.",
   "captchaSlow": "Está tardando un poco. Tu mensaje sigue aquí y se manda solo en cuanto termine.",
   "captchaBlocked": "Este navegador no deja hacer la comprobación. Abre el link en Chrome o Safari y deja tu regalo ahí.",
-  "offline": "No hay conexión. Tu mensaje sigue aquí; inténtalo otra vez.",
+  "offline": "Estás sin conexión. Tu mensaje sigue aquí. Inténtalo de nuevo cuando vuelvas.",
   "failed": "No pudimos dejar tu regalo. Inténtalo otra vez."
  },
  "gift": {
@@ -627,7 +627,7 @@
   "later": "Ahora no"
  },
  "social": {
-  "madeBy": "Hecho por Francis"
+  "madeBy": "Hecho por BlackCAT"
  },
  "help": {
   "open": "Ayuda",

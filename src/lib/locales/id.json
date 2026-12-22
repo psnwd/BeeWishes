@@ -1,840 +1,840 @@
 {
-  "meta": {
-    "title": "BeeWishes: pohon yang diisi temanmu dengan hadiah",
-    "description": "Buat pohon Anda, bagikan tautannya, dan biarkan teman Anda meninggalkan hadiah berupa pesan. Mereka buka pada 25 Desember.",
-    "treeTitle": {
-      "fn": [
-        "pohon 1",
-        "pohon 3",
-        "pohon 5"
-      ]
-    },
-    "treeDescription": {
-      "fn": [
-        "Tinggalkan 1 hadiah dengan pesan. Ini dibuka pada 25 Desember.",
-        "Tinggalkan 3 hadiah dengan pesan. Ini dibuka pada 25 Desember.",
-        "Tinggalkan 5 hadiah dengan pesan. Ini dibuka pada 25 Desember."
-      ]
-    },
-    "notFound": "Pohon tidak ditemukan"
+ "meta": {
+  "title": "BeeWishes: pohon yang diisi temanmu dengan hadiah",
+  "description": "Buat pohon Anda, bagikan tautannya, dan biarkan teman Anda meninggalkan hadiah berupa pesan. Mereka buka pada 25 Desember.",
+  "treeTitle": {
+   "fn": [
+    "pohon 1",
+    "pohon 3",
+    "pohon 5"
+   ]
   },
-  "common": {
-    "home": "BeeWishes, rumah",
-    "soundOn": "Nyalakan suara",
-    "soundOff": "Bisu",
-    "close": "Tutup",
-    "languageLabel": "Bahasa"
+  "treeDescription": {
+   "fn": [
+    "Tinggalkan 1 hadiah dengan pesan. Ini dibuka pada 25 Desember.",
+    "Tinggalkan 3 hadiah dengan pesan. Ini dibuka pada 25 Desember.",
+    "Tinggalkan 5 hadiah dengan pesan. Ini dibuka pada 25 Desember."
+   ]
   },
-  "home": {
-    "headline": "Biarkan teman Anda mengisi pohon Anda.",
-    "lede": "Mereka meninggalkan Anda hadiah dengan pesan di dalamnya. Anda membukanya pada 25 Desember.",
-    "nameLabel": "Namamu",
-    "namePlaceholder": "Lucy",
-    "create": "Buat pohonku",
-    "creating": "Membuat…",
-    "fine": "Gratis, tidak perlu akun.",
-    "haveTree": "Sudah punya pohon?",
-    "enterCode": "Buka dengan kodemu",
-    "mine": "Lihat pohonku",
-    "mineOther": "Pohon lain",
-    "mineOf": {
-      "fn": [
-        "pohon 1",
-        "pohon 3",
-        "pohon 5"
-      ]
-    },
-    "mineGifts": {
-      "fn": [
-        "1 hadiah",
-        "3 hadiah",
-        "5 hadiah"
-      ]
-    },
-    "createAnother": "Buat pohon lain",
-    "color": "Warna",
-    "topper": "Puncak"
+  "notFound": "Pohon tidak ditemukan"
+ },
+ "common": {
+  "home": "BeeWishes, rumah",
+  "soundOn": "Nyalakan suara",
+  "soundOff": "Bisu",
+  "close": "Tutup",
+  "languageLabel": "Bahasa"
+ },
+ "home": {
+  "headline": "Biarkan teman Anda mengisi pohon Anda.",
+  "lede": "Mereka meninggalkan hadiah dan surat di sini. Pada 25 Desember, kamu membukanya satu per satu.",
+  "nameLabel": "Namamu",
+  "namePlaceholder": "Lucy",
+  "create": "Buat pohonku",
+  "creating": "Membuat…",
+  "fine": "Gratis, tidak perlu akun.",
+  "haveTree": "Sudah punya pohon?",
+  "enterCode": "Buka dengan kodemu",
+  "mine": "Lihat pohonku",
+  "mineOther": "Pohon lain",
+  "mineOf": {
+   "fn": [
+    "pohon 1",
+    "pohon 3",
+    "pohon 5"
+   ]
   },
-  "enter": {
-    "title": "Buka pohonmu",
-    "subtitle": "Tempel tautan pohon Anda, atau ketikkan kodenya.",
-    "treeCode": "Kode pohon",
-    "treePlaceholder": "k7qm2x",
-    "treeCodeHint": "6 huruf dan angka di akhir tautan Anda.",
-    "whereLink": "Apa tautan saya?",
-    "linkHelp": {
-      "is": "Ini adalah tautan yang Anda kirimkan sehingga orang dapat memberikan hadiah kepada Anda.",
-      "steps": [
-        "Temukan di obrolan WhatsApp Anda, atau di mana pun Anda membagikannya.",
-        "Salin dan tempel seluruh tautan di sini, atau ketikkan 6 karakter saja di bagian akhir."
-      ],
-      "lost": "Tidak dapat menemukannya? Tanyakan kepada seseorang yang Anda kirimi."
-    },
-    "accessCode": "Kode akses",
-    "optional": "Hanya jika itu milikmu",
-    "accessCodeHint": "8 huruf dan angka, seperti ABCD-EFGH. Kami memberikannya kepada Anda saat Anda membuat pohon, dan itu rahasia. Tanpanya Anda berkunjung sebagai tamu.",
-    "go": "Lihat pohonnya",
-    "goOwner": "Buka pohonku",
-    "checking": "Mencari pohonmu…",
-    "needCode": "Ketikkan kode pohon atau tempel tautannya.",
-    "badTree": "Itu tidak terlihat seperti kode pohon. Itu adalah huruf di akhir tautan, seperti k7qm2x.",
-    "movedAccess": "Itu kode akses Anda, bukan kode pohon: kami memindahkannya ke tempatnya. Sekarang ketikkan kode pohon (6 huruf dan angka, di akhir link).",
-    "accessInTree": "Anda mengetikkan kode akses ke tempat kode pohon berada. Kode pohon memiliki 6 huruf dan angka dan berada di akhir link, seperti k7qm2x.",
-    "swapped": "Kode-kodenya ditukar: kami menempatkannya di tempatnya.",
-    "treeLength": {
-      "fn": [
-        "Kode pohon memiliki 6 huruf dan angka, dan Anda mengetik 1. Periksa apakah sudah lengkap.",
-        "Kode pohonnya ada 6 huruf dan angka, dan Anda mengetik 3. Periksa apakah sudah lengkap.",
-        "Kode pohonnya ada 6 huruf dan angka, dan Anda mengetik 5. Periksa apakah sudah lengkap."
-      ]
-    },
-    "keyLength": {
-      "fn": [
-        "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 1. Periksa apakah sudah lengkap.",
-        "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 3. Periksa apakah sudah lengkap.",
-        "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 5. Periksa apakah sudah lengkap."
-      ]
-    },
-    "treeChars": "Kode pohon tidak memiliki 0, 1, o, i atau l. Periksa surat itu: mungkin serupa.",
-    "keyChars": "Kode akses tidak ada 0, 1, O atau I. Periksa huruf itu: mungkin serupa.",
-    "notFound": {
-      "fn": [
-        "Tidak ada pohon dengan kode 1. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda.",
-        "Tidak ada pohon dengan kode 3. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda.",
-        "Tidak ada pohon dengan kode 5. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda."
-      ]
-    },
-    "wrongKey": "Kode akses itu bukan untuk pohon ini. Periksa apakah kedua kode berasal dari pohon yang sama.",
-    "asGuest": "Kunjungi sebagai tamu",
-    "lost": "Kehilangan kode akses Anda?"
+  "mineGifts": {
+   "fn": [
+    "1 hadiah",
+    "3 hadiah",
+    "5 hadiah"
+   ]
   },
-  "recover": {
-    "metaTitle": "Pulihkan kode akses Anda | BeeWishes",
-    "title": "Kode akses Anda",
-    "lede": "Itu disimpan di browser tempat Anda membuat pohon: Instagram, TikTok, Safari, atau Chrome. Jika itu ada di sini, itu akan muncul di bawah.",
-    "checking": "Mencari pohon Anda di browser ini…",
-    "found": {
-      "fn": [
-        "Kami menemukan pohon Anda di browser ini.",
-        "Kami menemukan 3 pohon di browser ini.",
-        "Kami menemukan 5 pohon di browser ini."
-      ]
-    },
-    "treeOf": {
-      "fn": [
-        "pohon 1",
-        "pohon 3",
-        "pohon 5"
-      ]
-    },
-    "made": {
-      "fn": [
-        "Dibuat pada 1",
-        "Dibuat pada tanggal 3",
-        "Dibuat pada tanggal 5"
-      ]
-    },
-    "gifts": {
-      "fn": [
-        "1 hadiah",
-        "3 hadiah",
-        "5 hadiah"
-      ]
-    },
-    "keep": "Simpan kode Anda sekarang: ambil tangkapan layar atau salin ke catatan Anda.",
-    "notMine": "Lihat pohon yang bukan milikmu? Itu terjadi ketika Anda membuka tautan pribadi orang lain (yang memiliki kode aksesnya): tautan itu juga disimpan di sini.",
-    "copy": "Salin kode",
-    "copied": "Disalin",
-    "open": "Pergi ke pohon saya",
-    "noneTitle": "Tidak ada pohon Anda di browser ini",
-    "noneInApp": {
-      "fn": [
-        "Anda berada di dalam 1. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:",
-        "Anda berada di dalam 3. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:",
-        "Anda berada di dalam 5. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:"
-      ]
-    },
-    "noneOut": "Kode Anda ada di aplikasi tempat Anda membuat pohon. Lakukan ini di ponsel tempat Anda membuatnya:",
-    "steps": [
-      "Salin tautan ini.",
-      "Buka di dalam aplikasi tempat Anda membuat pohon:"
-    ],
-    "where": [
-      "Instagram: kirimkan ke diri Anda sendiri melalui pesan Instagram dan ketuk di sana.",
-      "TikTok: tempelkan ke dalam pesan TikTok dan ketuk di sana.",
-      "Safari atau Chrome: tempel di bilah alamat."
-    ],
-    "copyLink": "Salin tautan ini",
-    "linkCopied": "Tautan disalin",
-    "elsewhereTitle": "Mungkin di tempat lain",
-    "elsewhere": "Di foto Anda: gambar \"beewishes-my-code\" atau tangkapan layar. Dan di email Anda, jika Anda mengirimkannya ke diri Anda sendiri (\"Kode BeeWishes saya\").",
-    "noWay": "Jika tidak ada di salah satu tempat tersebut, **tidak ada cara untuk mendapatkannya kembali**. Demi keamanan, kode ini tidak pernah dikirim melalui pesan: siapa pun yang memilikinya dapat membuka hadiah Anda.",
-    "codesTitle": "Apa masing-masing kodenya?",
-    "treeCodeWhat": "Kode pohon",
-    "treeCodeIs": "Itu untuk umum. Itu diletakkan di akhir tautan yang Anda bagikan sehingga orang dapat memberi Anda hadiah.",
-    "accessCodeWhat": "Kode akses",
-    "accessCodeIs": "Rahasianya: hanya Anda yang memilikinya. Dengan itu Anda masuk sebagai pemilik dan membuka hadiah Anda pada tanggal 25.",
-    "back": "Kembali ke rumah"
+  "createAnother": "Buat pohon lain",
+  "color": "Warna",
+  "topper": "Puncak"
+ },
+ "enter": {
+  "title": "Buka pohonmu",
+  "subtitle": "Tempel tautan pohon Anda, atau ketikkan kodenya.",
+  "treeCode": "Kode pohon",
+  "treePlaceholder": "k7qm2x",
+  "treeCodeHint": "6 huruf dan angka di akhir tautan Anda.",
+  "whereLink": "Apa tautan saya?",
+  "linkHelp": {
+   "is": "Ini adalah tautan yang Anda kirimkan sehingga orang dapat memberikan hadiah kepada Anda.",
+   "steps": [
+    "Temukan di obrolan WhatsApp Anda, atau di mana pun Anda membagikannya.",
+    "Salin dan tempel seluruh tautan di sini, atau ketikkan 6 karakter saja di bagian akhir."
+   ],
+   "lost": "Tidak dapat menemukannya? Tanyakan kepada seseorang yang Anda kirimi."
   },
-  "tree": {
-    "title": {
-      "fn": [
-        "pohon 1",
-        "pohon 3",
-        "pohon 5"
-      ]
-    },
-    "created": {
-      "fn": [
-        "Dibuat pada 1",
-        "Dibuat pada tanggal 3",
-        "Dibuat pada tanggal 5"
-      ]
-    },
-    "gifts": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "visible": {
-      "fn": [
-        " (1 ditampilkan)",
-        " (3 ditampilkan)",
-        " (5 ditampilkan)"
-      ]
-    },
-    "firstGift": "Jadilah orang pertama yang meninggalkan sesuatu.",
-    "opensIn": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "canOpen": "Anda dapat membukanya sekarang.",
-    "openedAll": {
-      "fn": [
-        "Kamu membuka hadiahmu.",
-        "Anda membuka ketiga hadiah tersebut.",
-        "Anda membuka semua 5 hadiah."
-      ]
-    },
-    "shareToGet": "Bagikan pohon Anda agar orang lain dapat meninggalkan hadiah untuk Anda.",
-    "shareFirst": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "christmas": "Ini Natal.",
-    "leaveGift": "Tinggalkan hadiah",
-    "createYours": "Buat milikmu",
-    "share": "Bagikan pohon saya",
-    "shareShort": "Bagikan",
-    "openNext": "Buka yang berikutnya",
-    "myCode": "Kode akses saya",
-    "customize": "Sesuaikan pohon",
-    "colors": "Sesuaikan pohon",
-    "shareText": "Tinggalkan aku hadiah di pohonku, aku akan membukanya pada tanggal 25.",
-    "linkCopied": "Tautan disalin. Tempelkan di mana saja.",
-    "yourGift": "Hadiahmu",
-    "from": {
-      "fn": [
-        "Dari 1",
-        "Dari 3",
-        "Dari 5"
-      ]
-    },
-    "giftLanded": {
-      "fn": [
-        "Hadiahmu ada di bawah pohon 1. Mereka akan membukanya pada tanggal 25.",
-        "Hadiahmu ada di bawah pohon nomor 3. Mereka akan membukanya pada tanggal 25.",
-        "Hadiahmu ada di bawah pohon 5. Mereka akan membukanya pada tanggal 25."
-      ]
-    },
-    "opensOn25": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "listLabel": "Hadiah di bawah pohon",
-    "openGiftOf": {
-      "fn": [
-        "Buka hadiah 1",
-        "Buka hadiah 3",
-        "Buka hadiah 5"
-      ]
-    },
-    "giftOf": {
-      "fn": [
-        "Hadiah dari 1",
-        "Hadiah dari 3",
-        "Hadiah dari 5"
-      ]
-    },
-    "aGift": "Sebuah hadiah"
+  "accessCode": "Kode akses",
+  "optional": "Hanya jika itu milikmu",
+  "accessCodeHint": "8 huruf dan angka, seperti ABCD-EFGH. Kami memberikannya kepada Anda saat Anda membuat pohon, dan itu rahasia. Tanpanya Anda berkunjung sebagai tamu.",
+  "go": "Lihat pohonnya",
+  "goOwner": "Buka pohonku",
+  "checking": "Mencari pohonmu…",
+  "needCode": "Ketikkan kode pohon atau tempel tautannya.",
+  "badTree": "Itu tidak terlihat seperti kode pohon. Itu adalah huruf di akhir tautan, seperti k7qm2x.",
+  "movedAccess": "Itu kode akses Anda, bukan kode pohon: kami memindahkannya ke tempatnya. Sekarang ketikkan kode pohon (6 huruf dan angka, di akhir link).",
+  "accessInTree": "Anda mengetikkan kode akses ke tempat kode pohon berada. Kode pohon memiliki 6 huruf dan angka dan berada di akhir link, seperti k7qm2x.",
+  "swapped": "Kode-kodenya ditukar: kami menempatkannya di tempatnya.",
+  "treeLength": {
+   "fn": [
+    "Kode pohon memiliki 6 huruf dan angka, dan Anda mengetik 1. Periksa apakah sudah lengkap.",
+    "Kode pohonnya ada 6 huruf dan angka, dan Anda mengetik 3. Periksa apakah sudah lengkap.",
+    "Kode pohonnya ada 6 huruf dan angka, dan Anda mengetik 5. Periksa apakah sudah lengkap."
+   ]
   },
-  "shareSheet": {
-    "title": "Bagikan pohon Anda",
-    "hint": "Siapa pun yang memiliki tautan ini dapat memberi Anda hadiah. Hanya Anda yang membukanya.",
-    "copy": "Salin tautan",
-    "copied": "Disalin",
-    "send": "Kirim tautan",
-    "storyTitle": "Untuk status atau cerita Anda",
-    "storyHint": "Tautan Anda tertulis pada gambar. Di WhatsApp, itu juga berada di bawah foto.",
-    "storyStatus": "status WhatsApp",
-    "storyInstagram": "cerita Instagram",
-    "storySave": "Unduh gambar",
-    "storyView": "Lihat gambar",
-    "shotTitle": "Ambil tangkapan layar",
-    "shotHint": "Posting ke status atau cerita Anda. Tautan Anda sudah disalin.",
-    "igTitle": "Tambahkan tautan Anda ke cerita Anda",
-    "igSteps": [
-      "Ketuk “Bagikan gambar”, pilih Instagram, lalu “Cerita”.",
-      "Di cerita Anda, ketuk ikon stiker dan pilih “Tautan”.",
-      "Tempel tautan Anda (sudah disalin) dan letakkan di atas garis putus-putus."
-    ],
-    "igGo": "Bagikan gambar"
+  "keyLength": {
+   "fn": [
+    "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 1. Periksa apakah sudah lengkap.",
+    "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 3. Periksa apakah sudah lengkap.",
+    "Kode aksesnya terdiri dari 8 huruf dan angka (seperti ABCD-EFGH), dan Anda mengetik 5. Periksa apakah sudah lengkap."
+   ]
   },
-  "story": {
-    "days": {
-      "fn": [
-        "1 hari lagi",
-        "3 hari lagi",
-        "5 hari lagi"
-      ]
-    },
-    "count": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "when": {
-      "fn": [
-        "Ini Natal.",
-        "Ini Natal.",
-        "Ini Natal."
-      ]
-    },
-    "ask": "Tinggalkan aku satu di sini:",
-    "file": "beewishes-story.jpg",
-    "downloaded": "Gambar disimpan dan tautan disalin. Tempelkan tautan tersebut saat Anda mempostingnya ke status atau story Anda.",
-    "failed": "Tidak dapat membuat gambar. Coba lagi."
-  },
-  "note": {
-    "title": "Simpan kode akses Anda",
-    "body": "Dengan dua kode ini Anda dapat membuka pohon Anda dari ponsel mana pun dan membuka hadiah Anda pada tanggal 25. Jika Anda kehilangan kode akses, **tidak ada cara untuk mendapatkannya kembali**.",
-    "treeLink": "Yang ini dapat Anda bagikan: ini adalah akhir dari tautan pohon Anda:",
-    "secret": "Rahasia: jangan membaginya dengan siapa pun",
-    "inApp": {
-      "fn": [
-        "Anda berada di dalam 1: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini.",
-        "Anda berada di dalam 3: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini.",
-        "Anda berada di dalam 5: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini."
-      ]
-    },
-    "sure": "Apakah Anda yakin Anda menyimpannya? Tanpa kode ini Anda tidak dapat membuka hadiah Anda pada tanggal 25, dan **tidak ada cara untuk mendapatkannya kembali**.",
-    "sureYes": "Ya, saya menyimpannya",
-    "back": "Kembali ke kartu",
-    "save": "Simpan sebagai gambar",
-    "saveHint": "Itu tetap di ponsel Anda seperti foto. Itu pribadi: jangan posting ke status atau Stories Anda.",
-    "saved": "Gambar disimpan",
-    "copy": "Salin kode akses",
-    "copied": "Disalin",
-    "done": "Saya menyimpannya",
-    "shot": "Ambil tangkapan layar kartu ini sehingga ada di foto Anda. Itu pribadi: jangan posting ke status atau Stories Anda.",
-    "shotDone": "Saya mengambil tangkapan layar",
-    "card": {
-      "badge": "Pribadi",
-      "link": "Tautan pohon Anda",
-      "use": "Dengan kode ini Anda dapat membuka pohon Anda dari ponsel mana pun dan membuka hadiah Anda pada tanggal 25.",
-      "warning": "Jangan mempostingnya ke status Anda atau mengirimkannya ke siapa pun.",
-      "file": "beewishes-kode-saya.jpg"
-    }
-  },
-  "look": {
-    "title": "Pohonmu",
-    "hint": "Setiap perubahan langsung terlihat di pohon.",
-    "error": "Tidak dapat menyimpan. Coba lagi.",
-    "color": "Glasir",
-    "topper": "Puncak",
-    "save": "Simpan",
-    "saving": "Menyimpan…",
-    "saved": "Selesai, pohon Anda berubah.",
-    "colors": {
-      "pino": "Pinus",
-      "salvia": "bijak",
-      "tinta": "Tinta biru",
-      "lacre": "Menyegel merah",
-      "marfil": "Gading",
-      "morado": "prem",
-      "rosado": "Merah Jambu",
-      "cian": "teal",
-      "lavanda": "warna lembayung muda",
-      "esmeralda": "Zamrud",
-      "nevado": "Salju",
-      "champan": "sampanye",
-      "hielo": "Es",
-      "carbon": "Arang",
-      "plata": "Perak"
-    },
-    "toppers": {
-      "rombo": "berlian",
-      "estrella": "Bintang",
-      "corazon": "Hati",
-      "luna": "Bulan",
-      "flor": "Bunga"
-    },
-    "lights": "Lampu",
-    "lightsOpts": {
-      "calidas": "Hangat",
-      "colores": "Berwarna-warni",
-      "ninguna": "Tidak ada lampu"
-    },
-    "ornaments": "Ornamen",
-    "ornamentsOpts": {
-      "cristal": "Kaca",
-      "antiguas": "antik",
-      "ceramica": "Keramik",
-      "bastones": "Permen tongkat",
-      "galletas": "roti jahe",
-      "ninguna": "Tidak ada ornamen"
-    },
-    "floor": "Lantai",
-    "floorOpts": {
-      "yeso": "Plester",
-      "madera": "Kayu",
-      "hierba": "Rumput",
-      "nieve": "Salju",
-      "faldon": "Rok pohon"
-    }
-  },
-  "sheet": {
-    "titleBox": {
-      "fn": [
-        "Hadiah untuk 1",
-        "Hadiah untuk 3 orang",
-        "Hadiah untuk 5 orang"
-      ]
-    },
-    "stepBox": "Pilih kotaknya",
-    "titleMessage": "Pesanmu",
-    "shape": "Bentuk",
-    "material": "Bahan",
-    "color": "Warna",
-    "ribbon": "Pita",
-    "next": "Berikutnya: pesan Anda",
-    "back": "Ganti kotaknya",
-    "yourName": "Namamu",
-    "namePlaceholder": "Jadi mereka tahu dari siapa itu",
-    "yourMessage": "Pesanmu",
-    "messagePlaceholder": {
-      "fn": [
-        "Apapun yang ingin kamu ceritakan 1",
-        "Apapun yang ingin kamu ceritakan 3",
-        "Apapun yang ingin kamu ceritakan 5"
-      ]
-    },
-    "hint": {
-      "fn": [
-        "Hanya 1 yang akan membacanya, pada tanggal 25 Desember.",
-        "Hanya 3 yang membacanya, pada 25 Desember.",
-        "Hanya 5 orang yang akan membacanya, pada tanggal 25 Desember."
-      ]
-    },
-    "submit": "Letakkan di bawah pohon",
-    "submitting": "Meninggalkan hadiahmu…",
-    "needName": "Tanda tangani hadiah Anda dengan nama Anda.",
-    "needMessage": {
-      "fn": [
-        "Tulis pesan: itu yang 1 buka pada tanggal 25.",
-        "Tulis pesan: itu yang 3 dibuka pada tanggal 25.",
-        "Tulis pesan: itu yang 5 dibuka pada tanggal 25."
-      ]
-    },
-    "checking": "Memeriksa…",
-    "captchaTap": "Ketuk kotak di bawah untuk mengonfirmasi bahwa Anda bukan robot. Hadiah Anda akan dikirim segera setelahnya.",
-    "captchaSlow": "Ini membutuhkan waktu beberapa saat. Pesan Anda masih ada di sini dan dikirim segera setelah selesai.",
-    "captchaBlocked": "Browser ini tidak mengizinkan kami menjalankan pemeriksaan. Buka tautan di Chrome atau Safari dan tinggalkan hadiah Anda di sana.",
-    "offline": "Anda sedang luring. Pesan Anda masih ada di sini; coba lagi.",
-    "failed": "Kami tidak dapat meninggalkan hadiah Anda. Coba lagi."
-  },
-  "gift": {
-    "shapes": {
-      "cubo": "kubus",
-      "alta": "Tinggi",
-      "sobre": "Amplop",
-      "sombrerera": "Kotak bundar",
-      "petardo": "kerupuk",
-      "bolsa": "tas hadiah",
-      "plana": "Datar"
-    },
-    "materials": {
-      "terciopelo": "Beludru",
-      "ceramica": "Pernis",
-      "laton": "menggagalkan",
-      "kraft": "kerajinan",
-      "madera": "Kayu",
-      "punto": "Merajut",
-      "botanico": "Botani",
-      "marmol": "Marmer",
-      "holografico": "Holografik",
-      "estampado": "Polkadot",
-      "rayas": "garis-garis",
-      "escoces": "tartan",
-      "copos": "Kepingan salju",
-      "vidrio": "Kaca"
-    },
-    "notes": {
-      "terciopelo": "tidur siang yang lembut",
-      "ceramica": "kilap tinggi",
-      "laton": "cermin bersinar",
-      "kraft": "kertas yang diletakkan",
-      "madera": "butiran yang diukir",
-      "punto": "jahitan wol",
-      "botanico": "tangkai yang ditekan",
-      "marmol": "tinta berputar",
-      "holografico": "warna-warni",
-      "estampado": "klasik",
-      "rayas": "permen tongkat",
-      "escoces": "kotak-kotak",
-      "copos": "musim dingin",
-      "vidrio": "meledak"
-    },
-    "colors": {
-      "pino": "Pinus",
-      "lacre": "Menyegel merah",
-      "marfil": "Gading",
-      "tinta": "Tinta biru",
-      "ciruela": "prem",
-      "mostaza": "Mustard",
-      "salvia": "bijak",
-      "carbon": "Arang",
-      "morado": "Ungu",
-      "rosado": "Merah Jambu",
-      "cian": "teal",
-      "lavanda": "warna lembayung muda",
-      "rojo": "Merah",
-      "terracota": "Terakota",
-      "esmeralda": "Zamrud",
-      "celeste": "Langit biru"
-    },
-    "ribbons": {
-      "laton": "Kuningan",
-      "plata": "Perak",
-      "marfil": "Gading",
-      "rosado": "Merah Jambu",
-      "lacre": "Menyegel merah",
-      "pino": "Pinus",
-      "carbon": "Arang"
-    },
-    "describe": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    }
-  },
-  "letter": {
-    "from": {
-      "fn": [
-        "Dari 1",
-        "Dari 3",
-        "Dari 5"
-      ]
-    },
-    "left": {
-      "fn": [
-        "Kiri pada 1.",
-        "Kiri pada 3.",
-        "Kiri pada tanggal 5."
-      ]
-    },
-    "back": "Kembali ke pohon",
-    "share": "Bagikan",
-    "withName": "Tunjukkan siapa yang mengirimnya",
-    "season": {
-      "fn": [
-        "Natal 1",
-        "Natal 3",
-        "Natal 5"
-      ]
-    },
-    "file": "beewishes-hadiah.jpg",
-    "saved": "Gambar disimpan.",
-    "next": "Hadiah selanjutnya",
-    "progress": {
-      "fn": [
-        "1 hadiah",
-        "3 hadiah",
-        "5 hadiah"
-      ]
-    }
-  },
-  "letters": {
-    "open": {
-      "fn": [
-        "Surat-suratku (1)",
-        "Surat-suratku (3)",
-        "Surat-suratku (5)"
-      ]
-    },
-    "readAll": "Baca semuanya",
-    "title": "Surat-suratku",
-    "body": {
-      "fn": [
-        "Yang kamu buka. Ketuk untuk membacanya lagi.",
-        "3 yang Anda buka. Ketuk satu untuk membacanya lagi.",
-        "5 yang Anda buka. Ketuk satu untuk membacanya lagi."
-      ]
-    },
-    "search": "Cari berdasarkan nama",
-    "none": "Tidak ada surat dari siapa pun dengan nama itu.",
-    "anonymous": "Tidak ada nama"
-  },
-  "create": {
-    "title": "Buat pohonmu",
-    "subtitle": "Pilih tampilannya. Anda dapat mengubahnya kapan saja.",
-    "failed": "Kami tidak dapat membuat pohon Anda. Periksa koneksi Anda dan coba lagi.",
-    "captchaTap": "Ketuk kotak di bawah untuk mengonfirmasi bahwa Anda bukan robot. Pohon Anda dibuat tepat setelahnya.",
-    "captchaSlow": "Ini membutuhkan waktu beberapa saat. Pohon Anda dibuat segera setelah selesai.",
-    "captchaBlocked": "Browser ini tidak mengizinkan kami menjalankan pemeriksaan. Buka beewishes.app di Chrome atau Safari dan buat pohon Anda di sana.",
-    "inApp": {
-      "fn": [
-        "Anda berada di dalam 1. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 1, atau simpan kode akses Anda dengan aman.",
-        "Anda berada di dalam 3. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 3, atau simpan kode akses Anda dengan aman.",
-        "Anda berada di dalam 5. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 5, atau simpan kode akses Anda dengan aman."
-      ]
-    }
-  },
-  "coffee": {
-    "ask": "Menikmati BeeWishes?",
-    "cta": "Dukung saya dengan donasi",
-    "giftsTitle": "BeeWishes gratis, dan saya membuatnya sendiri",
-    "giftsBody": "Jika pohon Anda membuat Anda tersenyum, dukungan Anda membantu BeeWishes terus berjalan.",
-    "sentTitle": "Terima kasih telah meninggalkan hadiah",
-    "sentBody": "Saya membuat BeeWishes sendiri, tanpa iklan. Saya membutuhkan bantuan Anda untuk menyukseskannya pada Natal ini.",
-    "xmasTitle": "Apakah Anda menikmati membuka hadiah Anda?",
-    "xmasBody": "Saya membuat BeeWishes sendiri, tanpa iklan. Sumbangan membantu saya mengembalikannya pada bulan Desember mendatang.",
-    "later": "Tidak sekarang"
-  },
-  "social": {
-    "madeBy": "Dibuat oleh Francis"
-  },
-  "help": {
-    "open": "Bantuan",
-    "title": "Bagaimana cara kerjanya",
-    "subtitle": "Apa yang paling banyak ditanyakan orang kepada kita.",
-    "filters": {
-      "all": "Semua",
-      "gifts": "Hadiah",
-      "tree": "pohon saya",
-      "access": "Kode saya"
-    },
-    "qs": {
-      "nogift": {
-        "q": "Bagaimana jika saya tidak bisa meninggalkan hadiah?",
-        "a": {
-          "intro": "Jika tertulis “Browser ini tidak mengizinkan kami menjalankan pemeriksaan” atau tidak terjadi apa-apa saat Anda mengirimkannya:",
-          "steps": [
-            "Matikan VPN atau pemblokir iklan Anda.",
-            "Coba data seluler daripada wifi.",
-            "Buka tautan di Safari atau Chrome."
-          ],
-          "note": "Jika dikatakan pohon tidak mempunyai ruang lagi, berarti pohon tersebut telah mencapai batas hadiah."
-        }
-      },
-      "what": {
-        "q": "Apa itu BeeWishes?",
-        "a": "Pohon Natal tempat teman dan keluarga Anda meninggalkan hadiah dengan pesan di dalamnya. Anda membukanya pada 25 Desember."
-      },
-      "share": {
-        "q": "Bagaimana orang memberi saya hadiah?",
-        "a": {
-          "steps": [
-            "Ketuk “Bagikan pohon saya”.",
-            "Kirim tautan Anda di WhatsApp atau di mana pun Anda suka.",
-            "Atau ketuk “Status WhatsApp” atau “Cerita Instagram” untuk memposting gambar pohon Anda dengan tautannya."
-          ],
-          "note": "Siapa pun yang membuka tautan Anda dapat memberi Anda hadiah."
-        }
-      },
-      "why": {
-        "q": "Mengapa saya harus membagikannya?",
-        "a": "Karena orang lain meninggalkan hadiahnya, dan mereka hanya bisa masuk dengan tautan Anda. Jika tidak ada yang memilikinya, pohon itu akan tetap kosong."
-      },
-      "leave": {
-        "q": "Bagaimana cara meninggalkan hadiah?",
-        "a": {
-          "steps": [
-            "Ketuk “Tinggalkan hadiah”.",
-            "Pilih kotaknya.",
-            "Tulis pesan Anda dan tandatangani dengan nama Anda."
-          ],
-          "note": "Hanya pemilik pohon yang membukanya, pada tanggal 25."
-        }
-      },
-      "private": {
-        "q": "Siapa yang bisa membaca pesannya?",
-        "a": {
-          "intro": "Hanya pemilik pohonnya, dan hanya mulai tanggal 25 Desember.",
-          "points": [
-            "Pengunjung melihat kotak-kotak itu, tapi tidak tahu siapa yang meninggalkannya atau apa yang mereka katakan.",
-            "Saat Anda meninggalkan hadiah, pesan dan tanda tangan diperiksa oleh filter yang mendeteksi pesan yang menyakitkan."
-          ]
-        }
-      },
-      "when": {
-        "q": "Kapan hadiahnya dibuka?",
-        "a": {
-          "intro": "Pada tengah malam tanggal 25 Desember, di zona waktu siapa pun yang membuat pohon itu.",
-          "note": "Sebelumnya, mereka melihat berapa banyak hadiah yang ada dan dari siapa, tapi tidak bisa membukanya."
-        }
-      },
-      "code": {
-        "q": "Untuk apa kode aksesnya?",
-        "a": {
-          "intro": "Ini membuktikan bahwa pohon itu milik Anda: dengan itu Anda membuka hadiah dari ponsel mana pun.",
-          "points": [
-            "Anda melihatnya saat membuat pohon dan di bawah \"Kode akses saya\".",
-            "Simpan dengan aman: tanpanya Anda tidak dapat membuka hadiah dari ponsel lain, dan jika hilang **tidak ada cara untuk mendapatkannya kembali**."
-          ]
-        }
-      },
-      "back": {
-        "q": "Bagaimana cara kembali ke pohon saya?",
-        "a": {
-          "intro": "Di ponsel tempat Anda membuatnya, buka tautan pohon Anda: ia sudah mengenal Anda. Di ponsel lain:",
-          "steps": [
-            "Kunjungi beewishes.app.",
-            "Ketuk “Buka dengan kode Anda”.",
-            "Ketikkan kode pohon dan kode akses Anda."
-          ]
-        }
-      },
-      "undo": {
-        "q": "Bisakah saya menghapus hadiah yang saya tinggalkan?",
-        "a": {
-          "intro": "Ya, selama 24 jam setelah Anda meninggalkannya:",
-          "steps": [
-            "Buka pohon itu di ponsel yang sama dan di aplikasi yang sama tempat Anda meninggalkannya. Jika ada di dalam Instagram atau TikTok, buka dari sana, bukan dari Safari atau Chrome.",
-            "Ketuk “Hapus hadiah saya”, di bawah “Jadikan hadiah Anda”."
-          ],
-          "note": "Jika Anda membukanya di aplikasi lain, browser lain, atau tab pribadi, opsi tersebut tidak muncul. Setelah 24 jam tidak dapat dihapus lagi."
-        }
-      },
-      "lost": {
-        "q": "Saya kehilangan kode akses saya",
-        "a": {
-          "intro": "Coba ini secara berurutan:",
-          "steps": [
-            "Buka tautan pohon Anda di ponsel yang sama dan di aplikasi yang sama tempat Anda membuatnya. Jika ada di dalam Instagram atau TikTok, buka dari sana, bukan dari Safari atau Chrome.",
-            "Jika ia mengenal Anda, ketuk “Kode akses saya” dan kode itu ada di sana.",
-            "Jika tidak, lihat foto Anda (gambar atau tangkapan layar) atau email apa pun yang Anda kirimkan sendiri."
-          ],
-          "note": "Simpan dengan aman setelah Anda menemukannya: jika tidak ada di salah satu tempat tersebut, **tidak ada cara untuk mendapatkannya kembali**."
-        }
-      },
-      "look": {
-        "q": "Bisakah saya mengubah tampilan pohon saya?",
-        "a": "Ya. Ketuk “Sesuaikan pohon” di sebelah pohon untuk mengubah glasir, bagian atas, lampu, ornamen, dan lantai."
-      },
-      "limit": {
-        "q": "Berapa banyak hadiah yang dapat ditampung oleh sebuah pohon?",
-        "a": {
-          "intro": "Setiap pohon memiliki jumlah hadiah maksimum, dan itu cukup tinggi. Setelah tercapai, tidak ada lagi yang dapat ditambahkan.",
-          "note": "Hanya sekitar 11 kotak yang terlihat di bawah pohon, tapi itu hanya gambarnya: setiap hadiah berarti dan Anda membukanya pada tanggal 25 Desember."
-        }
-      },
-      "rename": {
-        "q": "Bisakah saya mengubah nama pohon saya?",
-        "a": {
-          "intro": "Tidak, nama tidak dapat diubah setelah pohon dibuat.",
-          "points": [
-            "Jika ingin yang lain, buatlah pohon baru (gratis).",
-            "Hadiah yang sudah Anda dapatkan tetap berada di pohon tua."
-          ]
-        }
-      },
-      "free": {
-        "q": "Apakah ada biayanya? Apakah saya memerlukan akun?",
-        "a": "Tidak. Gratis dan Anda tidak perlu membuat akun."
-      }
-    }
-  },
-  "undo": {
-    "open": "Hapus hadiahku",
-    "title": "Hapus hadiahmu",
-    "body": {
-      "fn": [
-        "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. Aku tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya.",
-        "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. 3 tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya.",
-        "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. 5 tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya."
-      ]
-    },
-    "signed": {
-      "fn": [
-        "Ditandatangani sebagai 1, sebagai hadiah",
-        "Ditandatangani sebagai 3, sebagai hadiah",
-        "Ditandatangani sebagai 5, sebagai hadiah"
-      ]
-    },
-    "delete": "Hapus",
-    "deleting": "Menghapus…",
-    "done": "Anda menghapus hadiah Anda."
-  },
-  "errors": {
-    "tooFast": "Kamu bertindak terlalu cepat. Tunggu sebentar dan coba lagi.",
-    "needName": "Ketik nama Anda untuk meletakkannya di pohon.",
-    "giftsTooFast": "Anda meninggalkan beberapa hadiah berturut-turut. Tunggu sebentar.",
-    "giftsHourLimit": "Anda telah meninggalkan 5 hadiah di pohon ini dalam satu jam terakhir. Kembali lagi nanti untuk meninggalkan yang lain.",
-    "treeBusy": "Pohon ini mendapatkan banyak hadiah saat ini. Tunggu sebentar dan coba lagi.",
-    "treeGone": "Pohon ini sudah tidak ada lagi.",
-    "signGift": "Tanda tangani hadiah Anda dengan nama Anda.",
-    "needMessage": "Tulis pesan: itu yang dibuka pada tanggal 25.",
-    "badGift": "Hadiah itu tidak sah. Pilih bentuk, bahan dan warna.",
-    "robot": "Kami tidak dapat memastikan bahwa Anda bukan robot. Coba lagi.",
-    "reload": "BeeWishes telah diperbarui. Muat ulang halaman dan coba lagi.",
-    "hurtful": "Pesan ini tidak dapat ditinggalkan karena terlihat menyakitkan. Ubah dan coba lagi.",
-    "hurtfulName": "Nama itu tidak bisa digunakan karena terlihat menyakitkan. Ubah dan coba lagi.",
-    "full": "Pohon ini tidak memiliki ruang untuk hadiah lagi.",
-    "giftGone": "Hadiah itu sudah tidak ada lagi di pohonnya.",
-    "notYourGift": "Hadiah itu tidak tersisa dari ponsel ini.",
-    "undoExpired": "Tidak dapat dihapus lagi: 24 jam telah berlalu atau hadiah sudah dibuka."
-  },
+  "treeChars": "Kode pohon tidak memiliki 0, 1, o, i atau l. Periksa surat itu: mungkin serupa.",
+  "keyChars": "Kode akses tidak ada 0, 1, O atau I. Periksa huruf itu: mungkin serupa.",
   "notFound": {
-    "title": "Pohon ini tidak ada",
-    "body": "Periksa apakah tautannya sudah lengkap. Tautan yang dikirim melalui WhatsApp terkadang terpotong saat disalin.",
-    "cta": "Buat pohonku"
+   "fn": [
+    "Tidak ada pohon dengan kode 1. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda.",
+    "Tidak ada pohon dengan kode 3. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda.",
+    "Tidak ada pohon dengan kode 5. Periksa huruf demi huruf, atau tempel tautan yang Anda bagikan ke teman Anda."
+   ]
   },
-  "og": {
-    "tree": "Pohon itu",
-    "of": {
-      "fn": [
-        "dari 1",
-        "dari 3",
-        "dari 5"
-      ]
-    },
-    "sub": "Tinggalkan hadiah dengan pesan. Ini dibuka pada 25 Desember.",
-    "none": "Belum ada hadiah",
-    "count": {
-      "fn": [
-        "",
-        "",
-        ""
-      ]
-    },
-    "homeTitle": "Buatlah pohon Anda dan biarkan teman Anda mengisinya dengan hadiah.",
-    "homeSub1": "Mereka buka pada 25 Desember.",
-    "homeSub2": "Gratis, tidak perlu akun."
+  "wrongKey": "Kode akses itu bukan untuk pohon ini. Periksa apakah kedua kode berasal dari pohon yang sama.",
+  "asGuest": "Kunjungi sebagai tamu",
+  "lost": "Kehilangan kode akses Anda?"
+ },
+ "recover": {
+  "metaTitle": "Pulihkan kode akses Anda | BeeWishes",
+  "title": "Kode akses Anda",
+  "lede": "Itu disimpan di browser tempat Anda membuat pohon: Instagram, TikTok, Safari, atau Chrome. Jika itu ada di sini, itu akan muncul di bawah.",
+  "checking": "Mencari pohon Anda di browser ini…",
+  "found": {
+   "fn": [
+    "Kami menemukan pohon Anda di browser ini.",
+    "Kami menemukan 3 pohon di browser ini.",
+    "Kami menemukan 5 pohon di browser ini."
+   ]
+  },
+  "treeOf": {
+   "fn": [
+    "pohon 1",
+    "pohon 3",
+    "pohon 5"
+   ]
+  },
+  "made": {
+   "fn": [
+    "Dibuat pada 1",
+    "Dibuat pada tanggal 3",
+    "Dibuat pada tanggal 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "1 hadiah",
+    "3 hadiah",
+    "5 hadiah"
+   ]
+  },
+  "keep": "Simpan kode Anda sekarang: ambil tangkapan layar atau salin ke catatan Anda.",
+  "notMine": "Lihat pohon yang bukan milikmu? Itu terjadi ketika Anda membuka tautan pribadi orang lain (yang memiliki kode aksesnya): tautan itu juga disimpan di sini.",
+  "copy": "Salin kode",
+  "copied": "Disalin",
+  "open": "Pergi ke pohon saya",
+  "noneTitle": "Tidak ada pohon Anda di browser ini",
+  "noneInApp": {
+   "fn": [
+    "Anda berada di dalam 1. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:",
+    "Anda berada di dalam 3. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:",
+    "Anda berada di dalam 5. Jika Anda membuat pohon di aplikasi lain, kode Anda ada di sana. Lakukan ini di ponsel tempat Anda membuatnya:"
+   ]
+  },
+  "noneOut": "Kode Anda ada di aplikasi tempat Anda membuat pohon. Lakukan ini di ponsel tempat Anda membuatnya:",
+  "steps": [
+   "Salin tautan ini.",
+   "Buka di dalam aplikasi tempat Anda membuat pohon:"
+  ],
+  "where": [
+   "Instagram: kirimkan ke diri Anda sendiri melalui pesan Instagram dan ketuk di sana.",
+   "TikTok: tempelkan ke dalam pesan TikTok dan ketuk di sana.",
+   "Safari atau Chrome: tempel di bilah alamat."
+  ],
+  "copyLink": "Salin tautan ini",
+  "linkCopied": "Tautan disalin",
+  "elsewhereTitle": "Mungkin di tempat lain",
+  "elsewhere": "Di foto Anda: gambar \"beewishes-my-code\" atau tangkapan layar. Dan di email Anda, jika Anda mengirimkannya ke diri Anda sendiri (\"Kode BeeWishes saya\").",
+  "noWay": "Jika tidak ada di salah satu tempat tersebut, **tidak ada cara untuk mendapatkannya kembali**. Demi keamanan, kode ini tidak pernah dikirim melalui pesan: siapa pun yang memilikinya dapat membuka hadiah Anda.",
+  "codesTitle": "Apa masing-masing kodenya?",
+  "treeCodeWhat": "Kode pohon",
+  "treeCodeIs": "Itu untuk umum. Itu diletakkan di akhir tautan yang Anda bagikan sehingga orang dapat memberi Anda hadiah.",
+  "accessCodeWhat": "Kode akses",
+  "accessCodeIs": "Rahasianya: hanya Anda yang memilikinya. Dengan itu Anda masuk sebagai pemilik dan membuka hadiah Anda pada tanggal 25.",
+  "back": "Kembali ke rumah"
+ },
+ "tree": {
+  "title": {
+   "fn": [
+    "pohon 1",
+    "pohon 3",
+    "pohon 5"
+   ]
+  },
+  "created": {
+   "fn": [
+    "Dibuat pada 1",
+    "Dibuat pada tanggal 3",
+    "Dibuat pada tanggal 5"
+   ]
+  },
+  "gifts": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "visible": {
+   "fn": [
+    " (1 ditampilkan)",
+    " (3 ditampilkan)",
+    " (5 ditampilkan)"
+   ]
+  },
+  "firstGift": "Jadilah orang pertama yang meninggalkan sesuatu.",
+  "opensIn": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "canOpen": "Anda dapat membukanya sekarang.",
+  "openedAll": {
+   "fn": [
+    "Kamu membuka hadiahmu.",
+    "Anda membuka ketiga hadiah tersebut.",
+    "Anda membuka semua 5 hadiah."
+   ]
+  },
+  "shareToGet": "Bagikan pohon Anda agar orang lain dapat meninggalkan hadiah untuk Anda.",
+  "shareFirst": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "christmas": "Ini Natal.",
+  "leaveGift": "Tinggalkan hadiah",
+  "createYours": "Buat milikmu",
+  "share": "Bagikan pohon saya",
+  "shareShort": "Bagikan",
+  "openNext": "Buka yang berikutnya",
+  "myCode": "Kode akses saya",
+  "customize": "Sesuaikan pohon",
+  "colors": "Sesuaikan pohon",
+  "shareText": "Tinggalkan aku hadiah di pohonku, aku akan membukanya pada tanggal 25.",
+  "linkCopied": "Tautan disalin. Tempelkan di mana saja.",
+  "yourGift": "Hadiahmu",
+  "from": {
+   "fn": [
+    "Dari 1",
+    "Dari 3",
+    "Dari 5"
+   ]
+  },
+  "giftLanded": {
+   "fn": [
+    "Hadiahmu ada di bawah pohon 1. Mereka akan membukanya pada tanggal 25.",
+    "Hadiahmu ada di bawah pohon nomor 3. Mereka akan membukanya pada tanggal 25.",
+    "Hadiahmu ada di bawah pohon 5. Mereka akan membukanya pada tanggal 25."
+   ]
+  },
+  "opensOn25": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "listLabel": "Hadiah di bawah pohon",
+  "openGiftOf": {
+   "fn": [
+    "Buka hadiah 1",
+    "Buka hadiah 3",
+    "Buka hadiah 5"
+   ]
+  },
+  "giftOf": {
+   "fn": [
+    "Hadiah dari 1",
+    "Hadiah dari 3",
+    "Hadiah dari 5"
+   ]
+  },
+  "aGift": "Sebuah hadiah"
+ },
+ "shareSheet": {
+  "title": "Bagikan pohon Anda",
+  "hint": "Siapa pun yang memiliki tautan ini dapat memberi Anda hadiah. Hanya Anda yang membukanya.",
+  "copy": "Salin tautan",
+  "copied": "Disalin",
+  "send": "Kirim tautan",
+  "storyTitle": "Untuk status atau cerita Anda",
+  "storyHint": "Tautan Anda tertulis pada gambar. Di WhatsApp, itu juga berada di bawah foto.",
+  "storyStatus": "status WhatsApp",
+  "storyInstagram": "cerita Instagram",
+  "storySave": "Unduh gambar",
+  "storyView": "Lihat gambar",
+  "shotTitle": "Ambil tangkapan layar",
+  "shotHint": "Posting ke status atau cerita Anda. Tautan Anda sudah disalin.",
+  "igTitle": "Tambahkan tautan Anda ke cerita Anda",
+  "igSteps": [
+   "Ketuk “Bagikan gambar”, pilih Instagram, lalu “Cerita”.",
+   "Di cerita Anda, ketuk ikon stiker dan pilih “Tautan”.",
+   "Tempel tautan Anda (sudah disalin) dan letakkan di atas garis putus-putus."
+  ],
+  "igGo": "Bagikan gambar"
+ },
+ "story": {
+  "days": {
+   "fn": [
+    "1 hari lagi",
+    "3 hari lagi",
+    "5 hari lagi"
+   ]
+  },
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "when": {
+   "fn": [
+    "Ini Natal.",
+    "Ini Natal.",
+    "Ini Natal."
+   ]
+  },
+  "ask": "Tinggalkan aku satu di sini:",
+  "file": "beewishes-story.jpg",
+  "downloaded": "Gambar disimpan dan tautan disalin. Tempelkan tautan tersebut saat Anda mempostingnya ke status atau story Anda.",
+  "failed": "Tidak dapat membuat gambar. Coba lagi."
+ },
+ "note": {
+  "title": "Simpan kode akses Anda",
+  "body": "Dengan dua kode ini Anda dapat membuka pohon Anda dari ponsel mana pun dan membuka hadiah Anda pada tanggal 25. Jika Anda kehilangan kode akses, **tidak ada cara untuk mendapatkannya kembali**.",
+  "treeLink": "Yang ini dapat Anda bagikan: ini adalah akhir dari tautan pohon Anda:",
+  "secret": "Rahasia: jangan membaginya dengan siapa pun",
+  "inApp": {
+   "fn": [
+    "Anda berada di dalam 1: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini.",
+    "Anda berada di dalam 3: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini.",
+    "Anda berada di dalam 5: pohon Anda hanya disimpan di sini. Jika nanti Anda membuka beewishes.app di Safari atau Chrome, Anda memerlukan kode ini."
+   ]
+  },
+  "sure": "Apakah Anda yakin Anda menyimpannya? Tanpa kode ini Anda tidak dapat membuka hadiah Anda pada tanggal 25, dan **tidak ada cara untuk mendapatkannya kembali**.",
+  "sureYes": "Ya, saya menyimpannya",
+  "back": "Kembali ke kartu",
+  "save": "Simpan sebagai gambar",
+  "saveHint": "Itu tetap di ponsel Anda seperti foto. Itu pribadi: jangan posting ke status atau Stories Anda.",
+  "saved": "Gambar disimpan",
+  "copy": "Salin kode akses",
+  "copied": "Disalin",
+  "done": "Saya menyimpannya",
+  "shot": "Ambil tangkapan layar kartu ini sehingga ada di foto Anda. Itu pribadi: jangan posting ke status atau Stories Anda.",
+  "shotDone": "Saya mengambil tangkapan layar",
+  "card": {
+   "badge": "Pribadi",
+   "link": "Tautan pohon Anda",
+   "use": "Dengan kode ini Anda dapat membuka pohon Anda dari ponsel mana pun dan membuka hadiah Anda pada tanggal 25.",
+   "warning": "Jangan mempostingnya ke status Anda atau mengirimkannya ke siapa pun.",
+   "file": "beewishes-kode-saya.jpg"
   }
+ },
+ "look": {
+  "title": "Pohonmu",
+  "hint": "Setiap perubahan langsung terlihat di pohon.",
+  "error": "Tidak dapat menyimpan. Coba lagi.",
+  "color": "Glasir",
+  "topper": "Puncak",
+  "save": "Simpan",
+  "saving": "Menyimpan…",
+  "saved": "Selesai, pohon Anda berubah.",
+  "colors": {
+   "pino": "Pinus",
+   "salvia": "bijak",
+   "tinta": "Tinta biru",
+   "lacre": "Menyegel merah",
+   "marfil": "Gading",
+   "morado": "prem",
+   "rosado": "Merah Jambu",
+   "cian": "teal",
+   "lavanda": "warna lembayung muda",
+   "esmeralda": "Zamrud",
+   "nevado": "Salju",
+   "champan": "sampanye",
+   "hielo": "Es",
+   "carbon": "Arang",
+   "plata": "Perak"
+  },
+  "toppers": {
+   "rombo": "berlian",
+   "estrella": "Bintang",
+   "corazon": "Hati",
+   "luna": "Bulan",
+   "flor": "Bunga"
+  },
+  "lights": "Lampu",
+  "lightsOpts": {
+   "calidas": "Hangat",
+   "colores": "Berwarna-warni",
+   "ninguna": "Tidak ada lampu"
+  },
+  "ornaments": "Ornamen",
+  "ornamentsOpts": {
+   "cristal": "Kaca",
+   "antiguas": "antik",
+   "ceramica": "Keramik",
+   "bastones": "Permen tongkat",
+   "galletas": "roti jahe",
+   "ninguna": "Tidak ada ornamen"
+  },
+  "floor": "Lantai",
+  "floorOpts": {
+   "yeso": "Plester",
+   "madera": "Kayu",
+   "hierba": "Rumput",
+   "nieve": "Salju",
+   "faldon": "Rok pohon"
+  }
+ },
+ "sheet": {
+  "titleBox": {
+   "fn": [
+    "Hadiah untuk 1",
+    "Hadiah untuk 3 orang",
+    "Hadiah untuk 5 orang"
+   ]
+  },
+  "stepBox": "Pilih kotaknya",
+  "titleMessage": "Pesanmu",
+  "shape": "Bentuk",
+  "material": "Bahan",
+  "color": "Warna",
+  "ribbon": "Pita",
+  "next": "Berikutnya: pesan Anda",
+  "back": "Ganti kotaknya",
+  "yourName": "Namamu",
+  "namePlaceholder": "Jadi mereka tahu dari siapa itu",
+  "yourMessage": "Pesanmu",
+  "messagePlaceholder": {
+   "fn": [
+    "Apapun yang ingin kamu ceritakan 1",
+    "Apapun yang ingin kamu ceritakan 3",
+    "Apapun yang ingin kamu ceritakan 5"
+   ]
+  },
+  "hint": {
+   "fn": [
+    "Hanya 1 yang akan membacanya, pada tanggal 25 Desember.",
+    "Hanya 3 yang membacanya, pada 25 Desember.",
+    "Hanya 5 orang yang akan membacanya, pada tanggal 25 Desember."
+   ]
+  },
+  "submit": "Letakkan di bawah pohon",
+  "submitting": "Meninggalkan hadiahmu…",
+  "needName": "Tanda tangani hadiah Anda dengan nama Anda.",
+  "needMessage": {
+   "fn": [
+    "Tulis pesan: itu yang 1 buka pada tanggal 25.",
+    "Tulis pesan: itu yang 3 dibuka pada tanggal 25.",
+    "Tulis pesan: itu yang 5 dibuka pada tanggal 25."
+   ]
+  },
+  "checking": "Memeriksa…",
+  "captchaTap": "Ketuk kotak di bawah untuk mengonfirmasi bahwa Anda bukan robot. Hadiah Anda akan dikirim segera setelahnya.",
+  "captchaSlow": "Ini membutuhkan waktu beberapa saat. Pesan Anda masih ada di sini dan dikirim segera setelah selesai.",
+  "captchaBlocked": "Browser ini tidak mengizinkan kami menjalankan pemeriksaan. Buka tautan di Chrome atau Safari dan tinggalkan hadiah Anda di sana.",
+  "offline": "Anda sedang luring. Pesan Anda masih ada di sini. Coba lagi setelah tersambung.",
+  "failed": "Kami tidak dapat meninggalkan hadiah Anda. Coba lagi."
+ },
+ "gift": {
+  "shapes": {
+   "cubo": "kubus",
+   "alta": "Tinggi",
+   "sobre": "Amplop",
+   "sombrerera": "Kotak bundar",
+   "petardo": "kerupuk",
+   "bolsa": "tas hadiah",
+   "plana": "Datar"
+  },
+  "materials": {
+   "terciopelo": "Beludru",
+   "ceramica": "Pernis",
+   "laton": "menggagalkan",
+   "kraft": "kerajinan",
+   "madera": "Kayu",
+   "punto": "Merajut",
+   "botanico": "Botani",
+   "marmol": "Marmer",
+   "holografico": "Holografik",
+   "estampado": "Polkadot",
+   "rayas": "garis-garis",
+   "escoces": "tartan",
+   "copos": "Kepingan salju",
+   "vidrio": "Kaca"
+  },
+  "notes": {
+   "terciopelo": "tidur siang yang lembut",
+   "ceramica": "kilap tinggi",
+   "laton": "cermin bersinar",
+   "kraft": "kertas yang diletakkan",
+   "madera": "butiran yang diukir",
+   "punto": "jahitan wol",
+   "botanico": "tangkai yang ditekan",
+   "marmol": "tinta berputar",
+   "holografico": "warna-warni",
+   "estampado": "klasik",
+   "rayas": "permen tongkat",
+   "escoces": "kotak-kotak",
+   "copos": "musim dingin",
+   "vidrio": "meledak"
+  },
+  "colors": {
+   "pino": "Pinus",
+   "lacre": "Menyegel merah",
+   "marfil": "Gading",
+   "tinta": "Tinta biru",
+   "ciruela": "prem",
+   "mostaza": "Mustard",
+   "salvia": "bijak",
+   "carbon": "Arang",
+   "morado": "Ungu",
+   "rosado": "Merah Jambu",
+   "cian": "teal",
+   "lavanda": "warna lembayung muda",
+   "rojo": "Merah",
+   "terracota": "Terakota",
+   "esmeralda": "Zamrud",
+   "celeste": "Langit biru"
+  },
+  "ribbons": {
+   "laton": "Kuningan",
+   "plata": "Perak",
+   "marfil": "Gading",
+   "rosado": "Merah Jambu",
+   "lacre": "Menyegel merah",
+   "pino": "Pinus",
+   "carbon": "Arang"
+  },
+  "describe": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "letter": {
+  "from": {
+   "fn": [
+    "Dari 1",
+    "Dari 3",
+    "Dari 5"
+   ]
+  },
+  "left": {
+   "fn": [
+    "Kiri pada 1.",
+    "Kiri pada 3.",
+    "Kiri pada tanggal 5."
+   ]
+  },
+  "back": "Kembali ke pohon",
+  "share": "Bagikan",
+  "withName": "Tunjukkan siapa yang mengirimnya",
+  "season": {
+   "fn": [
+    "Natal 1",
+    "Natal 3",
+    "Natal 5"
+   ]
+  },
+  "file": "beewishes-hadiah.jpg",
+  "saved": "Gambar disimpan.",
+  "next": "Hadiah selanjutnya",
+  "progress": {
+   "fn": [
+    "1 hadiah",
+    "3 hadiah",
+    "5 hadiah"
+   ]
+  }
+ },
+ "letters": {
+  "open": {
+   "fn": [
+    "Surat-suratku (1)",
+    "Surat-suratku (3)",
+    "Surat-suratku (5)"
+   ]
+  },
+  "readAll": "Baca semuanya",
+  "title": "Surat-suratku",
+  "body": {
+   "fn": [
+    "Yang kamu buka. Ketuk untuk membacanya lagi.",
+    "3 yang Anda buka. Ketuk satu untuk membacanya lagi.",
+    "5 yang Anda buka. Ketuk satu untuk membacanya lagi."
+   ]
+  },
+  "search": "Cari berdasarkan nama",
+  "none": "Tidak ada surat dari siapa pun dengan nama itu.",
+  "anonymous": "Tidak ada nama"
+ },
+ "create": {
+  "title": "Buat pohonmu",
+  "subtitle": "Pilih tampilannya. Anda dapat mengubahnya kapan saja.",
+  "failed": "Kami tidak dapat membuat pohon Anda. Periksa koneksi Anda dan coba lagi.",
+  "captchaTap": "Ketuk kotak di bawah untuk mengonfirmasi bahwa Anda bukan robot. Pohon Anda dibuat tepat setelahnya.",
+  "captchaSlow": "Ini membutuhkan waktu beberapa saat. Pohon Anda dibuat segera setelah selesai.",
+  "captchaBlocked": "Browser ini tidak mengizinkan kami menjalankan pemeriksaan. Buka beewishes.app di Chrome atau Safari dan buat pohon Anda di sana.",
+  "inApp": {
+   "fn": [
+    "Anda berada di dalam 1. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 1, atau simpan kode akses Anda dengan aman.",
+    "Anda berada di dalam 3. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 3, atau simpan kode akses Anda dengan aman.",
+    "Anda berada di dalam 5. Pohon Anda hanya akan mengetahui bahwa itu milik Anda di sini: buka lagi dari 5, atau simpan kode akses Anda dengan aman."
+   ]
+  }
+ },
+ "coffee": {
+  "ask": "Menikmati BeeWishes?",
+  "cta": "Dukung saya dengan donasi",
+  "giftsTitle": "BeeWishes gratis, dan saya membuatnya sendiri",
+  "giftsBody": "Jika pohon Anda membuat Anda tersenyum, dukungan Anda membantu BeeWishes terus berjalan.",
+  "sentTitle": "Terima kasih telah meninggalkan hadiah",
+  "sentBody": "Saya membuat BeeWishes sendiri, tanpa iklan. Saya membutuhkan bantuan Anda untuk menyukseskannya pada Natal ini.",
+  "xmasTitle": "Apakah Anda menikmati membuka hadiah Anda?",
+  "xmasBody": "Saya membuat BeeWishes sendiri, tanpa iklan. Sumbangan membantu saya mengembalikannya pada bulan Desember mendatang.",
+  "later": "Tidak sekarang"
+ },
+ "social": {
+  "madeBy": "Dibuat oleh BlackCAT"
+ },
+ "help": {
+  "open": "Bantuan",
+  "title": "Bagaimana cara kerjanya",
+  "subtitle": "Apa yang paling banyak ditanyakan orang kepada kita.",
+  "filters": {
+   "all": "Semua",
+   "gifts": "Hadiah",
+   "tree": "pohon saya",
+   "access": "Kode saya"
+  },
+  "qs": {
+   "nogift": {
+    "q": "Bagaimana jika saya tidak bisa meninggalkan hadiah?",
+    "a": {
+     "intro": "Jika tertulis “Browser ini tidak mengizinkan kami menjalankan pemeriksaan” atau tidak terjadi apa-apa saat Anda mengirimkannya:",
+     "steps": [
+      "Matikan VPN atau pemblokir iklan Anda.",
+      "Coba data seluler daripada wifi.",
+      "Buka tautan di Safari atau Chrome."
+     ],
+     "note": "Jika dikatakan pohon tidak mempunyai ruang lagi, berarti pohon tersebut telah mencapai batas hadiah."
+    }
+   },
+   "what": {
+    "q": "Apa itu BeeWishes?",
+    "a": "Pohon Natal tempat teman dan keluarga Anda meninggalkan hadiah dengan pesan di dalamnya. Anda membukanya pada 25 Desember."
+   },
+   "share": {
+    "q": "Bagaimana orang memberi saya hadiah?",
+    "a": {
+     "steps": [
+      "Ketuk “Bagikan pohon saya”.",
+      "Kirim tautan Anda di WhatsApp atau di mana pun Anda suka.",
+      "Atau ketuk “Status WhatsApp” atau “Cerita Instagram” untuk memposting gambar pohon Anda dengan tautannya."
+     ],
+     "note": "Siapa pun yang membuka tautan Anda dapat memberi Anda hadiah."
+    }
+   },
+   "why": {
+    "q": "Mengapa saya harus membagikannya?",
+    "a": "Karena orang lain meninggalkan hadiahnya, dan mereka hanya bisa masuk dengan tautan Anda. Jika tidak ada yang memilikinya, pohon itu akan tetap kosong."
+   },
+   "leave": {
+    "q": "Bagaimana cara meninggalkan hadiah?",
+    "a": {
+     "steps": [
+      "Ketuk “Tinggalkan hadiah”.",
+      "Pilih kotaknya.",
+      "Tulis pesan Anda dan tandatangani dengan nama Anda."
+     ],
+     "note": "Hanya pemilik pohon yang membukanya, pada tanggal 25."
+    }
+   },
+   "private": {
+    "q": "Siapa yang bisa membaca pesannya?",
+    "a": {
+     "intro": "Hanya pemilik pohonnya, dan hanya mulai tanggal 25 Desember.",
+     "points": [
+      "Pengunjung melihat kotak-kotak itu, tapi tidak tahu siapa yang meninggalkannya atau apa yang mereka katakan.",
+      "Saat Anda meninggalkan hadiah, pesan dan tanda tangan diperiksa oleh filter yang mendeteksi pesan yang menyakitkan."
+     ]
+    }
+   },
+   "when": {
+    "q": "Kapan hadiahnya dibuka?",
+    "a": {
+     "intro": "Pada tengah malam tanggal 25 Desember, di zona waktu siapa pun yang membuat pohon itu.",
+     "note": "Sebelumnya, mereka melihat berapa banyak hadiah yang ada dan dari siapa, tapi tidak bisa membukanya."
+    }
+   },
+   "code": {
+    "q": "Untuk apa kode aksesnya?",
+    "a": {
+     "intro": "Ini membuktikan bahwa pohon itu milik Anda: dengan itu Anda membuka hadiah dari ponsel mana pun.",
+     "points": [
+      "Anda melihatnya saat membuat pohon dan di bawah \"Kode akses saya\".",
+      "Simpan dengan aman: tanpanya Anda tidak dapat membuka hadiah dari ponsel lain, dan jika hilang **tidak ada cara untuk mendapatkannya kembali**."
+     ]
+    }
+   },
+   "back": {
+    "q": "Bagaimana cara kembali ke pohon saya?",
+    "a": {
+     "intro": "Di ponsel tempat Anda membuatnya, buka tautan pohon Anda: ia sudah mengenal Anda. Di ponsel lain:",
+     "steps": [
+      "Kunjungi beewishes.app.",
+      "Ketuk “Buka dengan kode Anda”.",
+      "Ketikkan kode pohon dan kode akses Anda."
+     ]
+    }
+   },
+   "undo": {
+    "q": "Bisakah saya menghapus hadiah yang saya tinggalkan?",
+    "a": {
+     "intro": "Ya, selama 24 jam setelah Anda meninggalkannya:",
+     "steps": [
+      "Buka pohon itu di ponsel yang sama dan di aplikasi yang sama tempat Anda meninggalkannya. Jika ada di dalam Instagram atau TikTok, buka dari sana, bukan dari Safari atau Chrome.",
+      "Ketuk “Hapus hadiah saya”, di bawah “Jadikan hadiah Anda”."
+     ],
+     "note": "Jika Anda membukanya di aplikasi lain, browser lain, atau tab pribadi, opsi tersebut tidak muncul. Setelah 24 jam tidak dapat dihapus lagi."
+    }
+   },
+   "lost": {
+    "q": "Saya kehilangan kode akses saya",
+    "a": {
+     "intro": "Coba ini secara berurutan:",
+     "steps": [
+      "Buka tautan pohon Anda di ponsel yang sama dan di aplikasi yang sama tempat Anda membuatnya. Jika ada di dalam Instagram atau TikTok, buka dari sana, bukan dari Safari atau Chrome.",
+      "Jika ia mengenal Anda, ketuk “Kode akses saya” dan kode itu ada di sana.",
+      "Jika tidak, lihat foto Anda (gambar atau tangkapan layar) atau email apa pun yang Anda kirimkan sendiri."
+     ],
+     "note": "Simpan dengan aman setelah Anda menemukannya: jika tidak ada di salah satu tempat tersebut, **tidak ada cara untuk mendapatkannya kembali**."
+    }
+   },
+   "look": {
+    "q": "Bisakah saya mengubah tampilan pohon saya?",
+    "a": "Ya. Ketuk “Sesuaikan pohon” di sebelah pohon untuk mengubah glasir, bagian atas, lampu, ornamen, dan lantai."
+   },
+   "limit": {
+    "q": "Berapa banyak hadiah yang dapat ditampung oleh sebuah pohon?",
+    "a": {
+     "intro": "Setiap pohon memiliki jumlah hadiah maksimum, dan itu cukup tinggi. Setelah tercapai, tidak ada lagi yang dapat ditambahkan.",
+     "note": "Hanya sekitar 11 kotak yang terlihat di bawah pohon, tapi itu hanya gambarnya: setiap hadiah berarti dan Anda membukanya pada tanggal 25 Desember."
+    }
+   },
+   "rename": {
+    "q": "Bisakah saya mengubah nama pohon saya?",
+    "a": {
+     "intro": "Tidak, nama tidak dapat diubah setelah pohon dibuat.",
+     "points": [
+      "Jika ingin yang lain, buatlah pohon baru (gratis).",
+      "Hadiah yang sudah Anda dapatkan tetap berada di pohon tua."
+     ]
+    }
+   },
+   "free": {
+    "q": "Apakah ada biayanya? Apakah saya memerlukan akun?",
+    "a": "Tidak. Gratis dan Anda tidak perlu membuat akun."
+   }
+  }
+ },
+ "undo": {
+  "open": "Hapus hadiahku",
+  "title": "Hapus hadiahmu",
+  "body": {
+   "fn": [
+    "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. Aku tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya.",
+    "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. 3 tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya.",
+    "Jika Anda salah memilih pohon, Anda dapat mengambilnya kembali. 5 tidak akan melihatnya lagi. Anda dapat melakukan ini hingga 24 jam setelah meninggalkannya."
+   ]
+  },
+  "signed": {
+   "fn": [
+    "Ditandatangani sebagai 1, sebagai hadiah",
+    "Ditandatangani sebagai 3, sebagai hadiah",
+    "Ditandatangani sebagai 5, sebagai hadiah"
+   ]
+  },
+  "delete": "Hapus",
+  "deleting": "Menghapus…",
+  "done": "Anda menghapus hadiah Anda."
+ },
+ "errors": {
+  "tooFast": "Kamu bertindak terlalu cepat. Tunggu sebentar dan coba lagi.",
+  "needName": "Ketik nama Anda untuk meletakkannya di pohon.",
+  "giftsTooFast": "Anda meninggalkan beberapa hadiah berturut-turut. Tunggu sebentar.",
+  "giftsHourLimit": "Anda telah meninggalkan 5 hadiah di pohon ini dalam satu jam terakhir. Kembali lagi nanti untuk meninggalkan yang lain.",
+  "treeBusy": "Pohon ini mendapatkan banyak hadiah saat ini. Tunggu sebentar dan coba lagi.",
+  "treeGone": "Pohon ini sudah tidak ada lagi.",
+  "signGift": "Tanda tangani hadiah Anda dengan nama Anda.",
+  "needMessage": "Tulis pesan: itu yang dibuka pada tanggal 25.",
+  "badGift": "Hadiah itu tidak sah. Pilih bentuk, bahan dan warna.",
+  "robot": "Kami tidak dapat memastikan bahwa Anda bukan robot. Coba lagi.",
+  "reload": "BeeWishes telah diperbarui. Muat ulang halaman dan coba lagi.",
+  "hurtful": "Pesan ini tidak dapat ditinggalkan karena terlihat menyakitkan. Ubah dan coba lagi.",
+  "hurtfulName": "Nama itu tidak bisa digunakan karena terlihat menyakitkan. Ubah dan coba lagi.",
+  "full": "Pohon ini tidak memiliki ruang untuk hadiah lagi.",
+  "giftGone": "Hadiah itu sudah tidak ada lagi di pohonnya.",
+  "notYourGift": "Hadiah itu tidak tersisa dari ponsel ini.",
+  "undoExpired": "Tidak dapat dihapus lagi: 24 jam telah berlalu atau hadiah sudah dibuka."
+ },
+ "notFound": {
+  "title": "Pohon ini tidak ada",
+  "body": "Periksa apakah tautannya sudah lengkap. Tautan yang dikirim melalui WhatsApp terkadang terpotong saat disalin.",
+  "cta": "Buat pohonku"
+ },
+ "og": {
+  "tree": "Pohon itu",
+  "of": {
+   "fn": [
+    "dari 1",
+    "dari 3",
+    "dari 5"
+   ]
+  },
+  "sub": "Tinggalkan hadiah dengan pesan. Ini dibuka pada 25 Desember.",
+  "none": "Belum ada hadiah",
+  "count": {
+   "fn": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "homeTitle": "Buatlah pohon Anda dan biarkan teman Anda mengisinya dengan hadiah.",
+  "homeSub1": "Mereka buka pada 25 Desember.",
+  "homeSub2": "Gratis, tidak perlu akun."
+ }
 }

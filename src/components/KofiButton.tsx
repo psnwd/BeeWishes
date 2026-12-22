@@ -13,7 +13,7 @@ export function ContactButton({ className = '' }: { className?: string }) {
       title={CONTACT_EMAIL}
       className={`github-link contact-link ${className}`.trim()}
     >
-      <MailIcon size={19} />
+      <MailIcon size={36} />
     </a>
   );
 }
@@ -54,7 +54,7 @@ export function KofiButton({ className = '' }: { className?: string }) {
           height={36}
           src="https://storage.ko-fi.com/cdn/kofi6.png?v=6"
           alt="Buy Me a Coffee at ko-fi.com"
-          style={{ border: 0, height: 36 }}
+          style={{ border: 0 }}
         />
       </a>
       <GitHubButton />

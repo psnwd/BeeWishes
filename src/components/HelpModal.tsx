@@ -126,8 +126,16 @@ export function HelpModal({
             </button>
           ))}
         </div>
-        <div className="help-list">
-          {items.map((item) => {
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={filter}
+            className="help-list"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: EASE_OUT }}
+          >
+            {items.map((item) => {
             const isOpen = openKey === item.key;
             return (
               <div className={`help-item ${isOpen ? 'is-open' : ''}`} key={item.key}>
@@ -159,8 +167,9 @@ export function HelpModal({
                 </AnimatePresence>
               </div>
             );
-          })}
-        </div>
+            })}
+          </motion.div>
+        </AnimatePresence>
         <div className="help-footer">
           <div className="help-footer__about">
             <strong>{t.helpExtra?.aboutTitle}</strong>
@@ -181,7 +190,8 @@ export function HelpModal({
                 className="btn btn--ghost btn--sm"
                 onClick={() => {
                   onClose();
-                  onEnterCode();
+                  // Let the help dialog finish closing before the code dialog appears.
+                  window.setTimeout(onEnterCode, 240);
                 }}
               >
                 {t.home?.enterCode}
@@ -190,9 +200,13 @@ export function HelpModal({
             <KofiButton />
           </div>
           <div className="help-social">
-            {(raw.social?.madeBy as string) ?? 'Made by Francis'}
+            {(raw.social?.madeBy as string) ?? 'Made by BlackCAT'}
             {' · '}
             <a href={CONTACT_URL}>{CONTACT_EMAIL}</a>
+            {' · '}
+            <a href="/privacy">Privacy</a>
+            {' · '}
+            <a href="/terms">Terms</a>
           </div>
         </div>
       </div>

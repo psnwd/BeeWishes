@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { EASE_OUT } from '../lib/motion';
 import { Overlay, PanelHeader, useToast } from './ui';
 import { ClockIcon, CopyIcon, DownloadIcon, ShareIcon, TreeMark, XIcon } from './Icons';
 import { useI18n } from '../lib/i18n';
@@ -86,43 +88,66 @@ export function ShareModal({
 }) {
   const { t, locale } = useI18n();
   const s = t.share;
+  const reduceMotion = useReducedMotion();
   const { toast } = useToast();
   const { play } = useSound();
   const [copied, setCopied] = useState(false);
   const [card, setCard] = useState<{ dataUrl: string; blob: Blob; filename: string } | null>(null);
+  const [qrCard, setQrCard] = useState<{ dataUrl: string; blob: Blob; filename: string } | null>(null);
   const [qrUrl, setQrUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [qrBusy, setQrBusy] = useState(false);
   const [posterBusy, setPosterBusy] = useState(false);
+  const snapshotRef = useRef<string | null>(null);
   const fc = getFeatureCopy(locale);
   const [preview, setPreview] = useState<{ src: string; alt: string; kind: 'qr' | 'story' } | null>(null);
+
+  function getShareCopy() {
+    const days = Math.max(0, Math.ceil((Date.parse(tree.unlockAt) - Date.now()) / 86400000));
+    return {
+      title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
+      subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
+      daysLabel:
+        days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : shareDaysLabel(days, locale) || `${days} days to go`,
+      scanLabel: s.qrKicker ?? 'Scan to leave a gift',
+      footnote: s.qrFootnote ?? 'Point your camera at the code.',
+    };
+  }
 
   useEffect(() => {
     if (!open) {
       setPreview(null);
+      setBusy(false);
+      setQrBusy(false);
       return;
     }
     setCopied(false);
     setCard(null);
+    setQrCard(null);
     setPreview(null);
+    setBusy(true);
+    setQrBusy(true);
     try {
       setQrUrl(styledQrDataUrl(link, 1024));
     } catch {
       setQrUrl('');
     }
+    let snap: string | null = null;
+    try {
+      snap = captureTreeSnapshot();
+    } catch {
+      snap = null;
+    }
+    snapshotRef.current = snap;
+    const copy = getShareCopy();
     let alive = true;
     (async () => {
-      setBusy(true);
       try {
         if (document.fonts?.ready) await document.fonts.ready;
-        const snap = captureTreeSnapshot();
-        const days = Math.max(0, Math.ceil((Date.parse(tree.unlockAt) - Date.now()) / 86400000));
         const res = await generateStoryCard({
           treeName: tree.ownerName,
           link,
-          daysLabel: days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : shareDaysLabel(days, locale) || `${days} days to go`,
-          title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
-          subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
+          ...copy,
           cta: t.tree.leaveGift(tree.ownerName),
           snapshot: snap,
         });
@@ -133,9 +158,26 @@ export function ShareModal({
         if (alive) setBusy(false);
       }
     })();
+    (async () => {
+      try {
+        if (document.fonts?.ready) await document.fonts.ready;
+        const res = await generateQrCard({
+          link,
+          ...copy,
+          treeName: tree.ownerName,
+          snapshot: snap,
+        });
+        if (alive) setQrCard(res);
+      } catch {
+        if (alive) setQrCard(null);
+      } finally {
+        if (alive) setQrBusy(false);
+      }
+    })();
     return () => {
       alive = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, tree.ownerName, tree.unlockAt, link, locale, t]);
 
   useEffect(() => {
@@ -224,15 +266,17 @@ export function ShareModal({
     if (qrBusy) return;
     setQrBusy(true);
     try {
-      const title = SHARE_TITLES[locale] || 'Leave me a gift\non my tree.';
-      const subtitle = SHARE_SUBTITLES[locale] || 'It opens on December 25.';
-      const res = await generateQrCard({
-        link,
-        kicker: s.qrKicker ?? 'Scan to leave a gift',
-        title,
-        subtitle,
-        footnote: s.qrFootnote ?? 'Point your camera at the code.',
-      });
+      let res = qrCard;
+      if (!res) {
+        const snap = snapshotRef.current ?? captureTreeSnapshot();
+        res = await generateQrCard({
+          link,
+          ...getShareCopy(),
+          treeName: tree.ownerName,
+          snapshot: snap,
+        });
+        setQrCard(res);
+      }
       downloadBlob(res.blob, res.filename);
       play('success');
       toast(s.qrSaved ?? 'QR card saved.', { tone: 'success' });
@@ -259,13 +303,18 @@ export function ShareModal({
           <div className="share-qr">
             <button
               type="button"
-              className="share-qr__thumb share-thumb-btn"
-              onClick={() => qrUrl && setPreview({ src: qrUrl, alt: s.qrAlt ?? 'Custom QR code for your tree', kind: 'qr' })}
-              disabled={!qrUrl}
+              className={`share-qr__thumb share-thumb-btn ${qrCard ? 'is-card' : ''}`.trim()}
+              onClick={() => {
+                const src = qrCard?.dataUrl ?? qrUrl;
+                if (src) setPreview({ src, alt: s.qrAlt ?? 'Custom QR code for your tree', kind: 'qr' });
+              }}
+              disabled={!qrCard && !qrUrl}
               aria-label={s.qrAlt ?? 'Custom QR code for your tree'}
             >
-              {qrUrl ? (
-                <img src={qrUrl} alt={s.qrAlt ?? 'Custom QR code for your tree'} />
+              {qrCard ? (
+                <img src={qrCard.dataUrl} alt={s.qrAlt ?? 'Custom QR code for your tree'} />
+              ) : qrUrl ? (
+                <img className="share-qr__raw" src={qrUrl} alt={s.qrAlt ?? 'Custom QR code for your tree'} />
               ) : (
                 <span className="share-story__placeholder">
                   <span className="shimmer" />
@@ -276,7 +325,7 @@ export function ShareModal({
               <h3>{s.qrTitle ?? 'Scan to leave a gift'}</h3>
               <p>{s.qrHint ?? 'A custom QR card with your tree, good for prints, tags or a quick scan from another phone.'}</p>
               <div className="share-story__actions">
-                <button type="button" className="btn btn--ghost btn--sm" onClick={handleQrDownload} disabled={qrBusy || !qrUrl}>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={handleQrDownload} disabled={qrBusy || (!qrCard && !qrUrl)}>
                   <DownloadIcon size={15} />
                   {qrBusy ? s.generating : (s.saveQr ?? 'Save QR card')}
                 </button>
@@ -328,31 +377,47 @@ export function ShareModal({
           </div>
         </div>
       </Overlay>
-      {preview && typeof document !== 'undefined' && createPortal(
-        <div
-          className="image-preview"
-          role="dialog"
-          aria-modal="true"
-          aria-label={preview.alt}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setPreview(null);
-          }}
-        >
-          <div className={`image-preview__card image-preview__card--${preview.kind}`}>
-            <button
-              type="button"
-              className="icon-btn icon-btn--glass image-preview__close"
-              onClick={() => setPreview(null)}
-              aria-label={t.common.close}
-              autoFocus
-            >
-              <XIcon size={18} />
-            </button>
-            <img src={preview.src} alt={preview.alt} />
-          </div>
-        </div>,
-        document.body,
-      )}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {preview && (
+              <motion.div
+                key="image-preview"
+                className="image-preview"
+                role="dialog"
+                aria-modal="true"
+                aria-label={preview.alt}
+                onMouseDown={(e) => {
+                  if (e.target === e.currentTarget) setPreview(null);
+                }}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT } }}
+                transition={{ duration: reduceMotion ? 0 : 0.22, ease: EASE_OUT }}
+              >
+                <motion.div
+                  className={`image-preview__card image-preview__card--${preview.kind}`}
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.92, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 8, transition: { duration: reduceMotion ? 0 : 0.18, ease: EASE_OUT } }}
+                  transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 28, mass: 0.85 }}
+                >
+                  <button
+                    type="button"
+                    className="icon-btn icon-btn--glass image-preview__close"
+                    onClick={() => setPreview(null)}
+                    aria-label={t.common.close}
+                    autoFocus
+                  >
+                    <XIcon size={18} />
+                  </button>
+                  <img src={preview.src} alt={preview.alt} />
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </>
   );
 }

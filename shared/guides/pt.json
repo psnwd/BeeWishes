@@ -4,7 +4,7 @@
   "eyebrow": "Como funciona",
   "h1": "Uma árvore de Natal que seus amigos enchem de presentes",
   "lede": "O BeeWishes transforma um link em um ritual de Natal compartilhado: seus amigos deixam presentes embrulhados e cartas embaixo da sua árvore, e você abre tudo em 25 de dezembro.",
-  "byline": "Por Francis",
+  "byline": "Por BlackCAT",
   "updatedLabel": "Atualizado em 22 de dezembro de 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "Nesta página",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Abra em 25 de dezembro.",
-          "text": "Os presentes ficam bloqueados para todos até a meia-noite de 25 de dezembro. Quando a árvore abrir, leia cada carta uma por uma; as cartas abertas ficam no seu arquivo “Minhas cartas”, com busca por nome."
+          "text": "Os presentes ficam bloqueados para todos até a meia-noite de 25 de dezembro. Quando a árvore abrir, leia cada carta uma por uma. As cartas abertas ficam no seu arquivo “Minhas cartas”, com busca por nome."
         }
       ]
     },
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Qual é a diferença entre o código da árvore e o código de acesso?",
       "paragraphs": [
-        "O BeeWishes usa dois códigos. O código da árvore é público e identifica sua árvore; o código de acesso é secreto e prova que a árvore é sua em qualquer dispositivo."
+        "O BeeWishes usa dois códigos. O código da árvore é público e identifica sua árvore. O código de acesso é secreto e prova que a árvore é sua em qualquer dispositivo."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Para que serve",
-            "É o final do seu link; quem tiver pode deixar um presente",
+            "É o final do seu link. Quem tiver pode deixar um presente",
             "Identifica você como dono para abrir os presentes de qualquer celular"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "Início do BeeWishes",
     "code": "Recuperar meu código",
-    "note": "Grátis e sem conta. Feito com carinho por Francis."
+    "note": "Grátis e sem conta. Feito com carinho por BlackCAT."
   }
 }

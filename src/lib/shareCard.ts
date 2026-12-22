@@ -3,12 +3,15 @@ import { drawStyledQr } from './qrDesign';
 const W = 1080;
 const H = 1920;
 
-const PAPER = '#f4efe4';
-const PAPER_2 = '#e9e1d2';
+// Brand palette (brand/logo/final/brand-guidelines.md).
+const PAPER = '#f5f1e8';
+const PAPER_2 = '#ece5d7';
+const PAPER_3 = '#e2dacb';
+const CARD_WHITE = '#fbf8f1';
 const INK = '#1b1b23';
 const INK_2 = '#34343f';
-const MUTED = '#706a5f';
-const RULE = '#c9bfae';
+const MUTED = '#6e685d';
+const RULE = '#d6cdbb';
 const RULE_2 = '#9b917f';
 const ACCENT = '#2f7455';
 const GOLD = '#c39a4f';
@@ -17,20 +20,46 @@ const HEADING = '"Red Hat Display Variable", "Red Hat Display", ui-sans-serif, A
 const BODY = '"Be Vietnam Pro", "Segoe UI", Georgia, sans-serif';
 const HAND = '"Edu VIC WA NT Hand Variable", "Edu VIC WA NT Hand", "Segoe Print", cursive';
 
-async function ensureCardFonts() {
-  if (typeof document === 'undefined' || !('fonts' in document)) return;
-  try {
-    await Promise.all([
-      document.fonts.load('800 64px "Red Hat Display Variable"'),
-      document.fonts.load('700 22px "Be Vietnam Pro"'),
-      document.fonts.load('600 22px "Be Vietnam Pro"'),
-      document.fonts.load('500 22px "Be Vietnam Pro"'),
-      document.fonts.load('400 31px "Be Vietnam Pro"'),
-      document.fonts.load('600 40px "Edu VIC WA NT Hand Variable"'),
-    ]);
-  } catch {
-    // The canvas falls back to Segoe UI / Georgia if a face cannot load.
+// Official BeeWishes horizontal lockup, copied into public/ for canvas drawing.
+const BRAND_LOGO_SRC = '/brand/bee-wishes-logo.svg';
+let brandLogo: HTMLImageElement | null = null;
+let brandLogoPromise: Promise<HTMLImageElement | null> | null = null;
+
+function ensureBrandLogo(): Promise<HTMLImageElement | null> {
+  if (typeof document === 'undefined') return Promise.resolve(null);
+  if (brandLogo) return Promise.resolve(brandLogo);
+  if (!brandLogoPromise) {
+    brandLogoPromise = loadImage(BRAND_LOGO_SRC)
+      .then((img) => {
+        brandLogo = img;
+        return img;
+      })
+      .catch(() => {
+        brandLogoPromise = null;
+        return null;
+      });
   }
+  return brandLogoPromise;
+}
+
+async function ensureCardFonts() {
+  const jobs: Promise<unknown>[] = [ensureBrandLogo()];
+  if (typeof document !== 'undefined' && 'fonts' in document) {
+    try {
+      jobs.push(
+        document.fonts.load('800 64px "Red Hat Display Variable"'),
+        document.fonts.load('700 64px "Red Hat Display Variable"'),
+        document.fonts.load('700 22px "Be Vietnam Pro"'),
+        document.fonts.load('600 22px "Be Vietnam Pro"'),
+        document.fonts.load('500 22px "Be Vietnam Pro"'),
+        document.fonts.load('400 31px "Be Vietnam Pro"'),
+        document.fonts.load('600 40px "Edu VIC WA NT Hand Variable"'),
+      );
+    } catch {
+      // The canvas falls back to Segoe UI / Georgia if a face cannot load.
+    }
+  }
+  await Promise.allSettled(jobs);
 }
 
 function makeCanvas(w: number, h: number) {
@@ -64,16 +93,390 @@ export function captureTreeSnapshot(): string | null {
   }
 }
 
-function drawMasthead(ctx: CanvasRenderingContext2D, width: number, top = 68) {
+function setFont(ctx: CanvasRenderingContext2D, weight: number, size: number, family: string) {
+  ctx.font = `${weight} ${size}px ${family}`;
+}
+
+/** Brand lockup + site URL + heavy editorial rule. */
+function drawBrandHeader(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  opts: { margin?: number; logoTop?: number; logoHeight?: number; ruleY?: number; ruleWidth?: number } = {},
+) {
+  const margin = opts.margin ?? 76;
+  const logoTop = opts.logoTop ?? 70;
+  const logoHeight = opts.logoHeight ?? 54;
+  const ruleY = opts.ruleY ?? logoTop + logoHeight + 10;
+  ctx.save();
   ctx.textAlign = 'left';
-  ctx.fillStyle = INK;
-  ctx.font = `800 54px ${HEADING}`;
-  ctx.fillText('BeeWishes', 76, top + 44);
+  ctx.textBaseline = 'alphabetic';
+  if (brandLogo) {
+    const logoWidth = logoHeight * (brandLogo.width / brandLogo.height);
+    ctx.drawImage(brandLogo, margin, logoTop, logoWidth, logoHeight);
+  } else {
+    // Fallback only if the lockup asset cannot load.
+    ctx.fillStyle = INK;
+    setFont(ctx, 800, Math.round(logoHeight * 0.9), HEADING);
+    ctx.fillText('BeeWishes', margin, logoTop + logoHeight * 0.82);
+  }
   ctx.textAlign = 'right';
   ctx.fillStyle = MUTED;
-  ctx.font = `500 22px ${DISPLAY}`;
-  ctx.fillText('beewishes.app', width - 76, top + 42);
-  rule(ctx, 76, top + 74, width - 76, 4, INK);
+  setFont(ctx, 500, Math.max(18, Math.round(logoHeight * 0.4)), DISPLAY);
+  ctx.fillText('beewishes.app', width - margin, logoTop + logoHeight * 0.64);
+  ctx.restore();
+  rule(ctx, margin, ruleY, width - margin, opts.ruleWidth ?? 3, INK);
+}
+
+function drawMasthead(ctx: CanvasRenderingContext2D, width: number, top = 68) {
+  drawBrandHeader(ctx, width, { margin: 76, logoTop: top + 2, logoHeight: 54, ruleY: top + 74, ruleWidth: 4 });
+}
+
+/** Warm paper with a soft top-left glow, lower vignette and deterministic grain. */
+function paintPaperBackground(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.save();
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.18, -h * 0.04, 0, w * 0.18, -h * 0.04, h * 0.85);
+  glow.addColorStop(0, 'rgba(255, 253, 247, 0.85)');
+  glow.addColorStop(0.5, 'rgba(255, 253, 247, 0.28)');
+  glow.addColorStop(1, 'rgba(255, 253, 247, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  const shade = ctx.createLinearGradient(0, h * 0.55, 0, h);
+  shade.addColorStop(0, 'rgba(94, 74, 44, 0)');
+  shade.addColorStop(1, 'rgba(94, 74, 44, 0.075)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, w, h);
+
+  // Fine paper grain, deterministic so every export is identical.
+  let seed = 0x9e3779b9;
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < 3200; i += 1) {
+    const x = rand() * w;
+    const y = rand() * h;
+    const s = 1 + rand() * 1.3;
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(27, 27, 35, 0.026)' : 'rgba(255, 255, 255, 0.055)';
+    ctx.fillRect(x, y, s, s);
+  }
+
+  // Slim pine top edge: a quiet nod to the evergreen accent.
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(0, 0, w, 12);
+  ctx.restore();
+}
+
+function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+/** Brass four-point wish star (the shape used in the BeeWishes symbol). */
+function drawWishStar(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: string) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r);
+  ctx.quadraticCurveTo(cx + r * 0.14, cy - r * 0.14, cx + r, cy);
+  ctx.quadraticCurveTo(cx + r * 0.14, cy + r * 0.14, cx, cy + r);
+  ctx.quadraticCurveTo(cx - r * 0.14, cy + r * 0.14, cx - r, cy);
+  ctx.quadraticCurveTo(cx - r * 0.14, cy - r * 0.14, cx, cy - r);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawOrnamentRule(ctx: CanvasRenderingContext2D, cx: number, y: number, width: number, color = RULE_2) {
+  const half = width / 2;
+  const gap = 24;
+  ctx.fillStyle = color;
+  ctx.fillRect(cx - half, y, half - gap, 2);
+  ctx.fillRect(cx + gap, y, half - gap, 2);
+  drawWishStar(ctx, cx, y + 1, 10, GOLD);
+}
+
+function fitFontSize(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  family: string,
+  weight: number,
+  maxSize: number,
+  minSize: number,
+  maxWidth: number,
+) {
+  let size = maxSize;
+  for (; size > minSize; size -= 1) {
+    setFont(ctx, weight, size, family);
+    if (ctx.measureText(text).width <= maxWidth) break;
+  }
+  setFont(ctx, weight, size, family);
+  return size;
+}
+
+function fitTitleSize(
+  ctx: CanvasRenderingContext2D,
+  lines: string[],
+  family: string,
+  weight: number,
+  maxSize: number,
+  minSize: number,
+  maxWidth: number,
+) {
+  let size = maxSize;
+  for (; size > minSize; size -= 1) {
+    setFont(ctx, weight, size, family);
+    if (lines.every((line) => ctx.measureText(line).width <= maxWidth)) break;
+  }
+  setFont(ctx, weight, size, family);
+  return size;
+}
+
+function wrapWords(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const words = String(text).trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [''];
+  // Scripts without spaces (CJK) wrap character by character.
+  if (words.length === 1 && ctx.measureText(words[0]).width > maxWidth) {
+    const chars = Array.from(words[0]);
+    const out: string[] = [];
+    let cur = '';
+    for (const ch of chars) {
+      const test = cur + ch;
+      if (cur && ctx.measureText(test).width > maxWidth) {
+        out.push(cur);
+        cur = ch;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  const lines: string[] = [];
+  let line = '';
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(test).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function fitWrappedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  family: string,
+  weight: number,
+  maxSize: number,
+  minSize: number,
+  maxWidth: number,
+  maxLines: number,
+) {
+  let size = maxSize;
+  let lines = [String(text)];
+  for (; size > minSize; size -= 1) {
+    setFont(ctx, weight, size, family);
+    lines = wrapWords(ctx, text, maxWidth);
+    if (lines.length <= maxLines) break;
+  }
+  setFont(ctx, weight, size, family);
+  return { size, lines };
+}
+
+/**
+ * Fits a display headline inside `maxWidth`, keeping every export inside the
+ * card in all 14 languages (long German or Devanagari lines wrap if needed).
+ */
+function layoutHeadline(
+  ctx: CanvasRenderingContext2D,
+  title: string,
+  family: string,
+  weight: number,
+  maxSize: number,
+  minSize: number,
+  maxWidth: number,
+) {
+  let lines = title
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length) lines = [''];
+  let size = fitTitleSize(ctx, lines, family, weight, maxSize, minSize, maxWidth);
+  setFont(ctx, weight, size, family);
+  const overflows = lines.some((line) => ctx.measureText(line).width > maxWidth);
+  if (overflows) {
+    setFont(ctx, weight, minSize, family);
+    const wrapped: string[] = [];
+    for (const line of lines) {
+      if (ctx.measureText(line).width <= maxWidth) wrapped.push(line);
+      else wrapped.push(...wrapWords(ctx, line, maxWidth));
+    }
+    lines = wrapped;
+    size = fitTitleSize(ctx, lines, family, weight, maxSize, minSize, maxWidth);
+  }
+  setFont(ctx, weight, size, family);
+  return { size, lines };
+}
+
+/** Framed print plate: paper mat + soft shadow + rounded tree snapshot. */
+function drawPhotoPlate(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  img: HTMLImageElement | null,
+  mat: number,
+) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(27, 27, 35, 0.22)';
+  ctx.shadowBlur = 36;
+  ctx.shadowOffsetY = 18;
+  roundRectPath(ctx, x, y, w, h, radius);
+  ctx.fillStyle = PAPER;
+  ctx.fill();
+  ctx.restore();
+
+  const ix = x + mat;
+  const iy = y + mat;
+  const iw = w - mat * 2;
+  const ih = h - mat * 2;
+  const ir = Math.max(4, radius - mat);
+
+  ctx.save();
+  roundRectPath(ctx, ix, iy, iw, ih, ir);
+  ctx.clip();
+  ctx.fillStyle = PAPER_2;
+  ctx.fillRect(ix, iy, iw, ih);
+  if (img && img.width > 0 && img.height > 0) {
+    const targetAspect = iw / ih;
+    let sw = img.width;
+    let sh = img.width / targetAspect;
+    if (sh > img.height) {
+      sh = img.height;
+      sw = img.height * targetAspect;
+    }
+    const sx = (img.width - sw) / 2;
+    const sy = Math.max(0, (img.height - sh) * 0.42);
+    ctx.drawImage(img, sx, sy, sw, sh, ix, iy, iw, ih);
+  } else {
+    const glow = ctx.createRadialGradient(ix + iw / 2, iy + ih / 2, 0, ix + iw / 2, iy + ih / 2, Math.max(iw, ih) * 0.55);
+    glow.addColorStop(0, 'rgba(255, 253, 247, 0.85)');
+    glow.addColorStop(1, 'rgba(255, 253, 247, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(ix, iy, iw, ih);
+    drawWishStar(ctx, ix + iw / 2, iy + ih / 2, Math.min(iw, ih) * 0.13, GOLD);
+  }
+  roundRectPath(ctx, ix + 1, iy + 1, iw - 2, ih - 2, Math.max(1, ir - 1));
+  ctx.strokeStyle = 'rgba(27, 27, 35, 0.16)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  roundRectPath(ctx, x + 0.75, y + 0.75, w - 1.5, h - 1.5, Math.max(1, radius - 0.75));
+  ctx.strokeStyle = 'rgba(27, 27, 35, 0.88)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+}
+
+/** Brass wish-star seal, used once per card as a small festive flourish. */
+function drawSeal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(27, 27, 35, 0.22)';
+  ctx.shadowBlur = r * 0.75;
+  ctx.shadowOffsetY = r * 0.22;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = CARD_WHITE;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r - 1.25, 0, Math.PI * 2);
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  drawWishStar(ctx, cx, cy, r * 0.5, GOLD);
+}
+
+/** Custom branded QR in a softly shadowed paper tile. */
+function drawQrTile(ctx: CanvasRenderingContext2D, link: string, x: number, y: number, size: number, radius: number) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(27, 27, 35, 0.18)';
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 14;
+  roundRectPath(ctx, x, y, size, size, radius);
+  ctx.fillStyle = CARD_WHITE;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  roundRectPath(ctx, x, y, size, size, radius);
+  ctx.clip();
+  drawStyledQr(ctx, link, x, y, size, { paper: CARD_WHITE, ink: INK, accent: ACCENT, gold: GOLD });
+  ctx.restore();
+
+  roundRectPath(ctx, x + 1, y + 1, size - 2, size - 2, Math.max(2, radius - 1));
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function drawLinkPill(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  height = 42,
+  minFont = 15,
+  maxFont = 19,
+) {
+  const size = fitFontSize(ctx, text, DISPLAY, 500, maxFont, minFont, maxWidth - 36);
+  const textW = ctx.measureText(text).width;
+  const w = Math.min(maxWidth, Math.ceil(textW + 36));
+  roundRectPath(ctx, x, y, w, height, height / 2);
+  ctx.fillStyle = 'rgba(255, 253, 247, 0.5)';
+  ctx.fill();
+  ctx.strokeStyle = RULE_2;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.save();
+  ctx.fillStyle = MUTED;
+  setFont(ctx, 500, size, DISPLAY);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x + w / 2, y + height / 2 + 1);
+  ctx.restore();
+  return w;
+}
+
+function prettyLink(link: string) {
+  const clean = link.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  return clean.length > 36 ? `${clean.slice(0, 35)}…` : clean;
+}
+
+async function loadOptionalImage(src?: string | null): Promise<HTMLImageElement | null> {
+  if (!src) return null;
+  try {
+    return await loadImage(src);
+  } catch {
+    return null;
+  }
 }
 
 export async function generateStoryCard(opts: {
@@ -83,171 +486,275 @@ export async function generateStoryCard(opts: {
   title: string;
   subtitle: string;
   cta: string;
+  scanLabel?: string;
+  footnote?: string;
   snapshot?: string | null;
 }): Promise<{ dataUrl: string; blob: Blob; filename: string }> {
   await ensureCardFonts();
   const c = makeCanvas(W, H);
   const ctx = c.getContext('2d')!;
+  const m = 72;
+  const contentW = W - m * 2;
+  const snap = await loadOptionalImage(opts.snapshot);
 
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, W, H);
-  drawMasthead(ctx, W, 64);
+  paintPaperBackground(ctx, W, H);
+  drawBrandHeader(ctx, W, { margin: m, logoTop: 68, logoHeight: 62, ruleY: 156, ruleWidth: 3 });
 
-  // Small print line with the tree name and countdown
-  ctx.textAlign = 'left';
-  ctx.fillStyle = MUTED;
-  ctx.font = `500 23px ${DISPLAY}`;
-  ctx.fillText(opts.daysLabel, 76, 214);
-  ctx.textAlign = 'right';
-  ctx.fillText(`${opts.treeName}'s tree`, W - 76, 214);
-
-  // Tree still-life inside an ink-outlined plate
-  const frameX = 76;
-  const frameY = 250;
-  const frameW = W - 152;
-  const frameH = 780;
-  try {
-    if (opts.snapshot) {
-      const img = await loadImage(opts.snapshot);
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(frameX, frameY, frameW, frameH);
-      ctx.clip();
-      ctx.fillStyle = PAPER_2;
-      ctx.fillRect(frameX, frameY, frameW, frameH);
-      const srcW = img.width;
-      const srcH = img.height;
-      const targetAspect = frameW / frameH;
-      let sw = srcW;
-      let sh = srcW / targetAspect;
-      if (sh > srcH) {
-        sh = srcH;
-        sw = srcH * targetAspect;
-      }
-      const sx = (srcW - sw) / 2;
-      const sy = Math.max(0, (srcH - sh) * 0.45);
-      ctx.drawImage(img, sx, sy, sw, sh, frameX, frameY, frameW, frameH);
-      ctx.restore();
-    }
-  } catch {
-    ctx.fillStyle = PAPER_2;
-    ctx.fillRect(frameX, frameY, frameW, frameH);
-  }
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(frameX + 1, frameY + 1, frameW - 2, frameH - 2);
-
-  // Cover line
-  ctx.textAlign = 'left';
-  ctx.fillStyle = INK;
-  const lines = opts.title.split('\n');
-  let ty = 1166;
-  ctx.font = `800 84px ${HEADING}`;
-  for (const line of lines) {
-    ctx.fillText(line, 76, ty);
-    ty += 82;
-  }
-  ctx.fillStyle = INK_2;
-  ctx.font = `400 31px ${BODY}`;
-  ctx.fillText(opts.subtitle, 76, ty + 14);
-
-  rule(ctx, 76, 1376, W - 76, 4, INK);
-
-  // QR panel, square corners, ink outline, custom branded code
-  const panelX = 76;
-  const panelY = 1418;
-  const panelSize = 330;
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(panelX, panelY, panelSize, panelSize);
-  drawStyledQr(ctx, opts.link, panelX + 14, panelY + 14, panelSize - 28, {
-    paper: PAPER,
-    ink: INK,
-    accent: ACCENT,
-    gold: GOLD,
-  });
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(panelX + 1, panelY + 1, panelSize - 2, panelSize - 2);
-
-  ctx.textAlign = 'left';
+  // Countdown pill + tree name
+  const pillY = 190;
+  const pillH = 46;
+  setFont(ctx, 600, 22, DISPLAY);
+  const pillText = opts.daysLabel || '';
+  const pillW = Math.max(pillH, ctx.measureText(pillText).width + 44);
+  roundRectPath(ctx, m, pillY, pillW, pillH, pillH / 2);
   ctx.fillStyle = ACCENT;
-  ctx.font = `600 22px ${DISPLAY}`;
-  ctx.fillText(opts.cta, panelX + panelSize + 42, panelY + 92);
-  ctx.fillStyle = INK;
-  ctx.font = `800 44px ${HEADING}`;
-  ctx.fillText('Scan to leave', panelX + panelSize + 42, panelY + 158);
-  ctx.fillText('a gift', panelX + panelSize + 42, panelY + 208);
-  ctx.fillStyle = MUTED;
-  ctx.font = `400 22px ${BODY}`;
-  const prettyLink = opts.link.replace(/^https?:\/\//, '');
-  ctx.fillText(prettyLink.length > 30 ? `${prettyLink.slice(0, 29)}…` : prettyLink, panelX + panelSize + 42, panelY + 272);
+  ctx.fill();
+  ctx.save();
+  ctx.fillStyle = PAPER;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(pillText, m + 22, pillY + pillH / 2 + 1);
+  ctx.restore();
 
-  rule(ctx, 76, 1818, W - 76, 2, RULE_2);
+  const treeLabel = `${opts.treeName}'s tree`;
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = INK;
+  fitFontSize(ctx, treeLabel, HEADING, 700, 26, 17, contentW - pillW - 28);
+  ctx.fillText(treeLabel, W - m, pillY + pillH / 2 + 1);
+  ctx.restore();
+
+  // Hero snapshot in a paper-matted plate with a brass seal
+  const plateY = 268;
+  const plateH = 806;
+  drawPhotoPlate(ctx, m, plateY, contentW, plateH, 30, snap, 12);
+  drawSeal(ctx, m + contentW - 34, plateY + 34, 27);
+
+  // Display headline, auto-fitted to the content width
+  const headline = layoutHeadline(ctx, opts.title, HEADING, 800, 92, 54, contentW);
+  const lineH = Math.round(headline.size * 0.97);
+  const lastBaseline = 1316;
+  const firstBaseline = lastBaseline - (headline.lines.length - 1) * lineH;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = INK;
+  setFont(ctx, 800, headline.size, HEADING);
+  headline.lines.forEach((line, i) => ctx.fillText(line, m, firstBaseline + i * lineH));
+
+  ctx.fillStyle = INK_2;
+  fitFontSize(ctx, opts.subtitle, BODY, 400, 30, 21, contentW);
+  ctx.fillText(opts.subtitle, m, 1368);
+  ctx.restore();
+
+  drawOrnamentRule(ctx, W / 2, 1410, contentW);
+
+  // Scan block: branded QR tile + localized call to action
+  const qrSize = 322;
+  const qrX = m;
+  const qrY = 1452;
+  drawQrTile(ctx, opts.link, qrX, qrY, qrSize, 28);
+
+  const colX = qrX + qrSize + 42;
+  const colW = W - m - colX;
+  const scanLabel = opts.scanLabel || 'Scan to leave a gift';
+  const footnote = opts.footnote || 'Point your camera at the code.';
+  const linkText = prettyLink(opts.link);
+  const ctaSize = fitFontSize(ctx, opts.cta, DISPLAY, 600, 22, 15, colW);
+  const scan = fitWrappedText(ctx, scanLabel, HEADING, 800, 44, 27, colW, 2);
+  const foot = fitWrappedText(ctx, footnote, BODY, 400, 21, 16, colW, 2);
+  const scanLH = Math.round(scan.size * 1.06);
+  const footLH = Math.round(foot.size * 1.42);
+  const ctaH = Math.round(ctaSize * 1.28);
+  const scanH = scan.lines.length * scanLH;
+  const footH = foot.lines.length * footLH;
+  const pillH2 = 42;
+  const stackH = ctaH + 10 + scanH + 10 + footH + 16 + pillH2;
+  let sy = qrY + (qrSize - stackH) / 2;
+
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = ACCENT;
+  setFont(ctx, 600, ctaSize, DISPLAY);
+  ctx.fillText(opts.cta, colX, sy + 2);
+  sy += ctaH + 10;
+
+  ctx.fillStyle = INK;
+  setFont(ctx, 800, scan.size, HEADING);
+  for (const line of scan.lines) {
+    ctx.fillText(line, colX, sy);
+    sy += scanLH;
+  }
+  sy += 10;
+
   ctx.fillStyle = MUTED;
-  ctx.font = `500 21px ${DISPLAY}`;
-  ctx.fillText('BeeWishes, a tree your friends fill with gifts', 76, 1862);
+  setFont(ctx, 400, foot.size, BODY);
+  for (const line of foot.lines) {
+    ctx.fillText(line, colX, sy + 2);
+    sy += footLH;
+  }
+  sy += 16;
+  ctx.restore();
+  drawLinkPill(ctx, linkText, colX, sy, colW, pillH2);
+
+  // Footer
+  rule(ctx, m, 1826, W - m, 2, RULE_2);
+  ctx.save();
+  ctx.fillStyle = MUTED;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  setFont(ctx, 500, 20, DISPLAY);
+  ctx.fillText('beewishes.app', m, 1868);
+  ctx.textAlign = 'right';
+  setFont(ctx, 500, 19, DISPLAY);
+  ctx.fillText('A tree your friends fill with gifts', W - m, 1868);
+  ctx.restore();
 
   const blob = await new Promise<Blob>((resolve, reject) => {
-    c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.93);
+    c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.95);
   });
-  return { dataUrl: c.toDataURL('image/jpeg', 0.93), blob, filename: 'beewishes-story.jpg' };
+  return { dataUrl: c.toDataURL('image/jpeg', 0.95), blob, filename: 'beewishes-story.jpg' };
 }
 
-/** Printable square-ish QR card, matching the story card's editorial system. */
+/** Printable 4:5 QR card (rendered at 1440 x 1800 for crisp printing). */
 export async function generateQrCard(opts: {
   link: string;
-  kicker: string;
   title: string;
   subtitle: string;
-  footnote: string;
+  scanLabel?: string;
+  footnote?: string;
+  treeName?: string;
+  daysLabel?: string;
+  snapshot?: string | null;
 }): Promise<{ dataUrl: string; blob: Blob; filename: string }> {
   await ensureCardFonts();
-  const w = 1080;
-  const h = 1350;
-  const c = makeCanvas(w, h);
+  const logicalW = 1080;
+  const logicalH = 1350;
+  const scale = 4 / 3;
+  const c = makeCanvas(Math.round(logicalW * scale), Math.round(logicalH * scale));
   const ctx = c.getContext('2d')!;
+  ctx.scale(scale, scale);
+  const w = logicalW;
+  const h = logicalH;
+  const m = 72;
+  const contentW = w - m * 2;
+  const snap = await loadOptionalImage(opts.snapshot);
 
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, w, h);
-  drawMasthead(ctx, w, 56);
+  paintPaperBackground(ctx, w, h);
+  drawBrandHeader(ctx, w, { margin: m, logoTop: 50, logoHeight: 56, ruleY: 126, ruleWidth: 3 });
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = ACCENT;
-  ctx.font = `600 24px ${DISPLAY}`;
-  ctx.fillText(opts.kicker, 76, 216);
+  // Hero: text on the left, framed tree on the right
+  const snapX = w - m - 288;
+  const snapY = 162;
+  const snapW = 288;
+  const snapH = 366;
+  const textW = snapX - m - 36;
+  drawPhotoPlate(ctx, snapX, snapY, snapW, snapH, 26, snap, 9);
+  drawSeal(ctx, snapX + 24, snapY + snapH - 24, 21);
 
-  ctx.fillStyle = INK;
-  ctx.font = `800 74px ${HEADING}`;
-  const lines = opts.title.split('\n');
-  let ty = 310;
-  for (const line of lines) {
-    ctx.fillText(line, 76, ty);
-    ty += 74;
+  // Lay out the text block, then centre it vertically alongside the snapshot.
+  const eyebrow = opts.treeName ? `${opts.treeName}'s tree` : '';
+  const days = opts.daysLabel || '';
+  const headline = layoutHeadline(ctx, opts.title, HEADING, 800, 76, 44, textW);
+  const lineH = Math.round(headline.size * 0.98);
+  const baseEyebrowY = 188;
+  const baseTitleFirst = 238 + headline.size * 0.82;
+  const baseLastTitle = baseTitleFirst + (headline.lines.length - 1) * lineH;
+  const subtitleSize = fitFontSize(ctx, opts.subtitle, BODY, 400, 28, 19, textW);
+  const baseSubBaseline = Math.min(baseLastTitle + 46, snapY + snapH - 6);
+  const blockTop = baseEyebrowY - 18;
+  const blockBottom = baseSubBaseline + 6;
+  let shift = snapY + snapH / 2 - (blockTop + blockBottom) / 2;
+  if (blockTop + shift < 150) shift = 150 - blockTop;
+  const eyebrowY = baseEyebrowY + shift;
+  const firstBaseline = baseTitleFirst + shift;
+  const subBaseline = baseSubBaseline + shift;
+
+  ctx.save();
+  if (eyebrow) {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = ACCENT;
+    fitFontSize(ctx, eyebrow, DISPLAY, 600, 22, 15, textW * 0.62);
+    ctx.fillText(eyebrow, m, eyebrowY);
   }
+  if (days) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = MUTED;
+    fitFontSize(ctx, days, DISPLAY, 500, 21, 14, textW * 0.34);
+    ctx.fillText(days, m + textW, eyebrowY);
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = INK;
+  setFont(ctx, 800, headline.size, HEADING);
+  headline.lines.forEach((line, i) => ctx.fillText(line, m, firstBaseline + i * lineH));
   ctx.fillStyle = INK_2;
-  ctx.font = `400 29px ${BODY}`;
-  ctx.fillText(opts.subtitle, 76, ty + 4);
+  setFont(ctx, 400, subtitleSize, BODY);
+  ctx.fillText(opts.subtitle, m, subBaseline);
+  ctx.restore();
 
-  // Large custom QR in a hairline print frame
-  const qx = 220;
-  const qy = 526;
-  const qs = 640;
-  ctx.strokeStyle = RULE;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(qx - 18, qy - 18, qs + 36, qs + 36);
-  drawStyledQr(ctx, opts.link, qx, qy, qs, {
-    paper: PAPER,
-    ink: INK,
-    accent: ACCENT,
-    gold: GOLD,
-  });
+  drawOrnamentRule(ctx, w / 2, 596, contentW);
 
-  rule(ctx, 76, 1246, w - 76, 2, RULE_2);
+  // Scan area: large QR tile + localized instructions
+  const qrSize = 500;
+  const qrX = m;
+  const qrY = 648;
+  drawQrTile(ctx, opts.link, qrX, qrY, qrSize, 32);
+
+  const colX = qrX + qrSize + 42;
+  const colW = w - m - colX;
+  const scanLabel = opts.scanLabel || 'Scan to leave a gift';
+  const footnote = opts.footnote || 'Point your camera at the code.';
+  const linkText = prettyLink(opts.link);
+  const scan = fitWrappedText(ctx, scanLabel, HEADING, 800, 46, 27, colW, 2);
+  const foot = fitWrappedText(ctx, footnote, BODY, 400, 21, 16, colW, 2);
+  const scanLH = Math.round(scan.size * 1.08);
+  const footLH = Math.round(foot.size * 1.42);
+  const scanH = scan.lines.length * scanLH;
+  const footH = foot.lines.length * footLH;
+  const pillH = 42;
+  const starBlock = 26;
+  const stackH = starBlock + 14 + scanH + 14 + footH + 18 + pillH;
+  let sy = qrY + (qrSize - stackH) / 2 + 2;
+
+  drawWishStar(ctx, colX + 12, sy + 12, 12, GOLD);
+  sy += starBlock + 14;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = INK;
+  setFont(ctx, 800, scan.size, HEADING);
+  for (const line of scan.lines) {
+    ctx.fillText(line, colX, sy);
+    sy += scanLH;
+  }
+  sy += 14;
   ctx.fillStyle = MUTED;
-  ctx.font = `500 22px ${DISPLAY}`;
-  ctx.fillText(opts.footnote, 76, 1296);
+  setFont(ctx, 400, foot.size, BODY);
+  for (const line of foot.lines) {
+    ctx.fillText(line, colX, sy + 2);
+    sy += footLH;
+  }
+  ctx.restore();
+  sy += 18;
+  drawLinkPill(ctx, linkText, colX, sy, colW, pillH);
+
+  // Footer
+  rule(ctx, m, 1256, w - m, 2, RULE_2);
+  ctx.save();
+  ctx.fillStyle = MUTED;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  setFont(ctx, 500, 20, DISPLAY);
+  ctx.fillText('beewishes.app', m, 1300);
   ctx.textAlign = 'right';
-  ctx.fillText('beewishes.app', w - 76, 1296);
+  setFont(ctx, 500, 19, DISPLAY);
+  ctx.fillText('A tree your friends fill with gifts', w - m, 1300);
+  ctx.restore();
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');

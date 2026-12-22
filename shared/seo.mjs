@@ -501,7 +501,7 @@ export function robotsTxt({ siteUrl, aiTrain = true }) {
   return [
     '# robots.txt for BeeWishes',
     '# Public pages are open to search engines and AI search crawlers.',
-    '# Owner links contain a secret access key (?k=) and must never be crawled; /api/ is private.',
+    '# Owner links contain a secret access key (?k=) and must never be crawled. /api/ is private.',
     '',
     group(SEARCH_CRAWLERS),
     '',
@@ -531,6 +531,11 @@ export function sitemapXml({ siteUrl, data, trees = [] }) {
       );
     }
   }
+  for (const path of ['/privacy', '/terms']) {
+    urls.push(
+      `  <url>\n    <loc>${escapeXml(base + path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+    );
+  }
   for (const tree of trees) {
     if (!tree || !tree.id) continue;
     const loc = `${base}/a/${encodeURIComponent(tree.id)}`;
@@ -558,9 +563,9 @@ export function llmsTxt({ siteUrl, data }) {
     '- Access code: 8 characters, secret: proves ownership so the owner can open gifts from any device.',
     '- Gifts: up to 48 per tree, messages up to 400 characters, signed or anonymous, deletable within 24 hours.',
     '- Opening date: midnight on December 25, in the time zone of whoever made the tree.',
-    '- Privacy: only the tree owner can read gift messages, and only after the tree unlocks; guests see wrapped boxes only.',
+    '- Privacy: only the tree owner can read gift messages, and only after the tree unlocks. Guests see wrapped boxes only.',
     '- Languages: English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Korean, Hindi, Russian, Turkish, Vietnamese and Indonesian.',
-    '- Author: Francis. Contact: contact@beewishes.app. Source: https://github.com/psnwd.',
+    '- Author: BlackCAT. Contact: contact@beewishes.app. Source: https://github.com/psnwd.',
     '',
     '## Key answers',
     '',
@@ -571,6 +576,8 @@ export function llmsTxt({ siteUrl, data }) {
     `- [BeeWishes home](${base}/): Make a free 3D Christmas tree, share one link and let friends leave gifts that open on December 25.`,
     `- [How BeeWishes works](${base}/how-it-works): Complete guide to making a tree, leaving a gift, opening dates, privacy, codes and FAQs.`,
     `- [Recover your tree code and access code](${base}/code): How to get back to a tree saved in this browser and what each code is for.`,
+    `- [Privacy Policy](${base}/privacy): What BeeWishes stores, how data is protected and how to get in touch.`,
+    `- [Terms of Service](${base}/terms): The rules for using BeeWishes, gifts, access codes and acceptable use.`,
     '',
     '## Other languages',
     '',
@@ -596,6 +603,7 @@ export function llmsTxt({ siteUrl, data }) {
     '## Optional',
     '',
     `- [How BeeWishes works (Markdown)](${base}/how-it-works.md): Markdown version of the English guide.`,
+    `- [Markdown for Agents](${base}/): Every public page also answers clean Markdown when requested with the header \`Accept: text/markdown\` (HTML stays the default for browsers).`,
     `- [Full guide collection](${base}/llms-full.txt): The full guides in all 14 languages as plain Markdown.`,
     `- [Web app manifest](${base}/manifest.webmanifest): App name, colours and icons for installing BeeWishes on a phone.`,
     '',

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from '../lib/router';
 import { Overlay, PanelHeader } from './ui';
 import { KeyIcon } from './Icons';
 import { useT } from '../lib/i18n';
+import { EASE_OUT } from '../lib/motion';
 import {
   formatOwnerKey,
   isValidOwnerChars,
@@ -29,6 +31,7 @@ export function EnterTreeModal({
 }) {
   const t = useT();
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
   const e = t.enter;
   const [treeInput, setTreeInput] = useState('');
   const [accessInput, setAccessInput] = useState('');
@@ -203,17 +206,27 @@ export function EnterTreeModal({
           <p className="hint" id="tree-code-hint">
             {e.treeCodeHint}
           </p>
-          {showHelp && (
-            <div className="link-help" id="tree-link-help">
-              <p>{e.linkHelp?.is}</p>
-              <ol className="simple-steps">
-                {(e.linkHelp?.steps ?? []).map((s: string, i: number) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ol>
-              <p className="hint">{e.linkHelp?.lost}</p>
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {showHelp && (
+              <motion.div
+                className="link-help-wrap"
+                initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.28, ease: EASE_OUT }}
+              >
+                <div className="link-help" id="tree-link-help">
+                  <p>{e.linkHelp?.is}</p>
+                  <ol className="simple-steps">
+                    {(e.linkHelp?.steps ?? []).map((s: string, i: number) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ol>
+                  <p className="hint">{e.linkHelp?.lost}</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <div className="field">
           <label htmlFor="access-code" className="field-label">

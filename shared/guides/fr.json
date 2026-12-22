@@ -4,7 +4,7 @@
   "eyebrow": "Comment ça marche",
   "h1": "Un sapin de Noël que tes amis remplissent de cadeaux",
   "lede": "BeeWishes transforme un lien en rituel de Noël partagé : tes amis laissent des cadeaux emballés et des lettres sous ton sapin, et tu les ouvres tous le 25 décembre.",
-  "byline": "Par Francis",
+  "byline": "Par BlackCAT",
   "updatedLabel": "Mis à jour le 22 décembre 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "Sur cette page",
@@ -14,7 +14,7 @@
       "id": "what-is-beewishes",
       "heading": "Qu'est-ce que BeeWishes ?",
       "paragraphs": [
-        "BeeWishes est un sapin de Noël gratuit dans le navigateur, que tu partages avec un seul lien. Son nom évoque les abeilles qui remplissent le sapin et les vœux qu'elles laissent dessous ; il associe un sapin 3D réaliste, avec des lumières chaudes, des décorations, une cime et des boîtes cadeaux à motifs, à une interface de papier éditoriale pour écrire et lire des lettres.",
+        "BeeWishes est un sapin de Noël gratuit dans le navigateur, que tu partages avec un seul lien. Son nom évoque les abeilles qui remplissent le sapin et les vœux qu'elles laissent dessous. Il associe un sapin 3D réaliste, avec des lumières chaudes, des décorations, une cime et des boîtes cadeaux à motifs, à une interface de papier éditoriale pour écrire et lire des lettres.",
         "Toute personne qui a le lien de ton sapin peut laisser un cadeau. Toi seul, en tant que propriétaire du sapin, peux ouvrir les lettres, et seulement à partir du 25 décembre. Cela fonctionne sur téléphone et sur ordinateur en anglais, espagnol, portugais, français et allemand."
       ]
     },
@@ -35,7 +35,7 @@
         },
         {
           "title": "Ouvre le 25 décembre.",
-          "text": "Les cadeaux restent verrouillés pour tout le monde jusqu'à minuit le 25 décembre. Quand le sapin s'ouvre, ouvre chaque lettre une par une ; les lettres ouvertes restent dans ton archive « Mes lettres », où tu peux les rechercher."
+          "text": "Les cadeaux restent verrouillés pour tout le monde jusqu'à minuit le 25 décembre. Quand le sapin s'ouvre, ouvre chaque lettre une par une. Les lettres ouvertes restent dans ton archive « Mes lettres », où tu peux les rechercher."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "Les messages et les noms des expéditeurs passent par un filtre intégré qui repère les propos injurieux ou menaçants en anglais, espagnol, portugais, français et allemand avant d'enregistrer le cadeau.",
         "Les cadeaux anonymes restent anonymes, même pour le propriétaire.",
-        "Les noms et les messages ne sont jamais montrés aux visiteurs ; ils ne voient que les boîtes emballées.",
+        "Les noms et les messages ne sont jamais montrés aux visiteurs. Ils ne voient que les boîtes emballées.",
         "La création d'un sapin et l'envoi d'un cadeau peuvent être protégés par la vérification humaine Cloudflare Turnstile.",
         "Il n'y a ni compte, ni mot de passe, ni traceur publicitaire tiers."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Quelle est la différence entre le code du sapin et le code d'accès ?",
       "paragraphs": [
-        "BeeWishes utilise deux codes. Le code du sapin est public et identifie ton sapin ; le code d'accès est secret et prouve que le sapin est à toi sur n'importe quel appareil."
+        "BeeWishes utilise deux codes. Le code du sapin est public et identifie ton sapin. Le code d'accès est secret et prouve que le sapin est à toi sur n'importe quel appareil."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Rôle",
-            "La fin du lien de ton sapin ; toute personne qui l'a peut laisser un cadeau",
+            "La fin du lien de ton sapin. Toute personne qui l'a peut laisser un cadeau",
             "Prouve que tu es le propriétaire pour ouvrir les cadeaux depuis n'importe quel téléphone"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "Accueil BeeWishes",
     "code": "Récupérer mon code",
-    "note": "Gratuit, sans compte. Fait avec soin par Francis."
+    "note": "Gratuit, sans compte. Fait avec soin par BlackCAT."
   }
 }

@@ -27,7 +27,7 @@
  },
  "home": {
   "headline": "Let your friends fill your tree.",
-  "lede": "They leave you gifts with a message inside. You open them on December 25.",
+  "lede": "They leave gifts and letters here. On December 25, you open them one by one.",
   "nameLabel": "Your name",
   "namePlaceholder": "Lucy",
   "create": "Make my tree",
@@ -463,7 +463,7 @@
   "captchaTap": "Tap the box below to confirm you're not a robot. Your gift sends right after.",
   "captchaSlow": "This is taking a moment. Your message is still here and sends as soon as it's done.",
   "captchaBlocked": "This browser won't let us run the check. Open the link in Chrome or Safari and leave your gift there.",
-  "offline": "You're offline. Your message is still here; try again.",
+  "offline": "You're offline. Your message is still here. Try again when you're back online.",
   "failed": "We couldn't leave your gift. Try again."
  },
  "gift": {
@@ -627,7 +627,7 @@
   "later": "Not now"
  },
  "social": {
-  "madeBy": "Made by Francis"
+  "madeBy": "Made by BlackCAT"
  },
  "help": {
   "open": "Help",

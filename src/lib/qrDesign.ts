@@ -42,55 +42,39 @@ function drawFinder(ctx: CanvasRenderingContext2D, x: number, y: number, cell: n
   ctx.fill();
 }
 
-function drawFirBadge(ctx: CanvasRenderingContext2D, cx: number, cy: number, span: number, cell: number, p: QrPalette) {
-  // Badge circle
-  const r = span * 0.46;
-  rr(ctx, cx - span * 0.52, cy - span * 0.52, span * 1.04, span * 1.04, span * 0.26);
+function drawBrandBadge(ctx: CanvasRenderingContext2D, cx: number, cy: number, tile: number, p: QrPalette) {
+  // Paper tile with the official BeeWishes symbol (pine hexagon + brass wish star),
+  // taken from brand/logo/final/svg/symbol/bee-wishes-symbol.svg.
+  const half = tile / 2;
+  rr(ctx, cx - half, cy - half, tile, tile, tile * 0.24);
   ctx.fillStyle = p.paper;
   ctx.fill();
 
+  const mark = tile * 0.6;
+  const s = mark / 256;
+  ctx.save();
+  ctx.translate(cx - 128 * s, cy - 128 * s);
+  ctx.scale(s, s);
   ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fillStyle = p.paper;
-  ctx.fill();
-  ctx.lineWidth = Math.max(1, cell * 0.32);
-  ctx.strokeStyle = p.ink;
-  ctx.stroke();
-
-  // Tiny geometric fir: three stepped tiers, a trunk and a gold diamond
-  const h = span * 0.58;
-  const baseY = cy + h * 0.4;
-  const topY = cy - h * 0.44;
+  ctx.moveTo(128, 20);
+  ctx.lineTo(221.5, 74);
+  ctx.lineTo(221.5, 182);
+  ctx.lineTo(128, 236);
+  ctx.lineTo(34.5, 182);
+  ctx.lineTo(34.5, 74);
+  ctx.closePath();
   ctx.fillStyle = p.accent;
-  const tier = (yTop: number, yBottom: number, halfW: number) => {
-    ctx.beginPath();
-    ctx.moveTo(cx, yTop);
-    ctx.lineTo(cx + halfW, yBottom);
-    ctx.quadraticCurveTo(cx, yBottom - cell * 0.5, cx - halfW, yBottom);
-    ctx.closePath();
-    ctx.fill();
-  };
-  const w = span * 0.34;
-  tier(topY + h * 0.04, topY + h * 0.36, w * 0.56);
-  tier(topY + h * 0.26, topY + h * 0.63, w * 0.82);
-  tier(topY + h * 0.5, baseY, w);
-
-  // Trunk
-  ctx.fillStyle = p.ink;
-  rr(ctx, cx - span * 0.045, baseY - cell * 0.1, span * 0.09, h * 0.22, span * 0.025);
   ctx.fill();
-
-  // Gold diamond star
-  const starY = topY - h * 0.12;
-  const sr = span * 0.1;
   ctx.beginPath();
-  ctx.moveTo(cx, starY - sr);
-  ctx.lineTo(cx + sr * 0.75, starY);
-  ctx.lineTo(cx, starY + sr);
-  ctx.lineTo(cx - sr * 0.75, starY);
+  ctx.moveTo(128, 64);
+  ctx.quadraticCurveTo(134, 114, 192, 128);
+  ctx.quadraticCurveTo(134, 142, 128, 192);
+  ctx.quadraticCurveTo(122, 142, 64, 128);
+  ctx.quadraticCurveTo(122, 114, 128, 64);
   ctx.closePath();
   ctx.fillStyle = p.gold;
   ctx.fill();
+  ctx.restore();
 }
 
 /**
@@ -149,10 +133,11 @@ export function drawStyledQr(
   drawFinder(ctx, ox + (n - 7) * cell, oy, cell, p);
   drawFinder(ctx, ox, oy + (n - 7) * cell, cell, p);
 
-  // Centre fir badge
+  // Centre brand badge: a paper tile just inside the reserved square.
   const badgeCX = ox + (badgeStart + badgeCells / 2) * cell;
   const badgeCY = oy + (badgeStart + badgeCells / 2) * cell;
-  drawFirBadge(ctx, badgeCX, badgeCY, badgeCells * cell + cell * 0.6, cell, p);
+  const badgeTile = (badgeCells + 2) * cell * 0.96;
+  drawBrandBadge(ctx, badgeCX, badgeCY, badgeTile, p);
   ctx.restore();
 }
 

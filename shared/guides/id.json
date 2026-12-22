@@ -4,7 +4,7 @@
   "eyebrow": "Bagaimana cara kerjanya",
   "h1": "Pohon Natal yang diisi teman Anda dengan hadiah",
   "lede": "BeeWishes mengubah satu tautan menjadi ritual Natal bersama: teman meninggalkan bungkusan kado dan surat di bawah pohon Anda, dan Anda membuka semuanya pada 25 Desember.",
-  "byline": "Oleh Francis",
+  "byline": "Oleh BlackCAT",
   "updatedLabel": "Diperbarui 22 Desember 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "Di halaman ini",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Buka pada 25 Desember.",
-          "text": "Hadiah tetap terkunci untuk semua orang hingga tengah malam pada tanggal 25 Desember. Saat pohon terbuka, buka setiap huruf satu per satu; surat yang dibuka tetap berada di arsip “Surat saya” yang dapat dicari."
+          "text": "Hadiah tetap terkunci untuk semua orang hingga tengah malam pada tanggal 25 Desember. Saat pohon terbuka, buka setiap huruf satu per satu. Surat yang dibuka tetap berada di arsip “Surat saya” yang dapat dicari."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "Pesan hadiah dan nama pengirim melewati filter bawaan yang menangkap bahasa kasar atau mengancam dalam bahasa Inggris, Spanyol, Portugis, Prancis, dan Jerman sebelum hadiah disimpan.",
         "Hadiah anonim tetap anonim bahkan bagi pemiliknya.",
-        "Nama dan pesan tidak pernah ditampilkan kepada pengunjung; mereka hanya melihat kotak yang dibungkus.",
+        "Nama dan pesan tidak pernah ditampilkan kepada pengunjung. Mereka hanya melihat kotak yang dibungkus.",
         "Membuat pohon dan mengirim hadiah dapat dilindungi dengan verifikasi manusia Cloudflare Turnstile.",
         "Tidak ada akun, tidak ada kata sandi, dan tidak ada pelacak iklan pihak ketiga."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Apa perbedaan antara kode pohon dan kode akses?",
       "paragraphs": [
-        "BeeWishes menggunakan dua kode. Kode pohon bersifat publik dan mengidentifikasi pohon Anda; kode akses bersifat rahasia dan membuktikan bahwa pohon tersebut milik Anda di perangkat apa pun."
+        "BeeWishes menggunakan dua kode. Kode pohon bersifat publik dan mengidentifikasi pohon Anda. Kode akses bersifat rahasia dan membuktikan bahwa pohon tersebut milik Anda di perangkat apa pun."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Tujuan",
-            "Akhir dari tautan pohon Anda; siapa pun yang memilikinya dapat meninggalkan hadiah",
+            "Akhir dari tautan pohon Anda. Siapa pun yang memilikinya dapat meninggalkan hadiah",
             "Mendaftarkan Anda sebagai pemilik sehingga Anda dapat membuka hadiah dari ponsel mana pun"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "BeeWishes pulang",
     "code": "Pulihkan kode Anda",
-    "note": "Gratis, tidak perlu akun. Dibuat dengan hati-hati oleh Francis."
+    "note": "Gratis, tidak perlu akun. Dibuat dengan hati-hati oleh BlackCAT."
   }
 }

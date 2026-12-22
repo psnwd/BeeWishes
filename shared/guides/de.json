@@ -4,7 +4,7 @@
   "eyebrow": "So funktioniert es",
   "h1": "Ein Weihnachtsbaum, den deine Freunde mit Geschenken füllen",
   "lede": "BeeWishes macht aus einem Link ein gemeinsames Weihnachtsritual: Freunde hinterlassen verpackte Geschenke und Briefe unter deinem Baum, und du öffnest sie alle am 25. Dezember.",
-  "byline": "Von Francis",
+  "byline": "Von BlackCAT",
   "updatedLabel": "Aktualisiert am 22. Dezember 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "Auf dieser Seite",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Öffne am 25. Dezember.",
-          "text": "Geschenke bleiben für alle bis Mitternacht am 25. Dezember gesperrt. Wenn der Baum sich öffnet, öffne jeden Brief einzeln; geöffnete Briefe bleiben in deinem durchsuchbaren Archiv „Meine Briefe“."
+          "text": "Geschenke bleiben für alle bis Mitternacht am 25. Dezember gesperrt. Wenn der Baum sich öffnet, öffne jeden Brief einzeln. Geöffnete Briefe bleiben in deinem durchsuchbaren Archiv „Meine Briefe“."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "Geschenknachrichten und Absendernamen laufen durch einen eingebauten Filter, der beleidigende oder bedrohliche Sprache auf Englisch, Spanisch, Portugiesisch, Französisch und Deutsch erkennt, bevor ein Geschenk gespeichert wird.",
         "Anonyme Geschenke bleiben anonym, auch für den Besitzer.",
-        "Namen und Nachrichten werden Besuchern nie gezeigt; sie sehen nur verpackte Boxen.",
+        "Namen und Nachrichten werden Besuchern nie gezeigt. Sie sehen nur verpackte Boxen.",
         "Das Erstellen eines Baums und das Senden eines Geschenks können durch die Cloudflare-Turnstile-Menschenprüfung geschützt werden.",
         "Es gibt keine Konten, keine Passwörter und keine Werbetracker von Drittanbietern."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Was ist der Unterschied zwischen Baumcode und Zugangscode?",
       "paragraphs": [
-        "BeeWishes nutzt zwei Codes. Der Baumcode ist öffentlich und identifiziert deinen Baum; der Zugangscode ist geheim und beweist auf jedem Gerät, dass der Baum dir gehört."
+        "BeeWishes nutzt zwei Codes. Der Baumcode ist öffentlich und identifiziert deinen Baum. Der Zugangscode ist geheim und beweist auf jedem Gerät, dass der Baum dir gehört."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Zweck",
-            "Das Ende deines Baumlinks; alle damit können ein Geschenk hinterlassen",
+            "Das Ende deines Baumlinks. Alle damit können ein Geschenk hinterlassen",
             "Meldet dich als Besitzer an, damit du Geschenke von jedem Telefon öffnen kannst"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "BeeWishes-Startseite",
     "code": "Code wiederfinden",
-    "note": "Kostenlos, ohne Konto. Mit Sorgfalt gemacht von Francis."
+    "note": "Kostenlos, ohne Konto. Mit Sorgfalt gemacht von BlackCAT."
   }
 }

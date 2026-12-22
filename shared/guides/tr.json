@@ -4,7 +4,7 @@
   "eyebrow": "Nasıl çalışır?",
   "h1": "Arkadaşlarınızın hediyelerle doldurduğu bir Noel ağacı",
   "lede": "BeeWishes, bir bağlantıyı ortak bir Noel ritüeline dönüştürür: arkadaşlarınız hediyeleri ve mektupları sarılı olarak ağacınızın altına bırakır ve siz bunların hepsini 25 Aralık'ta açarsınız.",
-  "byline": "By Francis",
+  "byline": "By BlackCAT",
   "updatedLabel": "22 Aralık 2026'da güncellendi",
   "updatedISO": "2026-12-22",
   "tocTitle": "Bu sayfada",
@@ -35,7 +35,7 @@
         },
         {
           "title": "25 Aralık'ta açılıyor.",
-          "text": "Hediyeler 25 Aralık gece yarısına kadar herkes için kilitli kalacak. Ağacın kilidi açıldığında her harfi tek tek açın; açılan mektuplar aranabilir “Mektuplarım” arşivinizde kalır."
+          "text": "Hediyeler 25 Aralık gece yarısına kadar herkes için kilitli kalacak. Ağacın kilidi açıldığında her harfi tek tek açın. Açılan mektuplar aranabilir “Mektuplarım” arşivinizde kalır."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "Hediye mesajları ve gönderen adları, bir hediye kaydedilmeden önce İngilizce, İspanyolca, Portekizce, Fransızca ve Almanca dillerinde küfürlü veya tehdit edici dilleri yakalayan yerleşik bir filtreden geçer.",
         "İsimsiz hediyeler, sahibi için bile isimsiz kalır.",
-        "İsimler ve mesajlar hiçbir zaman ziyaretçilere gösterilmez; yalnızca sarılı kutuları görüyorlar.",
+        "İsimler ve mesajlar hiçbir zaman ziyaretçilere gösterilmez. Yalnızca sarılı kutuları görüyorlar.",
         "Ağaç oluşturmak ve hediye göndermek Cloudflare Turnike insan doğrulaması ile korunabilir.",
         "Hesap yok, şifre yok ve üçüncü taraf reklam izleyici yok."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Ağaç kodu ile erişim kodu arasındaki fark nedir?",
       "paragraphs": [
-        "BeeWishes iki kod kullanır. Ağaç kodu herkese açıktır ve ağacınızı tanımlar; erişim kodu gizlidir ve ağacın herhangi bir cihazda size ait olduğunu kanıtlar."
+        "BeeWishes iki kod kullanır. Ağaç kodu herkese açıktır ve ağacınızı tanımlar. Erişim kodu gizlidir ve ağacın herhangi bir cihazda size ait olduğunu kanıtlar."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Amaç",
-            "Ağaç bağlantınızın sonu; ona sahip olan herkes hediye bırakabilir",
+            "Ağaç bağlantınızın sonu. Ona sahip olan herkes hediye bırakabilir",
             "Hediyeleri herhangi bir telefondan açabilmeniz için sahibi olarak oturum açmanızı sağlar"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "BeeWishes ana sayfası",
     "code": "Kodunuzu kurtarın",
-    "note": "Ücretsiz, hesaba gerek yok. Francis tarafından özenle yapılmıştır."
+    "note": "Ücretsiz, hesaba gerek yok. BlackCAT tarafından özenle yapılmıştır."
   }
 }

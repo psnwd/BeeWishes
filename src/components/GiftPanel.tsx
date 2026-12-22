@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { EASE_OUT } from '../lib/motion';
 import { Overlay, PanelHeader } from './ui';
 import { TurnstileWidget, type TurnstileHandle, type TurnstileStatus } from './Turnstile';
 import { GiftPreview } from '../three/GiftPreview';
@@ -79,6 +80,7 @@ export function GiftPanel({
 }) {
   const { t } = useI18n();
   const isDesktop = useIsDesktop();
+  const reduceMotion = useReducedMotion();
   const { play } = useSound();
   const config = useSiteConfig();
   const g = t.giftSheet;
@@ -92,7 +94,11 @@ export function GiftPanel({
   const [sent, setSent] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>('loading');
+  // Turnstile is only mounted after the visitor clicks "Leave a gift".
+  const [captchaRequested, setCaptchaRequested] = useState(false);
   const turnstileRef = useRef<TurnstileHandle | null>(null);
+  const pendingGiftRef = useRef<{ name: string; msg: string } | null>(null);
+  const captchaRetryRef = useRef(0);
   const captchaActive = Boolean(config.turnstileEnabled && config.turnstileSiteKey);
 
   useEffect(() => {
@@ -103,12 +109,19 @@ export function GiftPanel({
       setSent(false);
       setCaptchaToken(null);
       setCaptchaStatus('loading');
+      setCaptchaRequested(false);
+      pendingGiftRef.current = null;
+      captchaRetryRef.current = 0;
+    } else {
+      setCaptchaRequested(false);
+      pendingGiftRef.current = null;
     }
   }, [open]);
 
   useEffect(() => {
     if (open && step === 2 && !sent) {
-      const timer = window.setTimeout(() => document.getElementById('gift-from')?.focus({ preventScroll: true }), 120);
+      // Wait for the first step to finish sliding out before focusing the message fields.
+      const timer = window.setTimeout(() => document.getElementById('gift-from')?.focus({ preventScroll: true }), 320);
       return () => window.clearTimeout(timer);
     }
   }, [open, step, sent]);
@@ -129,32 +142,21 @@ export function GiftPanel({
     setDraft((d) => ({ ...d, [key]: value }));
   }
 
-  async function submit(ev: React.FormEvent) {
-    ev.preventDefault();
-    if (step === 1) {
-      setError('');
-      setStep(2);
-      play('tap');
-      return;
+  function handleCaptchaToken(token: string | null) {
+    setCaptchaToken(token);
+    if (token && pendingGiftRef.current) {
+      const pending = pendingGiftRef.current;
+      pendingGiftRef.current = null;
+      void sendGift(pending.name, pending.msg, token);
     }
-    const name = from.trim();
-    const msg = message.trim();
-    if (!name) {
-      setError(g.needName);
-      return;
-    }
-    if (!msg) {
-      setError(g.needMessage(recipientName));
-      return;
-    }
-    if (captchaActive && !captchaToken) {
-      setError(t.captcha.required);
-      return;
-    }
+  }
+
+  async function sendGift(name: string, msg: string, token: string | null = captchaToken) {
+    pendingGiftRef.current = null;
     setError('');
     setBusy(true);
     try {
-      const res = await leaveGift(treeId, { ...draft, from: name, message: msg, signed, captcha: captchaToken });
+      const res = await leaveGift(treeId, { ...draft, from: name, message: msg, signed, captcha: token });
       const gift = res.gift as GiftData;
       saveSentGift(treeId, {
         giftId: gift.id,
@@ -165,6 +167,8 @@ export function GiftPanel({
       });
       setBusy(false);
       setSent(true);
+      captchaRetryRef.current = 0;
+      setCaptchaRequested(false);
       setCaptchaToken(null);
       play('sparkle');
       onSent?.(gift);
@@ -183,11 +187,49 @@ export function GiftPanel({
       else setError(g.failed);
       // Turnstile tokens are single-use; always refresh the widget before a retry.
       if (captchaActive) {
+        const wrongCaptcha = code === 'captcha_required' || code === 'captcha_failed';
+        // Retry automatically once after a refreshed check; if it keeps failing, let the visitor retry manually.
+        if (wrongCaptcha && captchaRetryRef.current < 1) {
+          captchaRetryRef.current += 1;
+          pendingGiftRef.current = { name, msg };
+        }
         turnstileRef.current?.reset();
         setCaptchaToken(null);
       }
       play('error');
     }
+  }
+
+  async function submit(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (step === 1) {
+      setError('');
+      setStep(2);
+      play('tap');
+      return;
+    }
+    const name = from.trim();
+    const msg = message.trim();
+    if (!name) {
+      setError(g.needName);
+      return;
+    }
+    if (!msg) {
+      setError(g.needMessage(recipientName));
+      return;
+    }
+    // A fresh click from the visitor restarts the verification retry budget.
+    captchaRetryRef.current = 0;
+    if (captchaActive && !captchaToken) {
+      // Show the human-verification challenge only now, when the visitor submits.
+      pendingGiftRef.current = { name, msg };
+      setError('');
+      setCaptchaRequested(true);
+      // Clicking again after an expired / failed check gives the widget another try.
+      if (captchaRequested) turnstileRef.current?.reset();
+      return;
+    }
+    void sendGift(name, msg);
   }
 
   function resetForAnother() {
@@ -200,6 +242,9 @@ export function GiftPanel({
     setBusy(false);
     setCaptchaToken(null);
     setCaptchaStatus('loading');
+    setCaptchaRequested(false);
+    pendingGiftRef.current = null;
+    captchaRetryRef.current = 0;
   }
 
   return (
@@ -269,13 +314,15 @@ export function GiftPanel({
                 <GiftPreview gift={draft} compact={step === 2} />
               </div>
 
+              <AnimatePresence mode="wait" initial={false}>
               {step === 1 ? (
                 <motion.div
                   key="box-step"
                   className="gift-step"
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={reduceMotion ? false : { opacity: 0, x: -14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, x: -14 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.24, ease: EASE_OUT }}
                 >
                   <fieldset className="look-group">
                     <legend className="group-label">
@@ -371,9 +418,10 @@ export function GiftPanel({
                 <motion.div
                   key="message-step"
                   className="gift-step"
-                  initial={{ opacity: 0, x: 14 }}
+                  initial={reduceMotion ? false : { opacity: 0, x: 14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, x: 14 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.24, ease: EASE_OUT }}
                 >
                   <div className="field">
                     <label className="field-label" htmlFor="gift-from">
@@ -422,18 +470,22 @@ export function GiftPanel({
                   </div>
                 </motion.div>
               )}
+              </AnimatePresence>
             </div>
 
             <div className="panel-foot">
-              {captchaActive && step === 2 && (
+              {captchaActive && step === 2 && captchaRequested && (
                 <div className="captcha-block">
                   <TurnstileWidget
                     ref={turnstileRef}
                     siteKey={config.turnstileSiteKey}
                     action="gift"
-                    onToken={setCaptchaToken}
+                    onToken={handleCaptchaToken}
                     onStatus={setCaptchaStatus}
                   />
+                  {captchaStatus === 'loading' && (
+                    <p className="hint captcha-hint captcha-hint--muted">{t.captcha.loading}</p>
+                  )}
                   {captchaStatus === 'error' && <p className="hint captcha-hint">{t.captcha.error}</p>}
                   {captchaStatus === 'expired' && <p className="hint captcha-hint">{t.captcha.expired}</p>}
                 </div>
@@ -456,17 +508,15 @@ export function GiftPanel({
                     onClick={() => {
                       setError('');
                       setCaptchaToken(null);
+                      setCaptchaRequested(false);
+                      pendingGiftRef.current = null;
                       setStep(1);
                     }}
                   >
                     <ArrowLeftIcon size={17} />
                     {g.back}
                   </button>
-                  <button
-                    className="btn btn--primary"
-                    type="submit"
-                    disabled={busy || (captchaActive && !captchaToken)}
-                  >
+                  <button className="btn btn--primary" type="submit" disabled={busy}>
                     {busy ? g.leaving : g.leave}
                   </button>
                 </div>

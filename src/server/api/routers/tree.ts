@@ -48,7 +48,7 @@ async function normalizeMusicIds(raw: unknown): Promise<string[]> {
     const id = value.trim();
     if (!id || wanted.includes(id)) continue;
     wanted.push(id);
-    if (wanted.length >= 12) break;
+    if (wanted.length >= MAX_MUSIC_TRACKS) break;
   }
   if (!wanted.length) return [];
   const rows = await getMusicTracksByIds(wanted);

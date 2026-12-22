@@ -4,7 +4,7 @@
   "eyebrow": "How it works",
   "h1": "A Christmas tree your friends fill with gifts",
   "lede": "BeeWishes turns one link into a shared Christmas ritual: friends leave wrapped gifts and letters under your tree, and you open them all on December 25.",
-  "byline": "By Francis",
+  "byline": "By BlackCAT",
   "updatedLabel": "Updated December 22, 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "On this page",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Open on December 25.",
-          "text": "Gifts stay locked for everyone until midnight on December 25. When the tree unlocks, open each letter one by one; opened letters stay in your searchable “My letters” archive."
+          "text": "Gifts stay locked for everyone until midnight on December 25. When the tree unlocks, open each letter one by one. Opened letters stay in your searchable “My letters” archive."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "Gift messages and sender names pass through a built-in filter that catches abusive or threatening language in English, Spanish, Portuguese, French and German before a gift is saved.",
         "Anonymous gifts stay anonymous even to the owner.",
-        "Names and messages are never shown to visitors; they see wrapped boxes only.",
+        "Names and messages are never shown to visitors. They see wrapped boxes only.",
         "Creating a tree and sending a gift can be protected by Cloudflare Turnstile human verification.",
         "There are no accounts, no passwords and no third-party ad trackers."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "What is the difference between a tree code and an access code?",
       "paragraphs": [
-        "BeeWishes uses two codes. The tree code is public and identifies your tree; the access code is secret and proves the tree is yours on any device."
+        "BeeWishes uses two codes. The tree code is public and identifies your tree. The access code is secret and proves the tree is yours on any device."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Purpose",
-            "The end of your tree link; anyone with it can leave a gift",
+            "The end of your tree link. Anyone with it can leave a gift",
             "Signs you in as the owner so you can open gifts from any phone"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "BeeWishes home",
     "code": "Recover your code",
-    "note": "Free, no account needed. Made with care by Francis."
+    "note": "Free, no account needed. Made with care by BlackCAT."
   }
 }

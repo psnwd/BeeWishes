@@ -65,15 +65,23 @@ export function CreatePanel({
   const { tracks: musicTracks } = useMusicLibrary(open);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaStatus, setCaptchaStatus] = useState<TurnstileStatus>('loading');
+  // Turnstile is only mounted after the visitor actually submits "Make my tree".
+  const [captchaRequested, setCaptchaRequested] = useState(false);
   const turnstileRef = useRef<TurnstileHandle | null>(null);
+  const pendingNameRef = useRef<string | null>(null);
+  const captchaRetryRef = useRef(0);
   const captchaActive = Boolean(config.turnstileEnabled && config.turnstileSiteKey);
 
   useEffect(() => {
     if (open) {
+      setName('');
       setError('');
       setBusy(false);
       setCaptchaToken(null);
       setCaptchaStatus('loading');
+      setCaptchaRequested(false);
+      pendingNameRef.current = null;
+      captchaRetryRef.current = 0;
       setMusicIds([]);
       setMusicOpen(false);
       setOccasion('navidad');
@@ -81,6 +89,8 @@ export function CreatePanel({
       setNamePopupOpen(false);
       setPopupError('');
       setMusicOpen(false);
+      setCaptchaRequested(false);
+      pendingNameRef.current = null;
     }
   }, [open]);
 
@@ -98,11 +108,26 @@ export function CreatePanel({
     if (!name.trim()) setError(t.create.needName);
   }
 
-  async function createWithName(ownerName: string) {
-    if (captchaActive && !captchaToken) {
-      setError(t.captcha.required);
+  function handleCaptchaToken(token: string | null) {
+    setCaptchaToken(token);
+    if (token && pendingNameRef.current) {
+      const ownerName = pendingNameRef.current;
+      pendingNameRef.current = null;
+      void createWithName(ownerName, token);
+    }
+  }
+
+  async function createWithName(ownerName: string, token: string | null = captchaToken) {
+    if (captchaActive && !token) {
+      // Show the human-verification challenge only now, when the visitor submits.
+      pendingNameRef.current = ownerName;
+      setError('');
+      setCaptchaRequested(true);
+      // Clicking again after an expired / failed check gives the widget another try.
+      if (captchaRequested) turnstileRef.current?.reset();
       return;
     }
+    pendingNameRef.current = null;
     setError('');
     setBusy(true);
     try {
@@ -113,11 +138,14 @@ export function CreatePanel({
         occasion,
         look,
         music: musicIds,
-        captcha: captchaToken,
+        captcha: token,
       });
       saveOwnedTree(res.id, res.ownerKey, { name: ownerName, at: new Date().toISOString() });
       play('success');
       setBusy(false);
+      captchaRetryRef.current = 0;
+      setCaptchaRequested(false);
+      setCaptchaToken(null);
       setName('');
       setMusicIds([]);
       onCreated(res.id, res.ownerKey);
@@ -133,6 +161,12 @@ export function CreatePanel({
       else setError(t.create.failed);
       // Turnstile tokens are single-use; always refresh the widget before a retry.
       if (captchaActive) {
+        const wrongCaptcha = code === 'captcha_required' || code === 'captcha_failed';
+        // Retry automatically once after a refreshed check; if it keeps failing, let the visitor retry manually.
+        if (wrongCaptcha && captchaRetryRef.current < 1) {
+          captchaRetryRef.current += 1;
+          pendingNameRef.current = ownerName;
+        }
         turnstileRef.current?.reset();
         setCaptchaToken(null);
       }
@@ -149,6 +183,8 @@ export function CreatePanel({
       openNamePopup();
       return;
     }
+    // A fresh click from the visitor restarts the verification retry budget.
+    captchaRetryRef.current = 0;
     void createWithName(ownerName);
   }
 
@@ -166,6 +202,7 @@ export function CreatePanel({
     setPopupError('');
     play('tap');
     // Continue straight to creating the tree — the user does not have to submit twice.
+    captchaRetryRef.current = 0;
     void createWithName(value);
   }
 
@@ -263,15 +300,18 @@ export function CreatePanel({
             </div>
           </div>
           <div className="panel-foot">
-            {captchaActive && (
+            {captchaActive && captchaRequested && (
               <div className="captcha-block">
                 <TurnstileWidget
                   ref={turnstileRef}
                   siteKey={config.turnstileSiteKey}
                   action="tree"
-                  onToken={setCaptchaToken}
+                  onToken={handleCaptchaToken}
                   onStatus={setCaptchaStatus}
                 />
+                {captchaStatus === 'loading' && (
+                  <p className="hint captcha-hint captcha-hint--muted">{t.captcha.loading}</p>
+                )}
                 {captchaStatus === 'error' && <p className="hint captcha-hint">{t.captcha.error}</p>}
                 {captchaStatus === 'expired' && <p className="hint captcha-hint">{t.captcha.expired}</p>}
               </div>
@@ -281,11 +321,7 @@ export function CreatePanel({
                 {error}
               </p>
             )}
-            <button
-              className="btn btn--primary btn--block"
-              type="submit"
-              disabled={busy || (captchaActive && !captchaToken)}
-            >
+            <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
               {busy ? t.create.creating : t.create.submit}
             </button>
             <p className="fine">{t.create.fine}</p>

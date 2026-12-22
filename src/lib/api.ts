@@ -64,7 +64,7 @@ async function call<T>(promise: Promise<T>): Promise<T> {
 
 export function getSiteConfig(): Promise<SiteConfig> {
   return call(trpcClient.config.get.query() as Promise<SiteConfig>).catch(
-    (): SiteConfig => ({ turnstileEnabled: false, turnstileSiteKey: "", moderation: "local", maxMessageLength: 400, maxMusic: 3 }),
+    (): SiteConfig => ({ turnstileEnabled: false, turnstileSiteKey: "", moderation: "local", maxMessageLength: 400, maxMusic: 50 }),
   );
 }
 

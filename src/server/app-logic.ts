@@ -3,7 +3,7 @@ import "server-only";
 import crypto from "node:crypto";
 
 export const MAX_GIFTS = 48;
-export const MAX_MUSIC_TRACKS = 3;
+export const MAX_MUSIC_TRACKS = 50;
 export const MAX_GIFT_AGE_MS = 24 * 60 * 60 * 1000;
 
 export const TREE_ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";

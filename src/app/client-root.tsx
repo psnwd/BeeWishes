@@ -8,6 +8,8 @@ import { LoaderStageProvider } from "~/components/LoaderStage";
 import { I18nProvider } from "~/lib/i18n";
 import { SoundProvider } from "~/lib/sound";
 import { ToastProvider } from "~/components/Toast";
+import { printConsoleBanner } from "~/lib/consoleBanner";
+import { registerWebMcpTools } from "~/lib/webmcp";
 import { warmSiteConfig } from "~/lib/siteConfig";
 
 /** Minimum time the "Lighting the tree" splash stays up so its chase is seen. */
@@ -33,11 +35,16 @@ export function ClientRoot({ fallback }: { fallback?: ReactNode }) {
 
   useEffect(() => {
     warmSiteConfig();
+    printConsoleBanner();
+    const unregisterWebMcp = registerWebMcpTools();
     mountedAtRef.current = performance.now();
     setMounted(true);
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
+    return () => {
+      unregisterWebMcp?.();
+    };
   }, []);
 
   // Keep the splash up until the live player is lighting the tree for a moment

@@ -25,9 +25,10 @@ const LANG_OPTIONS: { code: Locale; label: string; lang: string }[] = [
 
 export function TopBar({ onHelp, onHome }: { onHelp?: () => void; onHome?: () => void }) {
   const { t, locale, setLocale } = useI18n();
-  const { enabled, toggle, volume, setVolume } = useSound();
+  const { enabled, toggle, volume, setVolume, music } = useSound();
   const pct = Math.round(volume * 100);
-  const audible = enabled && pct > 0;
+  const hasPlaylist = music.playlist.length > 0;
+  const audible = hasPlaylist ? music.playing : enabled && pct > 0;
 
   // On desktop the slider pops out on hover / keyboard focus. Touch screens have
   // no hover, so tapping the speaker opens the popover to fine-tune the volume.
@@ -51,7 +52,11 @@ export function TopBar({ onHelp, onHome }: { onHelp?: () => void; onHome?: () =>
   }, [volOpen]);
 
   const onSpeakerClick = (e: MouseEvent<HTMLButtonElement>) => {
-    toggle();
+    if (hasPlaylist) {
+      music.toggle();
+    } else {
+      toggle();
+    }
     const touchTap = e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === 'touch';
     const noHover = typeof window !== 'undefined' && window.matchMedia?.('(hover: none)').matches;
     if (touchTap || noHover) setVolOpen(true);

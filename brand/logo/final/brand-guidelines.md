@@ -82,4 +82,4 @@ Pantone values are visual approximations — verify against a physical guide bef
 
 ## 8. Contact
 
-Questions about usage: Francis · `contact@beewishes.app`. Master files: `brand/logo/final/`.
+Questions about usage: BlackCAT · `contact@beewishes.app`. Master files: `brand/logo/final/`.

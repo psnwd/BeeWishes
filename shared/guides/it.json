@@ -4,7 +4,7 @@
   "eyebrow": "Come funziona",
   "h1": "Un albero di Natale che i tuoi amici riempiono di regali",
   "lede": "BeeWishes trasforma un collegamento in un rituale natalizio condiviso: gli amici lasciano regali e lettere incartati sotto il tuo albero e tu li apri tutti il 25 dicembre.",
-  "byline": "Di Francis",
+  "byline": "Di BlackCAT",
   "updatedLabel": "Aggiornato il 22 dicembre 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "In questa pagina",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Aperto il 25 dicembre.",
-          "text": "I regali rimangono bloccati per tutti fino alla mezzanotte del 25 dicembre. Quando l'albero si sblocca, apri ogni lettera una per una; le lettere aperte rimangono nel tuo archivio ricercabile \"Le mie lettere\"."
+          "text": "I regali rimangono bloccati per tutti fino alla mezzanotte del 25 dicembre. Quando l'albero si sblocca, apri ogni lettera una per una. Le lettere aperte rimangono nel tuo archivio ricercabile \"Le mie lettere\"."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "list": [
         "I messaggi regalo e i nomi dei mittenti passano attraverso un filtro integrato che rileva linguaggio offensivo o minaccioso in inglese, spagnolo, portoghese, francese e tedesco prima che un regalo venga salvato.",
         "I regali anonimi rimangono anonimi anche per il proprietario.",
-        "Nomi e messaggi non vengono mai mostrati ai visitatori; vedono solo scatole avvolte.",
+        "Nomi e messaggi non vengono mai mostrati ai visitatori. Vedono solo scatole avvolte.",
         "La creazione di un albero e l'invio di un regalo possono essere protetti dalla verifica umana di Cloudflare Turnstile.",
         "Non ci sono account, password e tracciatori di annunci di terze parti."
       ]
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "Qual è la differenza tra un codice albero e un codice di accesso?",
       "paragraphs": [
-        "BeeWishes utilizza due codici. Il codice albero è pubblico e identifica il tuo albero; il codice di accesso è segreto e dimostra che l'albero è tuo su qualsiasi dispositivo."
+        "BeeWishes utilizza due codici. Il codice albero è pubblico e identifica il tuo albero. Il codice di accesso è segreto e dimostra che l'albero è tuo su qualsiasi dispositivo."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Scopo",
-            "La fine del collegamento dell'albero; chiunque lo abbia può lasciare un regalo",
+            "La fine del collegamento dell'albero. Chiunque lo abbia può lasciare un regalo",
             "Ti fa accedere come proprietario in modo da poter aprire i regali da qualsiasi telefono"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "Casa BeeWishes",
     "code": "Recupera il tuo codice",
-    "note": "Gratuito, non è necessario alcun account. Realizzato con cura da Francis."
+    "note": "Gratuito, non è necessario alcun account. Realizzato con cura da BlackCAT."
   }
 }

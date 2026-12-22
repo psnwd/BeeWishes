@@ -5,6 +5,7 @@ import { localizedPath } from '../lib/routes';
 import { makeHomeGifts } from '../lib/giftLayout';
 import { TopBar } from '../components/TopBar';
 import { KofiButton } from '../components/KofiButton';
+import { LegalLinks } from '../components/LegalLinks';
 import { SceneSkeleton } from '../components/SceneSkeleton';
 import { MusicDock } from '../components/MusicDock';
 import { PlayIcon } from '../components/Icons';
@@ -70,7 +71,7 @@ export function Home({ patternToken }: { patternToken?: string }) {
   // song streams through the analyser, so the sound box follows the actual
   // bass and highs instead of an invented beat.
   const { tracks: showcaseLibrary } = useMusicLibrary(true);
-  const showcaseMusic = useMemo(() => showcaseLibrary.slice(0, 3), [showcaseLibrary]);
+  const showcaseMusic = useMemo(() => showcaseLibrary, [showcaseLibrary]);
   const setPlaylist = music.setPlaylist;
   useEffect(() => {
     setPlaylist(showcaseMusic);
@@ -453,32 +454,27 @@ export function Home({ patternToken }: { patternToken?: string }) {
                 <strong>{t.home.howItWorks}</strong>
               </Link>
               <KofiButton />
+              <LegalLinks />
             </div>
           </section>
         </div>
       )}
 
-      {createOpen && (
-        <Suspense fallback={null}>
-          <CreatePanel
-            open={createOpen}
-            onClose={() => setCreateOpen(false)}
-            look={look}
-            onLookChange={setLook}
-            onCreated={(id) => navigate(`/a/${id}`, { state: { nuevo: true } })}
-          />
-        </Suspense>
-      )}
-      {enterOpen && (
-        <Suspense fallback={null}>
-          <EnterTreeModal open={enterOpen} onClose={() => setEnterOpen(false)} />
-        </Suspense>
-      )}
-      {helpOpen && (
-        <Suspense fallback={null}>
-          <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} onEnterCode={() => setEnterOpen(true)} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <CreatePanel
+          open={createOpen}
+          onClose={() => setCreateOpen(false)}
+          look={look}
+          onLookChange={setLook}
+          onCreated={(id) => navigate(`/a/${id}`, { state: { nuevo: true } })}
+        />
+      </Suspense>
+      <Suspense fallback={null}>
+        <EnterTreeModal open={enterOpen} onClose={() => setEnterOpen(false)} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} onEnterCode={() => setEnterOpen(true)} />
+      </Suspense>
     </main>
   );
 }

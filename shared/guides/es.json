@@ -4,7 +4,7 @@
   "eyebrow": "Cómo funciona",
   "h1": "Un árbol de Navidad que tus amigos llenan de regalos",
   "lede": "BeeWishes convierte un link en un ritual navideño compartido: tus amigos dejan regalos envueltos y cartas bajo tu árbol, y tú los abres todos el 25 de diciembre.",
-  "byline": "Por Francis",
+  "byline": "Por BlackCAT",
   "updatedLabel": "Actualizado el 22 de diciembre de 2026",
   "updatedISO": "2026-12-22",
   "tocTitle": "En esta página",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Abre el 25 de diciembre.",
-          "text": "Los regalos siguen bloqueados para todos hasta la medianoche del 25 de diciembre. Cuando el árbol se abre, lee cada carta una por una; las cartas abiertas quedan en tu archivo «Mis cartas», con búsqueda por nombre."
+          "text": "Los regalos siguen bloqueados para todos hasta la medianoche del 25 de diciembre. Cuando el árbol se abre, lee cada carta una por una. Las cartas abiertas quedan en tu archivo «Mis cartas», con búsqueda por nombre."
         }
       ]
     },
@@ -86,7 +86,7 @@
       "id": "codes",
       "heading": "¿Cuál es la diferencia entre el código de árbol y el código de acceso?",
       "paragraphs": [
-        "BeeWishes usa dos códigos. El código de árbol es público e identifica tu árbol; el código de acceso es secreto y demuestra que el árbol es tuyo en cualquier dispositivo."
+        "BeeWishes usa dos códigos. El código de árbol es público e identifica tu árbol. El código de acceso es secreto y demuestra que el árbol es tuyo en cualquier dispositivo."
       ],
       "table": {
         "headers": [
@@ -102,7 +102,7 @@
           ],
           [
             "Para qué sirve",
-            "Es el final de tu link; quien lo tenga puede dejar un regalo",
+            "Es el final de tu link. Quien lo tenga puede dejar un regalo",
             "Te identifica como dueño para abrir tus regalos desde cualquier teléfono"
           ],
           [
@@ -201,6 +201,6 @@
   "footer": {
     "home": "Inicio de BeeWishes",
     "code": "Recuperar mi código",
-    "note": "Gratis y sin cuenta. Hecho con cariño por Francis."
+    "note": "Gratis y sin cuenta. Hecho con cariño por BlackCAT."
   }
 }
