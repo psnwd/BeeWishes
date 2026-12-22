@@ -306,7 +306,7 @@ const extraFr: Extra = {
     change: 'Changer de chansons',
     none: 'Sans musique',
     pickerTitle: 'Musique pour ton sapin',
-    pickerHint: "Choisis des chansons pour ton sapin. Elles tournent en boucle en douceur pendant que tes amis lui rendent visite.",
+    pickerHint: 'Choisis jusqu’à 3 chansons. Elles tournent en boucle pendant que tes amis visitent ton sapin.',
     limit: 'Jusqu’à 3 chansons',
     selected: (n: number, max: number) => `${n} sur ${max} sélectionnées`,
     count: (n: number) => (n === 1 ? '1 chanson' : `${n} chansons`),

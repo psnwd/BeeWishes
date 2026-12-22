@@ -37,10 +37,20 @@ const ASSETS = [
   },
 ];
 
+function isMissingFileError(error) {
+  return error && typeof error === 'object' && (error.code === 'ENOENT' || error.code === 'ENOTDIR');
+}
+
 function loadEnvFile() {
   const envPath = path.join(ROOT, '.env');
-  if (!fs.existsSync(envPath)) return;
-  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+  let contents;
+  try {
+    contents = fs.readFileSync(envPath, 'utf8');
+  } catch (error) {
+    if (isMissingFileError(error)) return;
+    throw error;
+  }
+  for (const line of contents.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
     const eq = trimmed.indexOf('=');
@@ -75,24 +85,25 @@ if (!token) {
 const utapi = new UTApi({ token });
 
 let manifest = {};
-if (fs.existsSync(MANIFEST)) {
-  try {
-    manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
-  } catch {
-    manifest = {};
-  }
+try {
+  manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+} catch {
+  manifest = {};
 }
 
 let failed = false;
 
 for (const asset of ASSETS) {
   const source = path.join(ROOT, asset.file);
-  if (!fs.existsSync(source)) {
+  let bytes;
+  try {
+    bytes = fs.readFileSync(source);
+  } catch (error) {
+    if (!isMissingFileError(error)) throw error;
     console.error(`[assets] missing ${asset.file}`);
     failed = true;
     continue;
   }
-  const bytes = fs.readFileSync(source);
   const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
   const previous = manifest[asset.id];
 
@@ -132,6 +143,32 @@ for (const asset of ASSETS) {
   }
 }
 
-fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+const tempManifest = path.join(
+  path.dirname(MANIFEST),
+  `.cdnAssets.json.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`,
+);
+let tempFd;
+try {
+  tempFd = fs.openSync(tempManifest, 'wx');
+  fs.writeFileSync(tempFd, `${JSON.stringify(manifest, null, 2)}\n`);
+  fs.fsyncSync(tempFd);
+  fs.closeSync(tempFd);
+  tempFd = undefined;
+  fs.renameSync(tempManifest, MANIFEST);
+} catch (error) {
+  if (tempFd !== undefined) {
+    try {
+      fs.closeSync(tempFd);
+    } catch {
+      // Ignore cleanup failures; the original write error is more useful.
+    }
+  }
+  try {
+    fs.rmSync(tempManifest, { force: true });
+  } catch {
+    // Ignore cleanup failures; the original write error is more useful.
+  }
+  throw error;
+}
 console.log(`[assets] manifest written: ${path.relative(ROOT, MANIFEST)}`);
 if (failed) process.exit(1);

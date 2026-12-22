@@ -1000,7 +1000,7 @@ export async function generateThanksCard(opts: {
 
   ctx.fillStyle = MUTED;
   ctx.font = `500 24px ${DISPLAY}`;
-  ctx.fillText(opts.fromName ? `From ${opts.fromName}'s tree` : 'From BeeWishes', 76, 1090);
+  ctx.fillText(opts.treeName ? `From ${opts.treeName}'s tree` : 'From BeeWishes', 76, 1090);
   ctx.fillStyle = INK_2;
   ctx.font = `400 23px ${BODY}`;
   ctx.fillText('Thank you for being part of the tree.', 76, 1132);

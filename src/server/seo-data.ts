@@ -15,7 +15,7 @@ import guideRu from "../../shared/guides/ru.json";
 import guideTr from "../../shared/guides/tr.json";
 import guideVi from "../../shared/guides/vi.json";
 import guideId from "../../shared/guides/id.json";
-import { LOCALES, guideMarkdown, llmsTxt, robotsTxt, sitemapXml } from "../../shared/seo.mjs";
+import { LOCALES, guideMarkdown, llmsTxt, robotsTxt, securityTxt, sitemapXml } from "../../shared/seo.mjs";
 import type { SeoLocale } from "../../shared/seo.mjs";
 
 const GUIDES: Record<string, unknown> = {
@@ -51,6 +51,10 @@ export function robotsText(): string {
 
 export function llmsText(): string {
   return llmsTxt({ siteUrl: getSiteUrl(), data: SEO_DATA });
+}
+
+export function securityText(): string {
+  return securityTxt({ siteUrl: getSiteUrl() });
 }
 
 export function llmsFullText(): string {

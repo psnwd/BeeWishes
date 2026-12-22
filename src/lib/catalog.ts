@@ -125,6 +125,7 @@ export const GIFT_SHAPES: { id: GiftShape; name: string }[] = [
   { id: 'sombrerera', name: 'Round box' },
   { id: 'petardo', name: 'Cracker' },
   { id: 'bolsa', name: 'Gift bag' },
+  { id: 'plana', name: 'Flat' },
 ];
 
 export const GIFT_MATERIALS: { id: GiftMaterial; name: string; note: string }[] = [
@@ -136,6 +137,11 @@ export const GIFT_MATERIALS: { id: GiftMaterial; name: string; note: string }[] 
   { id: 'punto', name: 'Knit', note: 'wool stitch' },
   { id: 'botanico', name: 'Botanical', note: 'pressed sprigs' },
   { id: 'marmol', name: 'Marbled', note: 'swirled ink' },
+  { id: 'holografico', name: 'Holographic', note: 'iridescent' },
+  { id: 'estampado', name: 'Polka dots', note: 'classic' },
+  { id: 'rayas', name: 'Stripes', note: 'candy cane' },
+  { id: 'escoces', name: 'Tartan', note: 'plaid' },
+  { id: 'copos', name: 'Snowflakes', note: 'wintry' },
 ];
 
 export const GIFT_COLORS: Swatch<GiftColor>[] = [

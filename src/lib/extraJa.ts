@@ -349,7 +349,7 @@ const extraJa: Extra = {
     change: "曲を変更",
     none: "音楽なし",
     pickerTitle: "あなたの木に音楽を",
-    pickerHint: "ツリーの曲を選びましょう。友だちがツリーを訪れている間、静かにループ再生されます。",
+    pickerHint: "最大3曲まで選べます。友達がツリーを訪れている間、静かにループ再生されます。",
     limit: "3曲まで",
     selected: (n, max) => `${max}曲中${n}曲を選択`,
     count: (n) => (n === 1 ? "1曲" : `${n}曲`),

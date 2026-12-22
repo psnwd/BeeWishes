@@ -3,7 +3,7 @@ import "server-only";
 import crypto from "node:crypto";
 
 export const MAX_GIFTS = 48;
-export const MAX_MUSIC_TRACKS = 50;
+export const MAX_MUSIC_TRACKS = 3;
 export const MAX_GIFT_AGE_MS = 24 * 60 * 60 * 1000;
 
 export const TREE_ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";
@@ -53,9 +53,12 @@ export function pick<T extends string>(value: unknown, allowed: readonly T[], fa
 }
 
 function randomFrom(alphabet: string, length: number): string {
-  const bytes = crypto.randomBytes(length);
+  if (!alphabet.length || !Number.isInteger(length) || length < 0) {
+    throw new RangeError("randomFrom requires a non-empty alphabet and a non-negative integer length");
+  }
+  // randomInt uses rejection sampling, avoiding the modulo bias of randomBytes[i] % alphabet.length.
   let out = "";
-  for (let i = 0; i < length; i += 1) out += alphabet[bytes[i]! % alphabet.length];
+  for (let i = 0; i < length; i += 1) out += alphabet[crypto.randomInt(alphabet.length)];
   return out;
 }
 

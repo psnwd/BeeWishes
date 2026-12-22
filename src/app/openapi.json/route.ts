@@ -116,6 +116,20 @@ export function GET() {
           },
         },
       },
+      "/.well-known/security.txt": {
+        get: {
+          operationId: "getSecurityTxt",
+          summary: "Vulnerability disclosure policy (RFC 9116)",
+          responses: {
+            "200": {
+              description: "security.txt",
+              content: {
+                "text/plain": { schema: { type: "string" } },
+              },
+            },
+          },
+        },
+      },
     },
   };
 

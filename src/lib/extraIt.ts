@@ -349,7 +349,7 @@ const extraIt: Extra = {
     change: "Cambia canzoni",
     none: "Niente musica",
     pickerTitle: "Musica per il tuo albero",
-    pickerHint: "Scegli le canzoni per il tuo albero. Suonano piano in loop mentre gli amici visitano il tuo albero.",
+    pickerHint: "Scegli fino a 3 canzoni. Suonano piano in loop mentre gli amici visitano il tuo albero.",
     limit: "Fino a 3 brani",
     selected: (n, max) => `${n} di ${max} selezionate`,
     count: (n) => (n === 1 ? "1 canzone" : `${n} canzoni`),

@@ -516,6 +516,22 @@ export function robotsTxt({ siteUrl, aiTrain = true }) {
   ].join('\n');
 }
 
+export function securityTxt({ siteUrl, now = new Date() }) {
+  const base = siteUrl.replace(/\/+$/, '');
+  const expires = new Date(now.getTime() + 180 * 24 * 60 * 60 * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  return [
+    '# Security policy for BeeWishes',
+    '# Report vulnerabilities privately. Do not open a public issue for security problems.',
+    'Contact: mailto:contact@beewishes.app',
+    'Contact: https://github.com/psnwd/BeeWishes/security/advisories/new',
+    `Expires: ${expires}`,
+    'Preferred-Languages: en',
+    `Canonical: ${base}/.well-known/security.txt`,
+    'Policy: https://github.com/psnwd/BeeWishes/security/policy',
+    '',
+  ].join('\n');
+}
+
 export function sitemapXml({ siteUrl, data, trees = [] }) {
   const base = siteUrl.replace(/\/+$/, '');
   const lastmod = data.site.updatedISO;

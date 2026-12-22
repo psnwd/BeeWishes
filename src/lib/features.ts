@@ -175,7 +175,89 @@ const pt: FeatureDict = {
   },
 };
 
-const DICTS: Record<string, FeatureDict> = { en, es, pt, ...FEATURE_LOCALES };
+const fr: FeatureDict = {
+  occasions: {
+    label: 'Occasion',
+    hint: 'Définit quand le sapin s’ouvre.',
+    opts: {
+      navidad: { label: 'Noël', blurb: 'Ouvre le 25 décembre' },
+      cumple: { label: 'Anniversaire', blurb: 'Ouvre demain' },
+      anonuevo: { label: 'Nouvel an', blurb: 'Ouvre le 1er janvier' },
+      aniversario: { label: 'Anniversaire de couple', blurb: 'Ouvre dans une semaine' },
+      porque: { label: 'Juste comme ça', blurb: 'Ouvre demain' },
+    },
+    opensLabel: (date) => `Ouvre le ${date}`,
+  },
+  story: {
+    openAll: (n) => `Ouvrir les ${n} cadeaux`,
+    finaleTitle: 'Tu as ouvert tous les cadeaux.',
+    finaleLede: (n) => `${n} ${n === 1 ? 'personne a laissé' : 'personnes ont laissé'} quelque chose sur ton sapin cette année.`,
+    finaleNames: 'De la part de',
+    finish: 'Terminer',
+    back: 'Retour au sapin',
+  },
+  thanks: {
+    title: 'Dire merci',
+    placeholder: 'Écris un petit mot de remerciement…',
+    send: 'Envoyer un remerciement',
+    sending: 'Envoi…',
+    sent: 'Mot de remerciement enregistré',
+    download: 'Télécharger la carte',
+    noteTitle: 'Un mot de remerciement',
+    noteFrom: (name) => `${name} te remercie :`,
+    error: 'Impossible d’enregistrer ton mot. Réessaie.',
+  },
+  letterType: { label: 'Type de lettre', serif: 'Serif', type: 'Machine à écrire', hand: 'Manuscrite' },
+  share: {
+    poster: 'Enregistrer l’affiche',
+    calendar: 'Ajouter au calendrier',
+    icsTitle: (name) => `BeeWishes : le sapin de ${name} s’ouvre`,
+    icsDesc: 'Ouvre le sapin et lis les lettres.',
+  },
+};
+
+const de: FeatureDict = {
+  occasions: {
+    label: 'Anlass',
+    hint: 'Legt fest, wann der Baum geöffnet wird.',
+    opts: {
+      navidad: { label: 'Weihnachten', blurb: 'Öffnet am 25. Dezember' },
+      cumple: { label: 'Geburtstag', blurb: 'Öffnet morgen' },
+      anonuevo: { label: 'Neujahr', blurb: 'Öffnet am 1. Januar' },
+      aniversario: { label: 'Jahrestag', blurb: 'Öffnet in einer Woche' },
+      porque: { label: 'Einfach so', blurb: 'Öffnet morgen' },
+    },
+    opensLabel: (date) => `Öffnet am ${date}`,
+  },
+  story: {
+    openAll: (n) => `Alle ${n} Geschenke öffnen`,
+    finaleTitle: 'Du hast jedes Geschenk geöffnet.',
+    finaleLede: (n) => `${n} ${n === 1 ? 'Person hat' : 'Personen haben'} dieses Jahr etwas an deinen Baum gelegt.`,
+    finaleNames: 'Von',
+    finish: 'Fertig',
+    back: 'Zurück zum Baum',
+  },
+  thanks: {
+    title: 'Danke sagen',
+    placeholder: 'Schreib eine kurze Dankesnachricht…',
+    send: 'Danke senden',
+    sending: 'Wird gesendet…',
+    sent: 'Dankesnachricht gespeichert',
+    download: 'Karte herunterladen',
+    noteTitle: 'Eine Dankesnachricht',
+    noteFrom: (name) => `${name} sagt danke:`,
+    error: 'Deine Nachricht konnte nicht gespeichert werden. Versuche es erneut.',
+  },
+  letterType: { label: 'Briefstil', serif: 'Serifen', type: 'Schreibmaschine', hand: 'Handschrift' },
+  share: {
+    poster: 'Poster speichern',
+    calendar: 'Zum Kalender hinzufügen',
+    icsTitle: (name) => `BeeWishes: ${name}s Baum öffnet`,
+    icsDesc: 'Öffne den Baum und lies die Briefe.',
+  },
+};
+
+const DICTS: Record<string, FeatureDict> = { en, es, pt, fr, de, ...FEATURE_LOCALES };
 
 export function getFeatureCopy(locale: string): FeatureDict {
   return DICTS[locale] ?? en;

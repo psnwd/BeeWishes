@@ -349,7 +349,7 @@ const extraZh: Extra = {
     change: "更换歌曲",
     none: "不放音乐",
     pickerTitle: "为你的树选音乐",
-    pickerHint: "为你的树挑选歌曲。朋友来访时，它们会轻柔地循环播放。",
+    pickerHint: "最多选 3 首歌，朋友们来看树时会轻轻循环播放。",
     limit: "最多 3 首歌曲",
     selected: (n, max) => `已选 ${n} / ${max}`,
     count: (n) => (n === 1 ? "1 首歌" : `${n} 首歌`),

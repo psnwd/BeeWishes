@@ -349,7 +349,7 @@ const extraKo: Extra = {
     change: "노래 변경",
     none: "음악 없음",
     pickerTitle: "트리를 위한 음악",
-    pickerHint: "트리에 어울리는 노래를 골라 보세요. 친구들이 트리를 찾으면 잔잔하게 반복 재생됩니다.",
+    pickerHint: "최대 3곡까지 고를 수 있어요. 친구들이 트리를 방문하는 동안 잔잔하게 반복 재생됩니다.",
     limit: "최대 3곡",
     selected: (n, max) => `${n} / ${max} 선택됨`,
     count: (n) => (n === 1 ? "노래 1곡" : `노래 ${n}곡`),

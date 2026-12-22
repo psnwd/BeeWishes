@@ -219,7 +219,7 @@ const extraEn = {
     qrFootnote: 'Point your camera at the code.',
     download: 'Save story image',
     generating: 'Making the image',
-    downloaded: "Imagen guardada. También copiamos tu link. Pégalo cuando publiques la imagen.",
+    downloaded: 'Image saved. Your link is copied too. Paste it when you post.',
     failed: "Couldn't make the image. Try again.",
     previewAlt: 'Story card preview',
     copyText: 'Copy caption',
@@ -341,7 +341,7 @@ const extraEn = {
     change: 'Change songs',
     none: 'No music',
     pickerTitle: 'Music for your tree',
-    pickerHint: "Pick songs for your tree. They loop softly while friends visit.",
+    pickerHint: 'Pick up to 3 songs. They loop softly while friends visit your tree.',
     limit: 'Up to 3 songs',
     selected: (n: number, max: number) => `${n} of ${max} selected`,
     count: (n: number) => (n === 1 ? '1 song' : `${n} songs`),
@@ -661,7 +661,7 @@ const extraEs: Extra = {
     change: 'Cambiar canciones',
     none: 'Sin música',
     pickerTitle: 'Música para tu árbol',
-    pickerHint: "Elige canciones para tu árbol. Suenan en bucle suavemente mientras tus amigos lo visitan.",
+    pickerHint: 'Elige hasta 3 canciones. Suenan en bucle mientras tus amigos visitan tu árbol.',
     limit: 'Hasta 3 canciones',
     selected: (n: number, max: number) => `${n} de ${max} seleccionadas`,
     count: (n: number) => (n === 1 ? '1 canción' : `${n} canciones`),
@@ -981,7 +981,7 @@ const extraPt: Extra = {
     change: 'Trocar músicas',
     none: 'Sem música',
     pickerTitle: 'Música para sua árvore',
-    pickerHint: "Escolha músicas para sua árvore. Elas tocam em loop suavemente enquanto seus amigos a visitam.",
+    pickerHint: 'Escolha até 3 músicas. Elas tocam em repetição enquanto seus amigos visitam sua árvore.',
     limit: 'Até 3 músicas',
     selected: (n: number, max: number) => `${n} de ${max} selecionadas`,
     count: (n: number) => (n === 1 ? '1 música' : `${n} músicas`),
@@ -1162,9 +1162,19 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const base = enJson;
     const raw = locale === 'en' ? enJson : rawLocale ?? enJson;
     // Merge original static strings with our extra copy. Extras win on conflicts.
-    const merged: Record<string, any> = { ...base, ...raw };
+    // Deep-merge plain objects so partial locale files fall back to English per key.
+    const merge = (source: any, override: any): any => {
+      if (Array.isArray(override) || typeof override === 'function' || override === null || typeof override !== 'object') {
+        return override === undefined ? source : override;
+      }
+      if (!source || typeof source !== 'object' || Array.isArray(source)) return override;
+      const out: Record<string, any> = { ...source };
+      for (const key of Object.keys(override)) out[key] = merge(source[key], override[key]);
+      return out;
+    };
+    const merged: Record<string, any> = merge(base, raw);
     for (const key of Object.keys(extra) as (keyof Extra)[]) {
-      merged[key] = extra[key];
+      merged[key] = merge(merged[key], extra[key]);
     }
     return { locale, setLocale, t: merged as Copy, raw };
   }, [locale, rawLocale, extra, setLocale]);

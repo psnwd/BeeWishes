@@ -19,6 +19,16 @@ function parseMasterKey(raw: string): Buffer {
   return crypto.createHash("sha256").update(value, "utf8").digest();
 }
 
+function isErrno(error: unknown, code: string): boolean {
+  return typeof error === "object" && error !== null && "code" in error && (error as NodeJS.ErrnoException).code === code;
+}
+
+function readStoredKey(keyFile: string): Buffer {
+  const saved = fs.readFileSync(keyFile, "utf8").trim();
+  if (!/^[0-9a-f]{64}$/i.test(saved)) throw new Error("existing data/encryption.key is malformed");
+  return Buffer.from(saved, "hex");
+}
+
 function ensureCrypto(): void {
   if (dataKey && authKey) return;
   const explicit = process.env.ENCRYPTION_KEY || "";
@@ -29,15 +39,39 @@ function ensureCrypto(): void {
     const dataDir = path.join(process.cwd(), "data");
     const keyFile = path.join(dataDir, "encryption.key");
     try {
-      if (fs.existsSync(keyFile)) {
-        const saved = fs.readFileSync(keyFile, "utf8").trim();
-        if (/^[0-9a-f]{64}$/i.test(saved)) ikm = Buffer.from(saved, "hex");
-      }
-      if (!ikm) {
-        ikm = crypto.randomBytes(32);
+      try {
+        ikm = readStoredKey(keyFile);
+      } catch (readErr) {
+        if (!isErrno(readErr, "ENOENT")) throw readErr;
         fs.mkdirSync(dataDir, { recursive: true });
-        fs.writeFileSync(keyFile, `${ikm.toString("hex")}\n`, { encoding: "utf8", mode: 0o600 });
-        console.warn("ENCRYPTION_KEY is not set; generated data/encryption.key.");
+        const generated = crypto.randomBytes(32);
+        let fd: number | undefined;
+        try {
+          fd = fs.openSync(keyFile, "wx", 0o600);
+          fs.writeFileSync(fd, `${generated.toString("hex")}\n`, { encoding: "utf8" });
+          fs.fsyncSync(fd);
+          fs.closeSync(fd);
+          fd = undefined;
+          ikm = generated;
+          console.warn("ENCRYPTION_KEY is not set; generated data/encryption.key.");
+        } catch (createErr) {
+          if (fd !== undefined) {
+            try {
+              fs.closeSync(fd);
+            } catch {
+              // Ignore cleanup failures; the create error is more useful.
+            }
+          }
+          if (!isErrno(createErr, "EEXIST")) {
+            try {
+              fs.rmSync(keyFile, { force: true });
+            } catch {
+              // Ignore cleanup failures; the create error is more useful.
+            }
+            throw createErr;
+          }
+          ikm = readStoredKey(keyFile);
+        }
       }
     } catch (err) {
       throw new Error(`Cannot load or create data/encryption.key: ${(err as Error).message}. Set ENCRYPTION_KEY instead.`);

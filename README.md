@@ -1,82 +1,103 @@
-![BeeWishes — a shared 3D Christmas tree](public/og-image.png)
+![BeeWishes preview](public/og-image.png)
 
 # BeeWishes
 
-**A shared 3D Christmas tree that your friends fill with gifts and letters.**
+BeeWishes is a shared 3D Christmas tree. Decorate a tree, share one link, and friends can add wrapped presents with letters. The letters stay sealed until December 25, when the tree owner opens them. Guests only see the wrapped boxes.
 
-Pick a tree, share one link, and let everyone leave a wrapped present with a message underneath it. The tree stays locked until **December 25**, when the owner unwraps every letter.
+## What you can do
 
-## ✨ What it does
+- Build a tree in 3D with four shapes, foliage colours, warm or colourful lights, glass ornaments, garlands, five toppers, a plinth, and an optional pet companion. Every change previews live.
+- Share a tree with one link. Each tree gets a 6-character tree code and an 8-character access code, plus a QR card and a story image for sharing.
+- Add a gift with a chosen box, wrapping, colour, and ribbon, then attach a letter. Gifts can be signed or anonymous and removed within 24 hours.
+- Open gifts as the owner on December 25, one at a time or all at once in story mode.
+- Pick up to three background songs per tree from a searchable library. Playback loops with smooth fades, and an animated sound box follows the beat.
+- Use the site in English, Español, Português, Français, Deutsch, Italiano, 日本語, 中文, 한국어, हिन्दी, Русский, Türkçe, Tiếng Việt, or Bahasa Indonesia.
+- Navigate by keyboard, resize from phone to desktop, and use the site with reduced-motion preferences enabled.
 
-- **Make it yours** — four tree shapes, foliage colours, warm or colourful lights, glass ornaments, garlands, five toppers, a plinth and an optional pet companion, all previewed live in 3D.
-- **Share with one link** — every tree gets a 6-character tree code and an 8-character access code. Copy the link, use the share sheet, or download a QR card or story image.
-- **Leave a gift** — choose a box, wrapping, colour and ribbon, then write a letter. Gifts can be signed or anonymous, and undone within 24 hours.
-- **Open on December 25** — guests only ever see wrapped boxes. The owner can open letters one by one, or unwrap them all in a guided story mode.
-- **Background music** — pick up to 3 songs for your tree from a searchable library, with a soft loop, smooth fades and a little animated sound box that follows the beat.
-- **Speaks your language** — English, Español, Português, Français, Deutsch, Italiano, 日本語, 中文, 한국어, हिन्दी, Русский, Türkçe, Tiếng Việt and Bahasa Indonesia.
-- **Works everywhere** — responsive from small phones to wide desktops, keyboard friendly and respects reduced-motion preferences.
+## Built with
 
-## 🛠 Built with
+- Next.js 16 (App Router), React 19, TypeScript
+- Three.js and React Three Fiber
+- tRPC v11, Drizzle ORM, PostgreSQL
+- UploadThing for music and static assets, Web Audio API for playback and the sound box
+- Hand-written CSS and self-hosted fonts: Red Hat Display, Be Vietnam Pro, Edu VIC WA NT Hand
 
-- **Next.js 16** (App Router) · React 19 · TypeScript
-- **Three.js** + React Three Fiber for the 3D scene
-- **tRPC v11** + Drizzle ORM + PostgreSQL for the API and data
-- **UploadThing** for the music library · Web Audio for playback and the sound box
-- Hand-written CSS and self-hosted fonts (Red Hat Display, Be Vietnam Pro, Edu VIC WA NT Hand)
+## Getting started
 
-## 🚀 Getting started
-
-You need **Node 20+**, **pnpm** and a **PostgreSQL** database.
+You need Node.js 20+, pnpm 10+, and PostgreSQL.
 
 ```bash
 pnpm install
-cp .env.example .env   # set DATABASE_URL (see the table below)
-pnpm db:push           # create the trees, gifts and music_tracks tables
-pnpm dev               # open http://localhost:3000
+cp .env.example .env
+pnpm db:push
+pnpm dev
 ```
 
-That's it — open the app, make a tree and share its link.
+Set `DATABASE_URL` in `.env` first, then open http://localhost:3000. For local development, leave the other variables empty if you do not need them. If `ENCRYPTION_KEY` is unset, the server creates `data/encryption.key`.
 
 ### Environment variables
 
-| Variable | What it is for |
+| Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | **Required.** PostgreSQL connection string. |
-| `ENCRYPTION_KEY` | Secret used to encrypt names and letters at rest (64-char hex). If empty, a key is generated in `data/encryption.key`. |
-| `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile keys. Human verification turns on when both are set. |
-| `UPLOADTHING_TOKEN` | Needed for `pnpm music:upload` (background music) and `pnpm assets:upload` (tree model + loader WASM on the UploadThing CDN). |
-| `SITE_URL` | Public origin used in links, QR cards, sitemap and social previews. |
-| `PG_POOL_MAX` | Optional database connection pool size (default `10`). |
+| `DATABASE_URL` | PostgreSQL connection string. Required. |
+| `ENCRYPTION_KEY` | Encrypts owner names, gift messages, thank-you notes, and access-code hashes. Use a 64-character hex string from `openssl rand -hex 32` or a long random passphrase. Production needs a fixed key, backed up separately from the database. If unset, the server generates `data/encryption.key`. |
+| `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys for tree creation and gift sending. Verification turns on when both are set. |
+| `TURNSTILE_HOSTNAMES` | Comma-separated hostnames accepted from Turnstile verification. Required when Turnstile is enabled; in production, list only production hostnames. |
+| `SITE_URL` | Public origin used in links, QR cards, `sitemap.xml`, `robots.txt`, and social previews. No trailing slash. |
+| `UPLOADTHING_TOKEN` | Needed by `pnpm music:upload` and `pnpm assets:upload`. The running app does not use it. |
+| `PG_POOL_MAX` | PostgreSQL connection pool size per process. Defaults to `10`. |
+| `ROBOTS_AI_TRAIN` | Set to `no` to opt out of AI model training in `robots.txt` while still allowing AI search crawlers. Defaults to `yes`. |
+| `PORT` | Port for `pnpm dev` and `pnpm start`. Defaults to `3000`. |
 
-### Adding music
+## Adding music
 
-Drop audio files (`.mp3`, `.m4a`, `.aac`, `.ogg`, `.wav`, `.flac`) into `.music/` and run:
+Put audio files in `.music/` and run:
 
 ```bash
-pnpm music:upload                 # upload new songs
-pnpm music:upload -- --dry-run    # preview without uploading
+pnpm music:upload
+pnpm music:upload -- --dry-run
 ```
 
-Uploads are deduplicated by file hash — running it again skips songs that are already in the database. Songs show up in the tree maker's music picker, where they can be searched and previewed; each tree can play up to 3.
+Supported formats are `.mp3`, `.m4a`, `.aac`, `.ogg`, `.wav`, and `.flac`. Uploads are deduplicated by SHA-256, so running the command again skips songs already in the database. New songs appear in the tree maker's music picker, where they can be searched and previewed.
 
-## 🗂 Project structure
+## Scripts
 
-| Path | What lives there |
+| Command | What it does |
 | --- | --- |
-| `src/app/` | Next.js pages, metadata and the tRPC route |
-| `src/views/` | Home, tree page, guide and code screens |
-| `src/components/` | Panels, modals, music picker, loaders and small UI pieces |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Build for production |
+| `pnpm preview` | Build and run the standalone server |
+| `pnpm typecheck` | Run the TypeScript compiler without emitting files |
+| `pnpm db:push` | Push the Drizzle schema to the database |
+| `pnpm db:generate` | Generate a Drizzle migration |
+| `pnpm db:migrate` | Apply pending migrations |
+| `pnpm db:studio` | Open Drizzle Studio |
+| `pnpm music:upload` | Upload new songs from `.music/` |
+| `pnpm assets:upload` | Upload the tree model and loader WASM to the CDN |
+| `pnpm lottie:build` | Rebuild the loader animation |
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `src/app/` | Next.js pages, metadata, and the tRPC route |
+| `src/views/` | Home, tree, guide, and code screens |
+| `src/components/` | Panels, modals, music picker, loaders, and small UI pieces |
 | `src/three/` | 3D scene: tree, decorations, gifts, pets, sound box |
-| `src/lib/` | API client, translations, music cache & search, sound and audio analyser |
-| `src/server/` | tRPC routers, Drizzle schema, data access and encryption |
-| `scripts/` | `upload-music.mjs`, `upload-static.mjs`, `build-loader-lottie.mjs`, database & server helpers |
+| `src/lib/` | API client, translations, music cache and search, sound, audio analyser |
+| `src/server/` | tRPC routers, Drizzle schema, data access, encryption |
+| `scripts/` | Upload scripts, loader build, database and server helpers |
 | `shared/` | SEO copy and shared helpers |
-| `public/` | Icons, fonts, the spruce model and the loader animation |
+| `public/` | Icons, fonts, tree model, and loader animation |
 | `docs/` | Deployment and security checklists |
 | `brand/` | Logo files and brand guidelines |
 
-## 📄 License
+## Deployment
 
-BeeWishes is released under the **GNU LGPL v2.1**. See [LICENSE](LICENSE) for the full text.
+[DEPLOYMENT.md](docs/DEPLOYMENT.md) covers the standalone Docker image, Compose stack, nginx, Cloudflare, and GitHub Actions pipeline. Security notes live in [SECURITY.md](SECURITY.md) and [CLOUDFLARE-SECURITY-CHECK.md](docs/CLOUDFLARE-SECURITY-CHECK.md).
+
+## License
+
+BeeWishes is released under the GNU LGPL v2.1. See [LICENSE](LICENSE) for the full text.
 
 Questions or feedback: [contact@beewishes.app](mailto:contact@beewishes.app).

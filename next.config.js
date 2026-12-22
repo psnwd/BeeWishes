@@ -100,6 +100,7 @@ const config = {
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
+      { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
       { source: "/guide", destination: "/how-it-works", permanent: true },
       { source: "/codigo", destination: "/es/codigo", permanent: true },
       { source: "/es/code", destination: "/es/codigo", permanent: true },

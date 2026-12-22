@@ -349,7 +349,7 @@ const extraId: Extra = {
     change: "Ganti lagu",
     none: "Tanpa musik",
     pickerTitle: "Musik untuk pohonmu",
-    pickerHint: "Pilih lagu untuk pohonmu. Lagu diputar pelan berulang saat teman-teman mengunjungi pohonmu.",
+    pickerHint: "Pilih hingga 3 lagu. Lagu diputar pelan berulang saat teman-teman mengunjungi pohonmu.",
     limit: "Hingga 3 lagu",
     selected: (n, max) => `${n} dari ${max} dipilih`,
     count: (n) => (n === 1 ? "1 lagu" : `${n} lagu`),

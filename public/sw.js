@@ -1,7 +1,19 @@
 /* BeeWishes offline shell: caches pages, assets, the tree model and read-only tree data
    so opened letters stay readable on Christmas morning with a weak connection. */
-const VERSION = 'beewishes-v3';
+const VERSION = 'beewishes-v4';
 const SHELL = `${VERSION}-shell`;
+
+/**
+ * Cache key for page navigations. Secrets such as the owner access code (`k`)
+ * must never be written into Cache Storage keys, so strip them before caching.
+ */
+function navigationCacheUrl(rawUrl) {
+  const url = new URL(rawUrl);
+  url.searchParams.delete('k');
+  url.searchParams.delete('nuevo');
+  url.hash = '';
+  return url.href;
+}
 
 /** UploadThing CDN hosts that serve the heavy static binaries (tree GLB, dotLottie WASM). */
 function isCdnAsset(url) {
@@ -59,19 +71,25 @@ self.addEventListener('fetch', (event) => {
 
   if (url.pathname.startsWith('/api/')) return;
 
-  // Page navigations: network first, cached shell offline.
+  // Page navigations: network first, cached shell offline. Cache under a
+  // secret-free URL so owner links with ?k= never persist in Cache Storage.
   if (req.mode === 'navigate') {
+    const cacheKey = navigationCacheUrl(req.url);
     event.respondWith(
       (async () => {
         try {
           const res = await fetch(req);
           if (res.ok) {
             const cache = await caches.open(SHELL);
-            cache.put(req, res.clone());
+            await cache.put(cacheKey, res.clone());
           }
           return res;
         } catch {
-          const hit = (await caches.match(req)) || (await caches.match('/')) || (await caches.match('/index.html'));
+          const hit =
+            (await caches.match(cacheKey)) ||
+            (await caches.match(new URL(url.pathname, url.origin).href)) ||
+            (await caches.match('/')) ||
+            (await caches.match('/index.html'));
           return hit || Response.error();
         }
       })(),

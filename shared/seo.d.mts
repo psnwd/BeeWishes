@@ -61,6 +61,7 @@ export function jsonLdCode(opts: JsonLdOptions): Record<string, unknown>;
 export function jsonLdTree(opts: JsonLdTreeOptions): Record<string, unknown>;
 
 export function robotsTxt(opts: { siteUrl: string; aiTrain?: boolean }): string;
+export function securityTxt(opts: { siteUrl: string; now?: Date }): string;
 export function sitemapXml(opts: { siteUrl: string; data: SeoData; trees?: { id: string; lastmod?: string }[] }): string;
 export function llmsTxt(opts: { siteUrl: string; data: SeoData }): string;
 export function guideMarkdown(opts: { siteUrl: string; locale: SeoLocale; data: SeoData }): string;

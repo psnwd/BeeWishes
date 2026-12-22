@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { getMusicLibrary } from './api';
 import type { MusicTrack } from '../types';
 
-/** Generous safety cap on songs a tree can loop in the background. */
-export const MAX_TREE_MUSIC = 50;
+/** Max songs a tree can play in the background. */
+export const MAX_TREE_MUSIC = 3;
 
 const CACHE_KEY = 'beewishes:music:library:v1';
 /** Cached library is trusted without a network refresh for this long. */

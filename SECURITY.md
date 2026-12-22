@@ -12,6 +12,8 @@ Use GitHub's private vulnerability reporting:
 
 You can also email **contact@beewishes.app** (please avoid posting details publicly).
 
+These contact details are also published in machine-readable form at <https://beewishes.app/.well-known/security.txt> (RFC 9116).
+
 Please include:
 
 - a description of the issue and its impact;

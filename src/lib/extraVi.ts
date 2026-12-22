@@ -349,7 +349,7 @@ const extraVi: Extra = {
     change: "Đổi bài hát",
     none: "Không có nhạc",
     pickerTitle: "Nhạc cho cây của bạn",
-    pickerHint: "Chọn bài hát cho cây của bạn. Nhạc phát nhẹ lặp lại khi bạn bè ghé thăm cây.",
+    pickerHint: "Chọn tối đa 3 bài. Nhạc phát nhẹ lặp lại khi bạn bè ghé thăm cây.",
     limit: "Lên đến 3 bài hát",
     selected: (n, max) => `Đã chọn ${n} / ${max}`,
     count: (n) => (n === 1 ? "1 bài hát" : `${n} bài hát`),

@@ -306,7 +306,7 @@ const extraDe: Extra = {
     change: 'Lieder ändern',
     none: 'Keine Musik',
     pickerTitle: 'Musik für deinen Baum',
-    pickerHint: "Wähle Lieder für deinen Baum. Sie laufen leise in Schleife, während Freunde deinen Baum besuchen.",
+    pickerHint: 'Wähle bis zu 3 Lieder. Sie laufen in Schleife, während Freunde deinen Baum besuchen.',
     limit: 'Bis zu 3 Lieder',
     selected: (n: number, max: number) => `${n} von ${max} gewählt`,
     count: (n: number) => (n === 1 ? '1 Lied' : `${n} Lieder`),

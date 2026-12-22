@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql, type SQL } from "drizzle-orm";
 
 import { decryptText, encryptText, hashGiftToken, hashOwnerKey, safeEqualHex, verifyOwnerKeyHash } from "./crypto";
 import { MAX_GIFTS, MAX_GIFT_AGE_MS } from "./app-logic";
@@ -429,6 +429,32 @@ export function musicSearchTokens(q?: string | null): string[] {
   return out;
 }
 
+/** Latin letters that keep an accent/combining mark under NFKD, paired with their ASCII fold. */
+const ACCENT_FOLD_PAIRS: readonly (readonly [string, string])[] = [
+  ["á", "a"], ["à", "a"], ["â", "a"], ["ä", "a"], ["ã", "a"], ["å", "a"], ["ā", "a"], ["ă", "a"], ["ą", "a"],
+  ["ç", "c"], ["ć", "c"], ["č", "c"],
+  ["ď", "d"], ["đ", "d"],
+  ["é", "e"], ["è", "e"], ["ê", "e"], ["ë", "e"], ["ē", "e"], ["ė", "e"], ["ę", "e"], ["ě", "e"],
+  ["ğ", "g"],
+  ["ì", "i"], ["í", "i"], ["î", "i"], ["ï", "i"], ["ī", "i"], ["į", "i"], ["ı", "i"],
+  ["ł", "l"],
+  ["ñ", "n"], ["ń", "n"], ["ň", "n"],
+  ["ò", "o"], ["ó", "o"], ["ô", "o"], ["ö", "o"], ["õ", "o"], ["ø", "o"], ["ō", "o"], ["ő", "o"],
+  ["ř", "r"],
+  ["ś", "s"], ["š", "s"], ["ş", "s"],
+  ["ť", "t"], ["ţ", "t"],
+  ["ù", "u"], ["ú", "u"], ["û", "u"], ["ü", "u"], ["ū", "u"], ["ů", "u"], ["ű", "u"],
+  ["ý", "y"], ["ÿ", "y"],
+  ["ž", "z"], ["ź", "z"], ["ż", "z"],
+];
+const ACCENT_FROM = ACCENT_FOLD_PAIRS.map(([from]) => from).join("");
+const ACCENT_TO = ACCENT_FOLD_PAIRS.map(([, to]) => to).join("");
+
+/** SQL expression: lowercase + fold accents so tokens like "pesame" match "Pésame". */
+function folded(expr: SQL | typeof musicTracks.title): SQL {
+  return sql`translate(lower(${expr}), ${ACCENT_FROM}, ${ACCENT_TO})`;
+}
+
 function musicListCacheKey(tokens: string[], limit: number, offset: number): string {
   return `${tokens.join(" ")}|${limit}|${offset}`;
 }
@@ -452,10 +478,11 @@ function writeMusicCache(key: string, value: MusicListResult) {
 }
 
 /**
- * List / search the active music library. Searching uses the pg_trgm GIN
- * indexes on lower(title) and lower(artist): every token must match either
- * field, and exact / prefix title matches rank first. Results are paginated and
- * cached in memory for a minute so opening the picker is instant.
+ * List / search the active music library. Every accent-folded token must match
+ * either the folded title or artist; exact / prefix title matches rank first.
+ * Results are paginated and cached in memory for a minute so opening the picker
+ * is instant. Accent folding uses translate() so it does not depend on the
+ * PostgreSQL unaccent extension being installed.
  */
 export async function listMusicTracks(options: MusicListOptions = {}): Promise<MusicListResult> {
   const tokens = musicSearchTokens(options.q);
@@ -465,10 +492,13 @@ export async function listMusicTracks(options: MusicListOptions = {}): Promise<M
   const cachedResult = readMusicCache(key);
   if (cachedResult) return cachedResult;
 
+  const titleFolded = folded(musicTracks.title);
+  const artistFolded = folded(sql`coalesce(${musicTracks.artist}, '')`);
+
   const where = tokens.length
     ? sql`${musicTracks.active} = true AND ${sql.join(
         tokens.map(
-          (token) => sql`(lower(${musicTracks.title}) LIKE ${`%${token}%`} OR lower(coalesce(${musicTracks.artist}, '')) LIKE ${`%${token}%`})`,
+          (token) => sql`(${titleFolded} LIKE ${`%${token}%`} OR ${artistFolded} LIKE ${`%${token}%`})`,
         ),
         sql` AND `,
       )}`
@@ -476,8 +506,8 @@ export async function listMusicTracks(options: MusicListOptions = {}): Promise<M
 
   const orderBy = tokens.length
     ? sql`CASE
-          WHEN lower(${musicTracks.title}) = ${tokens.join(" ")} THEN 0
-          WHEN lower(${musicTracks.title}) LIKE ${`${tokens[0]}%`} THEN 1
+          WHEN ${titleFolded} = ${tokens.join(" ")} THEN 0
+          WHEN ${titleFolded} LIKE ${`${tokens[0]}%`} THEN 1
           ELSE 2
         END, ${musicTracks.sortOrder} ASC, ${musicTracks.createdAt} ASC`
     : sql`${musicTracks.sortOrder} ASC, ${musicTracks.createdAt} ASC`;

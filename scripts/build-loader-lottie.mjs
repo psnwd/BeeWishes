@@ -17,6 +17,7 @@
  *     cycles, all returning to rest by frame 180 for a seamless loop
  *   - opacity and scale only; no gradients, masks, mattes or blur
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -390,7 +391,50 @@ function zip(files) {
 
 /* --------------------------------- wasm ---------------------------------- */
 
-function findWasm() {
+function isMissingFileError(error) {
+  return error && typeof error === 'object' && (error.code === 'ENOENT' || error.code === 'ENOTDIR');
+}
+
+function readOptionalFile(file) {
+  try {
+    return fs.readFileSync(file);
+  } catch (error) {
+    if (isMissingFileError(error)) return null;
+    throw error;
+  }
+}
+
+function writeFileAtomic(file, data) {
+  const tempFile = path.join(
+    path.dirname(file),
+    `.${path.basename(file)}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`,
+  );
+  let fd;
+  try {
+    fd = fs.openSync(tempFile, 'wx');
+    fs.writeFileSync(fd, data);
+    fs.fsyncSync(fd);
+    fs.closeSync(fd);
+    fd = undefined;
+    fs.renameSync(tempFile, file);
+  } catch (error) {
+    if (fd !== undefined) {
+      try {
+        fs.closeSync(fd);
+      } catch {
+        // Ignore cleanup failures; the original write error is more useful.
+      }
+    }
+    try {
+      fs.rmSync(tempFile, { force: true });
+    } catch {
+      // Ignore cleanup failures; the original write error is more useful.
+    }
+    throw error;
+  }
+}
+
+function readWasm() {
   const require = createRequire(import.meta.url);
   const candidates = [];
   try {
@@ -402,16 +446,26 @@ function findWasm() {
     // fall through to the pnpm store scan
   }
   const pnpmDir = path.join(ROOT, 'node_modules', '.pnpm');
-  if (fs.existsSync(pnpmDir)) {
-    for (const entry of fs.readdirSync(pnpmDir)) {
-      if (entry.startsWith('@lottiefiles+dotlottie-web@')) {
-        candidates.push(
-          path.join(pnpmDir, entry, 'node_modules', '@lottiefiles', 'dotlottie-web', 'dist', 'dotlottie-player.wasm'),
-        );
-      }
+  let entries = [];
+  try {
+    entries = fs.readdirSync(pnpmDir);
+  } catch (error) {
+    if (!isMissingFileError(error)) throw error;
+  }
+  for (const entry of entries) {
+    if (entry.startsWith('@lottiefiles+dotlottie-web@')) {
+      candidates.push(
+        path.join(pnpmDir, entry, 'node_modules', '@lottiefiles', 'dotlottie-web', 'dist', 'dotlottie-player.wasm'),
+      );
     }
   }
-  for (const candidate of candidates) if (fs.existsSync(candidate)) return candidate;
+  for (const candidate of candidates) {
+    try {
+      return fs.readFileSync(candidate);
+    } catch (error) {
+      if (!isMissingFileError(error)) throw error;
+    }
+  }
   throw new Error('Could not locate dotlottie-player.wasm. Run pnpm install first.');
 }
 
@@ -426,11 +480,11 @@ const archive = zip([
 ]);
 fs.writeFileSync(path.join(OUT_DIR, 'lighting-the-tree.lottie'), archive);
 
-const wasmSrc = findWasm();
+const wasm = readWasm();
 const wasmDst = path.join(OUT_DIR, 'dotlottie-player.wasm');
-const wasm = fs.readFileSync(wasmSrc);
-if (!fs.existsSync(wasmDst) || !fs.readFileSync(wasmDst).equals(wasm)) {
-  fs.writeFileSync(wasmDst, wasm);
+const currentWasm = readOptionalFile(wasmDst);
+if (!currentWasm || !currentWasm.equals(wasm)) {
+  writeFileAtomic(wasmDst, wasm);
   console.log(`synced dotlottie-player.wasm (${(wasm.length / 1024).toFixed(0)} KB)`);
 }
 

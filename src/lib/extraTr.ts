@@ -349,7 +349,7 @@ const extraTr: Extra = {
     change: "Şarkıları değiştir",
     none: "Müzik yok",
     pickerTitle: "Ağacın için müzik",
-    pickerHint: "Ağacın için şarkılar seç. Arkadaşların ağacını ziyaret ederken yumuşakça döngüde çalarlar.",
+    pickerHint: "En fazla 3 şarkı seç. Arkadaşlar ağacını ziyaret ederken yumuşakça döngüde çalarlar.",
     limit: "En fazla 3 şarkı",
     selected: (n, max) => `${max} şarkıdan ${n} seçildi`,
     count: (n) => (n === 1 ? "1 şarkı" : `${n} şarkı`),

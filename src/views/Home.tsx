@@ -71,7 +71,7 @@ export function Home({ patternToken }: { patternToken?: string }) {
   // song streams through the analyser, so the sound box follows the actual
   // bass and highs instead of an invented beat.
   const { tracks: showcaseLibrary } = useMusicLibrary(true);
-  const showcaseMusic = useMemo(() => showcaseLibrary, [showcaseLibrary]);
+  const showcaseMusic = useMemo(() => showcaseLibrary.slice(0, 3), [showcaseLibrary]);
   const setPlaylist = music.setPlaylist;
   useEffect(() => {
     setPlaylist(showcaseMusic);
