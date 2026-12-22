@@ -53,14 +53,14 @@ The deployment in this repository includes:
 
 - non-root app container with a read-only root filesystem, all Linux capabilities dropped and `no-new-privileges`;
 - external PostgreSQL reached via `DATABASE_URL`; the Compose stack ships no database container or published database port;
-- Caddy-only public ingress with automatic HTTPS, HSTS, request-body limit and overwritten client-IP forwarding headers;
+- nginx public ingress on the host with TLS, HSTS, request-body limit and Cloudflare-aware client-IP forwarding headers; the app container is published on loopback (`127.0.0.1:3100`) only;
 - Turnstile required for tree creation and gift sending in the production Compose stack;
 - CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and no `X-Powered-By`;
 - AES-256-GCM field encryption with HKDF-derived keys for owner names, messages and tokens;
 - GitHub Actions pinned to commit SHAs, least-privilege job permissions, frozen lockfiles, SSH host-key verification and short-lived GHCR credentials;
 - CodeQL, dependency review, Dependabot and frozen-lockfile CI checks.
 
-Repository maintainers should also enable secret scanning with push protection, Dependabot alerts/security updates, branch protection for `main`, required reviewers on the `production` environment, and least-privilege default `GITHUB_TOKEN` settings. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#7-public-repository-security-checklist).
+Repository maintainers should also enable secret scanning with push protection, Dependabot alerts/security updates, branch protection for `main`, required reviewers on the `production` environment, and least-privilege default `GITHUB_TOKEN` settings. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#8-public-repository-security-checklist).
 
 ## Supported versions
 

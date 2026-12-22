@@ -1,7 +1,8 @@
-# Production-style self-host stack for BeeWishes (pull-only for the app image).
+# Production stack for BeeWishes behind the host's nginx reverse proxy.
 #
-# PostgreSQL is NOT part of this stack: point DATABASE_URL in .env at your
-# existing/managed database (make sure it is reachable from the VPS).
+# PostgreSQL is NOT part of this stack: point DATABASE_URL in .env at the
+# existing database. When PostgreSQL runs on the VPS host, containers reach it
+# through host.docker.internal (mapped to host-gateway below).
 #
 # Local Docker smoke test:
 #   docker build -t beewishes:local .
@@ -9,8 +10,8 @@
 #
 # For the VPS pipeline, CI builds and pushes the image to GHCR and
 # deploy/deploy.sh pulls the immutable `sha-...` tag. Secrets live only in the
-# deployment .env file (see deploy/production.env.example), never in this file
-# or the image.
+# deployment .env file (see deploy/production.env.example) or are synced from
+# GitHub secrets by the deploy workflow, never in this file or the image.
 name: beewishes
 
 x-logging: &default-logging
@@ -59,6 +60,10 @@ services:
       TURNSTILE_HOSTNAMES: ${TURNSTILE_HOSTNAMES:?Set TURNSTILE_HOSTNAMES in .env}
       ROBOTS_AI_TRAIN: ${ROBOTS_AI_TRAIN:-yes}
       PG_POOL_MAX: ${PG_POOL_MAX:-10}
+    # Loopback only: nginx on the host terminates TLS and proxies beewishes.app
+    # here (see deploy/nginx-beewishes.conf). No other port is published.
+    ports:
+      - "127.0.0.1:3100:3000"
     volumes:
       - app_data:/app/data
     extra_hosts:
@@ -72,45 +77,5 @@ services:
       - no-new-privileges:true
     logging: *default-logging
 
-  # TLS-terminating edge. Only Caddy publishes ports; the app stays on a
-  # private Docker network and reaches the external database over TLS.
-  caddy:
-    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
-    restart: unless-stopped
-    depends_on:
-      app:
-        condition: service_healthy
-    environment:
-      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in .env}
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
-      # Optional Cloudflare Origin CA: drop tls.caddy in deploy/origin-ca and
-      # root-owned PEM files in certs/ (see docs/DEPLOYMENT.md).
-      - ./deploy/origin-ca:/etc/caddy/origin-ca:ro
-      - ./certs:/etc/caddy/certs:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    read_only: true
-    tmpfs:
-      - /tmp:size=32m,mode=1777
-    cap_drop: [ALL]
-    cap_add: [NET_BIND_SERVICE]
-    security_opt:
-      - no-new-privileges:true
-    healthcheck:
-      # Caddy's local admin API confirms the server booted with a valid config.
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:2019/config/"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    logging: *default-logging
-
 volumes:
   app_data:
-  caddy_data:
-  caddy_config:

@@ -227,9 +227,23 @@ jobs:
       - name: Copy compose files to VPS
         run: |
           set -euo pipefail
-          ssh -F "$RUNNER_TEMP/ssh/config" vps "mkdir -p '$VPS_DEPLOY_PATH/deploy' '$VPS_DEPLOY_PATH/deploy/origin-ca'"
+          ssh -F "$RUNNER_TEMP/ssh/config" vps "mkdir -p '$VPS_DEPLOY_PATH/deploy'"
           scp -F "$RUNNER_TEMP/ssh/config" compose.yaml "vps:$VPS_DEPLOY_PATH/compose.yaml"
-          scp -F "$RUNNER_TEMP/ssh/config" deploy/Caddyfile deploy/deploy.sh "vps:$VPS_DEPLOY_PATH/deploy/"
+          scp -F "$RUNNER_TEMP/ssh/config" deploy/deploy.sh "vps:$VPS_DEPLOY_PATH/deploy/"
+      - name: Sync DATABASE_URL to VPS
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL:-}" ]; then
+            echo "::notice::Secret DATABASE_URL is not set; keeping the existing DATABASE_URL in $VPS_DEPLOY_PATH/.env"
+            exit 0
+          fi
+          [[ "$DATABASE_URL" =~ ^postgres(ql)?://[^[:space:]]+$ ]] || { echo "Secret DATABASE_URL must be a postgres:// or postgresql:// URL without whitespace" >&2; exit 1; }
+          umask 077
+          printf '%s' "$DATABASE_URL" > "$RUNNER_TEMP/database_url"
+          scp -F "$RUNNER_TEMP/ssh/config" "$RUNNER_TEMP/database_url" "vps:$VPS_DEPLOY_PATH/.database_url.tmp"
+          rm -f "$RUNNER_TEMP/database_url"
       - name: Log in to GHCR on VPS
         env:
           GHCR_TOKEN: ${{ github.token }}

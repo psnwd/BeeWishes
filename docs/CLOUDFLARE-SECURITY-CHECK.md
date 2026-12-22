@@ -87,10 +87,10 @@ Cloudflare DoH / Google DoH (`do=1`) results:
 - [ ] **Minimum TLS Version:** TLS 1.2 (or TLS 1.3 if you do not need older clients).
 - [ ] **TLS 1.3:** On.
 - [ ] **Automatic HTTPS Rewrites:** On.
-- [ ] **Always Use HTTPS:** On once the origin is serving a valid certificate. During first Caddy issuance, keep it off or use Cloudflare Origin CA.
+- [ ] **Always Use HTTPS:** On once the origin is serving a valid certificate. During first certbot (HTTP-01) issuance, keep it off or use Cloudflare Origin CA.
 - [ ] **HSTS:** Enable after HTTPS works end-to-end: `max-age=31536000; includeSubDomains`; add `preload` only after confirming every subdomain serves valid HTTPS.
 - [ ] **Opportunistic Encryption:** On. **0-RTT:** Off (tree/gift mutations are non-idempotent and 0-RTT is replayable).
-- [ ] **Origin CA (recommended):** Create a Cloudflare Origin CA certificate for `beewishes.app` / `*.beewishes.app` and use the optional `deploy/origin-ca/tls.caddy` drop-in documented in `docs/DEPLOYMENT.md`; then keep Full (strict).
+- [ ] **Origin certificate:** use either the Let's Encrypt certificate issued by certbot (documented in `docs/DEPLOYMENT.md`) or a Cloudflare Origin CA certificate for `beewishes.app` / `*.beewishes.app` installed at `/etc/ssl/beewishes/beewishes.pem|key`; keep Full (strict).
 
 ### DNS
 
@@ -99,7 +99,7 @@ Cloudflare DoH / Google DoH (`do=1`) results:
 - [ ] Enable **DNSSEC** in Cloudflare and add the DS record at Porkbun.
 - [ ] Add a CAA record once you confirm the CAs Cloudflare uses for your zone (at minimum `letsencrypt.org`; include Cloudflare's other Universal SSL CAs such as `pki.goog`/`ssl.com` if they are in use), so random CAs cannot issue for the name.
 - [ ] Email for the contact address `contact@beewishes.app`: either set up a mailbox/forwarding (plus SPF/DKIM/DMARC) for it, or, if the domain will not send or receive mail, publish restrictive records: `TXT @ "v=spf1 -all"`, `_dmarc "v=DMARC1; p=reject; rua=mailto:contact@beewishes.app"` and a null MX (`MX @ "."`). If you use DMARC reporting only while monitoring, keep `p=none` with `rua=mailto:contact@beewishes.app`.
-- [ ] Refresh the Cloudflare IP ranges in `deploy/Caddyfile` if Cloudflare changes `https://www.cloudflare.com/ips-v4` / `ips-v6`.
+- [ ] Refresh the Cloudflare IP ranges in `deploy/nginx-beewishes.conf` if Cloudflare changes `https://www.cloudflare.com/ips-v4` / `ips-v6`.
 
 ### Performance / compatibility / WAF (account dashboard)
 
@@ -112,6 +112,6 @@ Cloudflare DoH / Google DoH (`do=1`) results:
 
 ## Repo changes made for Cloudflare
 
-- `deploy/Caddyfile` now trusts Cloudflare's published edge IP ranges and derives the real client IP from `CF-Connecting-IP` (or strictly parsed `X-Forwarded-For`) only when the peer is a Cloudflare edge address. `X-Real-IP` passed to the app is set from `{client_ip}`, preserving per-visitor rate limits and Turnstile `remoteip` when proxied. Direct non-Cloudflare clients cannot spoof the header.
-- `compose.yaml` / `deploy/Caddyfile` support an optional Cloudflare Origin CA certificate via `/opt/beewishes/certs/` and `/opt/beewishes/deploy/origin-ca/tls.caddy`; these paths are gitignored and excluded from Docker builds.
-- The deploy workflow copies `compose.yaml` and the Caddy config but never touches `deploy/origin-ca/` or `certs/`.
+- `deploy/nginx-beewishes.conf` now trusts Cloudflare's published edge IP ranges and derives the real client IP from `CF-Connecting-IP` only when the peer is a Cloudflare edge address. `X-Real-IP` passed to the app is set from `$remote_addr` (overwritten by the real-IP module for Cloudflare peers), preserving per-visitor rate limits and Turnstile `remoteip` when proxied. Direct non-Cloudflare clients cannot spoof the header.
+- TLS certificates live on the VPS in `/etc/ssl/beewishes/` (certbot or Cloudflare Origin CA); they are never copied by CI or baked into images.
+- The deploy workflow copies `compose.yaml` and `deploy/deploy.sh` only; nginx and the certificates stay under host administration.

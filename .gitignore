@@ -13,9 +13,8 @@ dist/
 data/
 .music/
 backups/
-# TLS certificates and Origin CA drop-ins (VPS-local only).
+# TLS certificates (VPS-local only).
 /certs/
-/deploy/origin-ca/
 *.sqlite
 *.sqlite3
 *.db
