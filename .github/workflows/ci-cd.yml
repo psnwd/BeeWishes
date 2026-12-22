@@ -247,14 +247,25 @@ jobs:
 
           # One authenticated probe so auth/key problems surface as an annotation.
           if ! probe="$(ssh -F "$RUNNER_TEMP/ssh/config" vps true 2>&1)"; then
+            # A common misconfiguration is putting the key's comment
+            # (e.g. "beewishes-deploy") into VPS_USER instead of the Linux
+            # login name. Fall back to the documented default "deploy".
+            if [ "$VPS_USER" != "deploy" ] && ssh -F "$RUNNER_TEMP/ssh/config" -o "User=deploy" vps true >/dev/null 2>&1; then
+              echo "::notice::SSH login as the configured VPS_USER failed; it is not a valid Linux user. Falling back to 'deploy' - update or delete the VPS_USER secret."
+              sed -i "s/^  User .*/  User deploy/" "$RUNNER_TEMP/ssh/config"
+              VPS_USER=deploy
+              probe=""
+            fi
+          fi
+          if [ -n "${probe:-}" ]; then
             reason="$(printf '%s\n' "$probe" | grep -m1 -E 'Host key verification failed|Permission denied|Load key|Connection refused|timed out|Could not resolve|Connection reset|Connection closed' || true)"
             [ -n "$reason" ] || reason="ssh exited non-zero"
             reason="${reason//$VPS_HOST/<vps-host>}"
             reason="${reason//$VPS_USER/<vps-user>}"
-            echo "::error title=VPS SSH probe failed::Check that the VPS_SSH_KEY public key is in /home/$VPS_USER/.ssh/authorized_keys and that VPS_HOST/VPS_PORT are correct. Error: ${reason:0:180}"
+            echo "::error title=VPS SSH probe failed::Check that VPS_USER is a real Linux login name (deploy), not the SSH key comment, that the VPS_SSH_KEY public key is in /home/$VPS_USER/.ssh/authorized_keys, and that VPS_HOST/VPS_PORT are correct. Error: ${reason:0:180}"
             exit 1
           fi
-          echo "VPS SSH probe succeeded for $key_fp"
+          echo "VPS SSH probe succeeded for $key_fp (user $VPS_USER)"
       - name: Copy compose files to VPS
         run: |
           set -euo pipefail
