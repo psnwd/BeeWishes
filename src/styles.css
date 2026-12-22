@@ -3515,11 +3515,17 @@ h4,
 
 .countdown {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border-radius: 0;
   background: var(--color-paper-2);
   border-top: var(--rule-hair) solid var(--color-rule-2);
+  /* Scale the digits with the countdown's own width (not the viewport), so the
+     four units fit the 348px desktop panel and 300px phones alike. */
+  container-type: inline-size;
 }
 
 .countdown__label {
@@ -3544,9 +3550,17 @@ h4,
   display: flex;
   align-items: baseline;
   gap: 12px;
+  min-width: 0;
+}
+
+/* Container-relative sizes (fall back to the declarations above when cqi is
+   unsupported). Higher specificity than the narrow-screen overrides below. */
+.countdown .countdown__digits {
+  gap: clamp(4px, 2.7cqi, 12px);
 }
 
 .countdown__sep {
+  flex: none;
   align-self: center;
   width: 1px;
   height: 22px;
@@ -3556,8 +3570,14 @@ h4,
 
 .countdown__unit {
   display: flex;
+  flex: 0 1 auto;
   align-items: baseline;
   gap: 4px;
+  min-width: 0;
+}
+
+.countdown .countdown__unit {
+  gap: clamp(2px, 1.2cqi, 4px);
 }
 
 .countdown__unit strong,
@@ -3574,12 +3594,22 @@ h4,
   animation: countdown-digit-in 0.42s var(--ease-out) both;
 }
 
+.countdown .countdown__unit strong,
+.countdown .countdown__num {
+  font-size: clamp(20px, 10.4cqi, 30px);
+}
+
 .countdown__unit em {
   font-style: normal;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.countdown .countdown__unit em {
+  font-size: clamp(10px, 4.2cqi, 12px);
 }
 
 .countdown__date {
