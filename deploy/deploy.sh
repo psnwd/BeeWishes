@@ -36,6 +36,14 @@ if [[ -f .database_url.tmp ]]; then
     echo "[deploy] uploaded DATABASE_URL is not a valid PostgreSQL URL" >&2
     exit 2
   fi
+  # Prove the new URL works from a container before touching the live .env;
+  # a stale/bad secret must never take the running app down. (host.docker.internal
+  # only resolves inside containers, so 127.0.0.1/db hostnames fail here.)
+  if ! docker run --rm --add-host=host.docker.internal:host-gateway --entrypoint psql postgres:17.12-alpine \
+    "$new_url" -Atc 'select 1' >/dev/null 2>&1; then
+    echo "[deploy] uploaded DATABASE_URL cannot connect to PostgreSQL from a container; keeping existing .env" >&2
+    exit 2
+  fi
   umask 077
   tmp_env="$(mktemp "$DEPLOY_PATH/.env.XXXXXX")"
   grep -v '^DATABASE_URL=' .env > "$tmp_env" || true

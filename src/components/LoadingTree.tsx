@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DotLottie as DotLottieInstance } from '@lottiefiles/dotlottie-react';
 
+import { LOTTIE_WASM_URL } from '../lib/cdnAssets';
 import { LOADER_SCENE } from '../lib/loaderScene';
 import { LoadingTreePoster } from './LoadingTreePoster';
 import { useSplashCoversStage } from './LoaderStage';
@@ -23,7 +24,9 @@ import { useSplashCoversStage } from './LoaderStage';
  */
 
 const PLAYER_SRC = '/lottie/lighting-the-tree.lottie';
-const WASM_URL = '/lottie/dotlottie-player.wasm';
+// WASM comes from the CDN (src/lib/cdnAssets.json); works cross-origin because
+// ufs.sh sends `Access-Control-Allow-Origin: *` + `Content-Type: application/wasm`.
+const WASM_URL = LOTTIE_WASM_URL;
 const RELEASE_DELAY_MS = 420;
 
 let playerModule: Promise<typeof import('@lottiefiles/dotlottie-react').DotLottieReact> | null = null;

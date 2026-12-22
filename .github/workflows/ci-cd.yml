@@ -192,7 +192,6 @@ jobs:
         id: ssh
         env:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           : "${VPS_HOST:?set secret (or variable) VPS_HOST in the production environment or repository}"
@@ -203,12 +202,14 @@ jobs:
           [[ "$IMAGE_NAME" =~ ^ghcr\.io/[a-z0-9._/-]+$ ]] || { echo "Invalid image name" >&2; exit 1; }
           [[ "$IMAGE_TAG" =~ ^sha-[0-9a-f]{40}$ ]] || { echo "Invalid image tag" >&2; exit 1; }
           [ -n "${VPS_SSH_KEY:-}" ] || { echo "Missing secret VPS_SSH_KEY" >&2; exit 1; }
-          [ -n "${VPS_KNOWN_HOSTS:-}" ] || { echo "Missing secret VPS_KNOWN_HOSTS" >&2; exit 1; }
 
           umask 077
           install -d -m 700 "$RUNNER_TEMP/ssh"
           printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' > "$RUNNER_TEMP/ssh/vps_key"
-          printf '%s\n' "$VPS_KNOWN_HOSTS" | tr -d '\r' > "$RUNNER_TEMP/ssh/known_hosts"
+          # Host keys are pinned in the repository (host public keys are not
+          # secrets); no VPS_KNOWN_HOSTS secret is needed.
+          tr -d '\r' < deploy/known_hosts > "$RUNNER_TEMP/ssh/known_hosts"
+          [ -s "$RUNNER_TEMP/ssh/known_hosts" ] || { echo "deploy/known_hosts is missing or empty" >&2; exit 1; }
           chmod 600 "$RUNNER_TEMP/ssh/vps_key"
           chmod 644 "$RUNNER_TEMP/ssh/known_hosts"
           cat > "$RUNNER_TEMP/ssh/config" <<EOF
@@ -240,7 +241,7 @@ jobs:
           if [ "$VPS_PORT" = "22" ]; then known_host="$VPS_HOST"; else known_host="[$VPS_HOST]:$VPS_PORT"; fi
           if ! ssh-keygen -F "$known_host" -f "$RUNNER_TEMP/ssh/known_hosts" >/dev/null 2>&1; then
             known_lines="$(grep -cE '^[^#[:space:]]' "$RUNNER_TEMP/ssh/known_hosts" || true)"
-            echo "::error title=VPS_KNOWN_HOSTS has no host key for VPS_HOST::The secret has $known_lines non-comment line(s); it must contain the hashed ssh-keyscan lines (ssh-rsa / ecdsa-sha2-nistp256 / ssh-ed25519) for $known_host, not fingerprints or # comments."
+            echo "::error title=deploy/known_hosts has no host key for VPS_HOST::deploy/known_hosts has $known_lines non-comment line(s); it must contain ssh-keyscan lines for $known_host. Rescan the VPS and update deploy/known_hosts when its host keys change."
             exit 1
           fi
 
@@ -286,7 +287,13 @@ jobs:
         run: |
           set -euo pipefail
           image="$IMAGE_NAME:$IMAGE_TAG"
-          ssh -F "$RUNNER_TEMP/ssh/config" vps "DEPLOY_PATH='$VPS_DEPLOY_PATH' IMAGE='$image' bash '$VPS_DEPLOY_PATH/deploy/deploy.sh'"
+          if ! out="$(ssh -F "$RUNNER_TEMP/ssh/config" vps "DEPLOY_PATH='$VPS_DEPLOY_PATH' IMAGE='$image' bash '$VPS_DEPLOY_PATH/deploy/deploy.sh'" 2>&1)"; then
+            printf '%s\n' "$out"
+            last="$(printf '%s\n' "$out" | tail -n 1 | cut -c1-200)"
+            echo "::error title=Deploy failed::${last:-deploy.sh exited non-zero}"
+            exit 1
+          fi
+          printf '%s\n' "$out"
       - name: Log out of GHCR on VPS
         if: always() && steps.ssh.outcome == 'success'
         run: |

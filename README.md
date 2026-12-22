@@ -44,7 +44,7 @@ That's it — open the app, make a tree and share its link.
 | `DATABASE_URL` | **Required.** PostgreSQL connection string. |
 | `ENCRYPTION_KEY` | Secret used to encrypt names and letters at rest (64-char hex). If empty, a key is generated in `data/encryption.key`. |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Optional Cloudflare Turnstile keys. Human verification turns on when both are set. |
-| `UPLOADTHING_TOKEN` | Needed for `pnpm music:upload` (background music). |
+| `UPLOADTHING_TOKEN` | Needed for `pnpm music:upload` (background music) and `pnpm assets:upload` (tree model + loader WASM on the UploadThing CDN). |
 | `SITE_URL` | Public origin used in links, QR cards, sitemap and social previews. |
 | `PG_POOL_MAX` | Optional database connection pool size (default `10`). |
 
@@ -69,7 +69,7 @@ Uploads are deduplicated by file hash — running it again skips songs that are 
 | `src/three/` | 3D scene: tree, decorations, gifts, pets, sound box |
 | `src/lib/` | API client, translations, music cache & search, sound and audio analyser |
 | `src/server/` | tRPC routers, Drizzle schema, data access and encryption |
-| `scripts/` | `upload-music.mjs`, `build-loader-lottie.mjs`, database & server helpers |
+| `scripts/` | `upload-music.mjs`, `upload-static.mjs`, `build-loader-lottie.mjs`, database & server helpers |
 | `shared/` | SEO copy and shared helpers |
 | `public/` | Icons, fonts, the spruce model and the loader animation |
 | `docs/` | Deployment and security checklists |

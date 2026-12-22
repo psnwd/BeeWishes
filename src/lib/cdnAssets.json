@@ -1,0 +1,18 @@
+{
+  "treeModel": {
+    "url": "https://lmmxwstt3k.ufs.sh/f/jTYNrCFvh4WUWdd6RBaqERp8gkT6X5vWqwyxsCdaISDfGhoe",
+    "key": "jTYNrCFvh4WUWdd6RBaqERp8gkT6X5vWqwyxsCdaISDfGhoe",
+    "name": "christmas-tree.glb",
+    "type": "model/gltf-binary",
+    "size": 425832,
+    "sha256": "a1260d83073999cb2755e76ae7cb295d505b9845fb8378c819affadce2ba5b2f"
+  },
+  "lottieWasm": {
+    "url": "https://lmmxwstt3k.ufs.sh/f/jTYNrCFvh4WUZ6gZ7SceZbzIJWljPQKXTMHLstmf60O8FrqD",
+    "key": "jTYNrCFvh4WUZ6gZ7SceZbzIJWljPQKXTMHLstmf60O8FrqD",
+    "name": "dotlottie-player.wasm",
+    "type": "application/wasm",
+    "size": 1225695,
+    "sha256": "70c460be2e3723737823562727526eda36d4f115b947d0c24a11715951d752f8"
+  }
+}

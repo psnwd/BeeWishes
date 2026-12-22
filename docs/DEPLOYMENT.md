@@ -163,11 +163,17 @@ Settings > **Secrets and variables > Actions**:
 | Secret | `VPS_USER` | SSH user (optional, defaults to `deploy` when unset) |
 | Secret | `VPS_DEPLOY_PATH` | Deployment directory (optional, defaults to `/opt/beewishes` when unset) |
 | Secret | `VPS_SSH_KEY` | Full private key generated above (`beewishes_deploy`, unencrypted) |
-| Secret | `VPS_KNOWN_HOSTS` | Contents of the verified `known_hosts.txt` |
-| Secret | `DATABASE_URL` | PostgreSQL URL of the existing database; synced into `/opt/beewishes/.env` on each deploy (optional - if unset the existing `.env` value is kept) |
+| Secret | `DATABASE_URL` | PostgreSQL URL of the existing database; synced into `/opt/beewishes/.env` on each deploy (optional - if unset the existing `.env` value is kept; an unreachable URL is rejected before `.env` is touched) |
 | Variable | `APP_DOMAIN` | Public hostname, used for the environment URL (not sensitive) |
 
-Store all secrets on the `production` environment (recommended, so only the deploy job can read them) or repository-wide if you prefer. `VPS_PORT`, `VPS_USER` and `VPS_DEPLOY_PATH` are optional - leave them unset to use the defaults shown above. The workflow uses `StrictHostKeyChecking=yes` with the verified known-hosts file - it never disables host-key verification.
+Store all secrets on the `production` environment (recommended, so only the deploy job can read them) or repository-wide if you prefer. `VPS_PORT`, `VPS_USER` and `VPS_DEPLOY_PATH` are optional - leave them unset to use the defaults shown above. An old `VPS_KNOWN_HOSTS` secret is no longer used and can be deleted.
+
+SSH host keys are **pinned in [`deploy/known_hosts`](../deploy/known_hosts)** (host public keys are not secrets). The workflow checks `VPS_HOST` against that file and connects with `StrictHostKeyChecking=yes` - host-key verification is never disabled. If the VPS is rebuilt or its host keys rotate, rescan and commit the new file (verify the fingerprints out-of-band first):
+
+```bash
+ssh-keyscan -H -p 22 YOUR_VPS_HOST | grep -v '^#' > /tmp/known_hosts
+ssh-keygen -lf /tmp/known_hosts   # compare with the fingerprints in deploy/known_hosts
+```
 
 If the deploy job stops at **Configure SSH**, the step log names the missing setting. Application secrets other than `DATABASE_URL` (`ENCRYPTION_KEY`, Turnstile keys) live only in `/opt/beewishes/.env` on the VPS.
 
@@ -260,6 +266,20 @@ Back up three things: the external PostgreSQL database, the app data volume (`ap
 
 Copy backups off the VPS and test a restore before you need it. `ENCRYPTION_KEY` must be the same key that was used when the dump was created.
 
+### Heavy static assets (UploadThing CDN)
+
+The two large binaries - the tree model (`christmas-tree.glb`, ~416 KB) and the dotLottie WASM runtime (~1.2 MB) - are served from UploadThing's CDN (`https://lmmxwstt3k.ufs.sh`, `Access-Control-Allow-Origin: *`, Brotli for the WASM) so origin egress for them is zero. The URLs live in `src/lib/cdnAssets.json` (read by `src/lib/cdnAssets.ts`):
+
+```bash
+pnpm assets:upload                 # upload changed files, write the manifest
+pnpm assets:upload -- --force      # re-upload both
+```
+
+- CSP `connect-src` in `next.config.js` allows `https://utfs.io https://*.ufs.sh`; `script-src` already has `'wasm-unsafe-eval'`.
+- `public/sw.js` caches the CDN responses (cache-first) so the tree and loader still work offline.
+- The copies in `public/models/` and `public/lottie/` stay as local fallback (used when a manifest entry is missing or `NEXT_PUBLIC_TREE_MODEL_URL` / `NEXT_PUBLIC_LOTTIE_WASM_URL` overrides it). The tiny `.lottie` archive stays same-origin.
+- `UPLOADTHING_TOKEN` is only needed by the `pnpm assets:upload` and `pnpm music:upload` CLIs, never by the running app.
+
 ### Uploading music
 
 `UPLOADTHING_TOKEN` is only needed by the `pnpm music:upload` CLI, not by the running app, so it is intentionally not passed into the app container. Run it from a trusted development machine against the production database:
@@ -289,8 +309,9 @@ The repository is public, so also enable these in GitHub (Settings > Code securi
 - **`Set X in .env` / compose fails to start** - a required variable in `/opt/beewishes/.env` is missing or empty. The Compose error names the variable.
 - **App unhealthy** - check `docker compose --env-file .env -f compose.yaml logs app migrate`. Common causes: `DATABASE_URL` unreachable from the container (`host.docker.internal` -> host firewall must allow Docker networks to port 5432), wrong credentials, migration failure, or missing `ENCRYPTION_KEY`.
 - **502 from nginx** - the app container is not listening on `127.0.0.1:3100` (check `docker compose ps`, health and `ss -ltnp | grep 3100`), or nginx was configured for a different upstream.
-- **Deploy stops at Configure SSH / Copy compose files** - add the missing secret (Section 4); make sure `/opt/beewishes` and its `.env` are owned by `deploy`.
+- **Deploy stops at Configure SSH / Copy compose files** - the step's error annotation names the cause: an unusable `VPS_SSH_KEY` (re-paste the unencrypted private key), a `VPS_HOST`/port mismatch with `deploy/known_hosts`, or an SSH probe failure (public key missing from `/home/deploy/.ssh/authorized_keys`). Make sure `/opt/beewishes` and its `.env` are owned by `deploy`.
+- **Deploy fails at "Pull, migrate and restart services" with "uploaded DATABASE_URL cannot connect"** - the `DATABASE_URL` secret is not reachable from inside a container (use `host.docker.internal`, not `127.0.0.1`). `.env` and the running app were left untouched; fix the secret and re-run.
 - **TLS certificate fails** - DNS must point at the VPS and port 80 must reach nginx's `/.well-known/acme-challenge/` webroot; temporarily disable Cloudflare "Always Use HTTPS" for the HTTP-01 challenge. Check `sudo certbot certificates` and `sudo nginx -t`.
 - **GHCR pull denied** - the `publish` job did not push (check job logs/permissions) or the package visibility/token is wrong. The workflow logs in with `packages: read` for the job and logs out after deploying.
-- **SSH host key verification failed** - regenerate `VPS_KNOWN_HOSTS` from the real VPS and update the secret; do not disable verification.
+- **SSH host key verification failed** - the VPS host key changed or `VPS_HOST` is not in `deploy/known_hosts`; rescan, verify fingerprints out-of-band and update `deploy/known_hosts`; never disable verification.
 - **Rate limiting** is per app process in memory. The Compose setup runs one app replica; if you scale out, move rate limiting to a shared store (e.g. Redis) first.

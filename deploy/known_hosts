@@ -1,0 +1,10 @@
+# Pinned SSH host keys for the BeeWishes VPS (64.120.94.98:22), scanned with OpenSSH 10.3 ssh-keyscan -H.
+# Host public keys are not secrets; pinning them here keeps deploy host-key checking strict without a GitHub secret.
+# Fingerprints (verify out-of-band before changing):
+#   ED25519 SHA256:HANjL6SUtZvrau0J+YollSgC0fBYvwl4SD4CZbsmuuQ
+#   ECDSA   SHA256:GI9AIt5yS7cwLKWs9z0YnNBN82snuhfBnIDQs0tm92U
+#   RSA     SHA256:NiZyLX9rTHviMeenTyJmc0z49Gpn6hskEUcGaC7cmFc
+# If the VPS is rebuilt and its host keys change, rescan and update this file.
+|1|6zBMRBe6Z5DTbAbSlktiuUCYbGE=|cWqVS3bgFcKJL7FvfJ/sXpI+TbI= ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCkxjYaqeWVMTj1/kT+0+jF8+G+mXXuVSn2lBZJljIdz0ZY+fF0BwzrmFjJvRnxUAAZKviiWEE7Yz2ZDoLlxs7stOse+AZVRlBI5Zl9tXoWhnDAAPSd3lcqftQUskgIV77qY22ezkDPF1rFjgoJMgE+zeShePScTJyXwn52M/9LCR/B9CosDR6Iz0NtUfJSrG5fJrT4QhQ0jFVL6ZhybBASBz5mJZawm8fnrYaQH1b7y75qGuH2l0T45Y/Q0fp9LtDk4HHveW7HDDwT0vziJsphHv4Q/aHSyOh6iHQMAAH5LKiWUVSwr9LjvL9iBjprMojvc4KHuTIE+KGHizQM3DipdhpEQeC9QYGnnO/4jkZaLRnmGdkOFHkjp22f0T0CB3YtgKI16bC29+qmx6ZsC0Kl9ZJERQYaFJeIKjv0t0NBwK/CGMPMjU9v1ke6ihaEQzwxPXycA7SC7G0GO5wWf6ftO8wRxb4gI417uFxqHjROZmoIP3yF20z3r+Iubu4v6EU=
+|1|iZU7Cp1yfdeh9sGU6cEaRYV8eSk=|ld1teCO6cLqb46XzEOi7aojHfR0= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJakOqSqtUAPnalwydWFbjb6qmxx4oc1jIIKzJiNDFpI69wySRN/kUbU5YBX0HFKVYdZKhbfBa0Bd6gLCSdaI0w=
+|1|Nj/IlrT3FaEoLY2IkKGHPIPx4io=|UtxJITb0T7N44WzZWuEyoRGAl4M= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO5h3TCqSg+VlFvesJ0lsLBwTv3i1mQdgmf6bjmzhsa7

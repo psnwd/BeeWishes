@@ -5,10 +5,12 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { LightAnim, Lights, SceneLight, TreeColor, TreeType } from '../types';
 import { colorHex } from '../lib/catalog';
+import { TREE_MODEL_URL } from '../lib/cdnAssets';
 import { useSceneStore } from '../store/scene';
 import { softDotTexture, softHaloTexture } from './textures';
 
-const TREE_URL = '/models/christmas-tree.glb';
+// Served from UploadThing's CDN (src/lib/cdnAssets.json); local /models copy is the fallback.
+const TREE_URL = TREE_MODEL_URL;
 
 export interface TreeProfile {
   sx: number;

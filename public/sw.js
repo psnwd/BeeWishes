@@ -1,7 +1,15 @@
 /* BeeWishes offline shell: caches pages, assets, the tree model and read-only tree data
    so opened letters stay readable on Christmas morning with a weak connection. */
-const VERSION = 'beewishes-v2';
+const VERSION = 'beewishes-v3';
 const SHELL = `${VERSION}-shell`;
+
+/** UploadThing CDN hosts that serve the heavy static binaries (tree GLB, dotLottie WASM). */
+function isCdnAsset(url) {
+  return (
+    url.protocol === 'https:' &&
+    (url.hostname === 'utfs.io' || url.hostname === 'ufs.sh' || url.hostname.endsWith('.ufs.sh'))
+  );
+}
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -21,7 +29,33 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  // Heavy binaries on UploadThing's CDN (tree model, dotLottie WASM): cache
+  // first so they survive offline and are not re-fetched on every visit.
+  // Ranged and media-element requests (music) are left to the browser.
+  if (url.origin !== self.location.origin) {
+    if (isCdnAsset(url) && req.destination !== 'audio' && !req.headers.has('range')) {
+      event.respondWith(
+        (async () => {
+          const cache = await caches.open(SHELL);
+          const hit = await cache.match(req);
+          const network = fetch(req)
+            .then((res) => {
+              if (res.ok && res.status === 200) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(() => null);
+          if (hit) {
+            event.waitUntil(network);
+            return hit;
+          }
+          const res = await network;
+          return res || Response.error();
+        })(),
+      );
+    }
+    return;
+  }
 
   if (url.pathname.startsWith('/api/')) return;
 
@@ -45,7 +79,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets, fonts and models: cache first, refresh in the background.
+  // Local static assets, fonts and fallback copies: cache first, refresh in the background.
   if (
     url.pathname.startsWith('/assets/') ||
     url.pathname.startsWith('/models/') ||

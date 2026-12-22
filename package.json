@@ -14,6 +14,7 @@
     "start": "node scripts/start-standalone.mjs",
     "typecheck": "tsc --noEmit",
     "lottie:build": "node scripts/build-loader-lottie.mjs",
+    "assets:upload": "node scripts/upload-static.mjs",
     "music:upload": "node scripts/upload-music.mjs"
   },
   "dependencies": {

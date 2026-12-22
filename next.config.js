@@ -8,13 +8,16 @@ import "./src/env.js";
 // production must never include 'unsafe-eval'.
 const isDev = process.env.NODE_ENV === "development";
 
+// Cloudflare Web Analytics is auto-injected by the edge proxy when the site is
+// served through Cloudflare, so the beacon script and its reporting endpoint
+// have to be allow-listed alongside Turnstile.
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} 'wasm-unsafe-eval' https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} 'wasm-unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://storage.ko-fi.com",
   "font-src 'self'",
-  "connect-src 'self' blob: data: https://challenges.cloudflare.com",
+  "connect-src 'self' blob: data: https://challenges.cloudflare.com https://cloudflareinsights.com https://utfs.io https://*.ufs.sh",
   "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -56,6 +59,8 @@ const config = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
+  // Hide the dev-tools badge so it never sits on top of the wordmark on phones.
+  devIndicators: false,
   serverExternalPackages: ["@resvg/resvg-js", "postgres"],
   async headers() {
     return [
@@ -75,9 +80,17 @@ const config = {
         headers: [{ key: "Link", value: LINK_HEADER }],
       })),
       {
-        // Loader animation archive + dotLottie WASM, both served same-origin
-        // (the CSP allows 'wasm-unsafe-eval' but no third-party scripts).
+        // Local fallback copies of the loader archive/WASM and the tree model.
+        // In production the WASM + GLB are served from UploadThing's CDN (see
+        // src/lib/cdnAssets.json); these long-lived headers still apply if an
+        // asset is requested from the origin directly.
         source: "/lottie/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/models/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
         ],
