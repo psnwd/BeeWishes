@@ -28,10 +28,9 @@ export const TREE_PROFILES: Record<TreeType, TreeProfile> = {
   clasico: { sx: 2.15, sy: 2.15, sz: 2.15, y: -0.42, top: 4.87, frameW: 5.7, frameH: 6.7, centerY: 2.65 },
   grande: { sx: 2.42, sy: 2.72, sz: 2.42, y: -0.576, top: 6.137, frameW: 5.9, frameH: 7.9, centerY: 3.25 },
   esbelto: { sx: 1.62, sy: 2.38, sz: 1.62, y: -0.459, top: 5.414, frameW: 5.3, frameH: 6.75, centerY: 2.85 },
-  // Fat: same floor line as Classic, a little shorter and ~45% wider, so the
-  // silhouette reads as a full, round fir. frameW widens so the camera backs
-  // up enough to keep the broad branches and the gifts around its base in view.
-  gordo: { sx: 3.1, sy: 2.05, sz: 3.1, y: -0.385, top: 4.674, frameW: 6.7, frameH: 6.75, centerY: 2.58 },
+  // Fat: same floor line as Classic, a little shorter and noticeably fuller, so
+  // the silhouette reads as a plush, round fir rather than a stretched cone.
+  gordo: { sx: 2.78, sy: 2.12, sz: 2.78, y: -0.435, top: 4.781, frameW: 6.2, frameH: 6.75, centerY: 2.58 },
 };
 
 export function getTreeProfile(treeType: TreeType | string | undefined | null): TreeProfile {
@@ -131,8 +130,16 @@ function foliageTint(id: TreeColor): THREE.Color {
   return c;
 }
 
+type NeedleTransform = {
+  position: [number, number, number];
+  quaternion: [number, number, number, number];
+  scale: [number, number, number];
+};
+
 interface TreeMaterials {
   needles: THREE.MeshStandardMaterial | null;
+  needleGeo: THREE.BufferGeometry | null;
+  needleTransform: NeedleTransform | null;
   bulbs: THREE.MeshStandardMaterial | null;
   baubles: { mat: THREE.MeshStandardMaterial; base: { color: THREE.Color; roughness: number; metalness: number } }[];
   bulbMesh: THREE.Mesh | null;
@@ -151,6 +158,24 @@ interface TreeMaterials {
   /** Normalised angle around the tree (0..1) per bulb vertex, matching its center. */
   bulbVertexChase: Float32Array | null;
 }
+
+/**
+ * The GLTF loader caches one shared scene per URL, while each TreeModel swaps
+ * the bulb mesh's material for its own animated material. Remember the source
+ * bulb mesh/material and bulb clustering for that scene so the next page mount
+ * can still find the lamps and show their glow.
+ */
+type BulbSource = {
+  mesh: THREE.Mesh;
+  material: THREE.Material;
+  centers: Float32Array;
+  centerHues: Float32Array;
+  vertexHues: Float32Array;
+  centerChase: Float32Array;
+  vertexChase: Float32Array;
+};
+
+const bulbSources = new WeakMap<THREE.Object3D, BulbSource>();
 
 /** Normalised angle around the tree's vertical axis (0..1). */
 function anglePhase(x: number, z: number): number {
@@ -456,6 +481,8 @@ function applyLights(m: TreeMaterials, lights: Lights) {
 function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
   const result: TreeMaterials = {
     needles: null,
+    needleGeo: null,
+    needleTransform: null,
     bulbs: null,
     baubles: [],
     bulbMesh: null,
@@ -470,6 +497,16 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
     bulbVertexChase: null,
   };
   const seen = new Set<THREE.Material>();
+  const cachedBulbs = bulbSources.get(gltf.scene);
+  if (cachedBulbs) {
+    result.bulbMesh = cachedBulbs.mesh;
+    result.bulbs = cachedBulbs.material as THREE.MeshStandardMaterial;
+    result.bulbCenters = cachedBulbs.centers;
+    result.bulbCenterHues = cachedBulbs.centerHues;
+    result.bulbVertexHues = cachedBulbs.vertexHues;
+    result.bulbCenterChase = cachedBulbs.centerChase;
+    result.bulbVertexChase = cachedBulbs.vertexChase;
+  }
 
   gltf.scene.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
@@ -481,15 +518,15 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
       const mat = raw as THREE.MeshStandardMaterial;
       const name = mat.name || '';
       if (name.startsWith('tree_needles')) {
-        // Crisp foliage without extra geometry: MSAA alpha-to-coverage edges,
-        // anisotropic filtering so needle sprites stay sharp at grazing angles.
-        // Crisp cutout (sharpened alpha + alpha bleed into RGB) keeps thin needle
-        // layers intact through mip levels with no ghost specks or dark fringes.
-        mat.alphaTest = 0.34;
+        // Soft, lush foliage: alpha-to-coverage feathering with a slightly lower
+        // cutout threshold keeps the boughs full without harsh pixelated edges.
+        mat.alphaTest = 0.42;
         mat.alphaToCoverage = true;
-        mat.roughness = 0.84;
+        mat.transparent = false;
+        mat.depthWrite = true;
+        mat.roughness = 0.78;
         mat.metalness = 0;
-        mat.envMapIntensity = 0.3;
+        mat.envMapIntensity = 0.4;
         mat.side = THREE.DoubleSide;
         for (const tex of [mat.map, mat.normalMap]) {
           if (tex) {
@@ -497,7 +534,7 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
             tex.needsUpdate = true;
           }
         }
-        if (mat.normalScale) mat.normalScale.set(1.0, 1.0);
+        if (mat.normalScale) mat.normalScale.set(1.15, 1.15);
         result.needles = mat;
       } else if (name === 'bulb') {
         mat.color.set('#ffc27a');
@@ -543,6 +580,31 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
     }
   });
 
+  // Locate the needle mesh and its transform relative to the model root so the
+  // renderer can add rotated inner layers of foliage that fill thin spots.
+  if (result.needles) {
+    gltf.scene.updateMatrixWorld(true);
+    const inverse = new THREE.Matrix4().copy(gltf.scene.matrixWorld).invert();
+    gltf.scene.traverse((obj) => {
+      if (result.needleGeo) return;
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      if (!mats.includes(result.needles!)) return;
+      const local = new THREE.Matrix4().multiplyMatrices(inverse, mesh.matrixWorld);
+      const position = new THREE.Vector3();
+      const quaternion = new THREE.Quaternion();
+      const scale = new THREE.Vector3();
+      local.decompose(position, quaternion, scale);
+      result.needleGeo = mesh.geometry;
+      result.needleTransform = {
+        position: position.toArray() as [number, number, number],
+        quaternion: quaternion.toArray() as [number, number, number, number],
+        scale: scale.toArray() as [number, number, number],
+      };
+    });
+  }
+
   result.baubleGroup = gltf.scene.getObjectByName('baubles_lod1') ?? gltf.scene.getObjectByName('baubles') ?? null;
   result.lightsGroup = gltf.scene.getObjectByName('lights_lod1') ?? gltf.scene.getObjectByName('lights') ?? null;
   if (result.baubleGroup) {
@@ -555,16 +617,36 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
       (o as THREE.Mesh).castShadow = false;
     });
   }
-  // Make sure the bulb mesh is discovered even if material was shared.
+  // Make sure the bulb mesh is discovered even if material was shared or a
+  // previous page mount replaced the cached GLTF's material.
   if (!result.bulbMesh) {
     gltf.scene.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (mesh.isMesh && (mesh.material as THREE.Material)?.name === 'bulb') result.bulbMesh = mesh;
     });
   }
+  if (!result.bulbMesh && result.lightsGroup) {
+    // The bulb primitive has thousands of vertices; the wire is much smaller.
+    // The largest mesh under the lights group is the lamp geometry.
+    let best: THREE.Mesh | null = null;
+    let bestCount = 0;
+    result.lightsGroup.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const count = mesh.geometry?.getAttribute('position')?.count ?? 0;
+      if (count > bestCount) {
+        best = mesh;
+        bestCount = count;
+      }
+    });
+    if (best && bestCount > 1000) {
+      result.bulbMesh = best;
+      if (!result.bulbs) result.bulbs = (best as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    }
+  }
   // Cluster the merged bulb mesh into actual bulbs: one stable hue per bulb,
   // and one halo point per bulb center instead of one per geometry vertex.
-  if (result.bulbMesh) {
+  if (result.bulbMesh && !result.bulbCenters) {
     gltf.scene.updateMatrixWorld(true);
     const bulbs = collectBulbs(result.bulbMesh, result.bulbMesh.matrixWorld);
     if (bulbs) {
@@ -574,6 +656,26 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
       result.bulbCenterChase = bulbs.centerChase;
       result.bulbVertexChase = bulbs.vertexChase;
     }
+  }
+  if (
+    !cachedBulbs &&
+    result.bulbMesh &&
+    result.bulbs &&
+    result.bulbCenters &&
+    result.bulbCenterHues &&
+    result.bulbVertexHues &&
+    result.bulbCenterChase &&
+    result.bulbVertexChase
+  ) {
+    bulbSources.set(gltf.scene, {
+      mesh: result.bulbMesh,
+      material: result.bulbs,
+      centers: result.bulbCenters,
+      centerHues: result.bulbCenterHues,
+      vertexHues: result.bulbVertexHues,
+      centerChase: result.bulbCenterChase,
+      vertexChase: result.bulbVertexChase,
+    });
   }
   return result;
 }
@@ -605,6 +707,18 @@ function TreeModel({
   const gl = useThree((s) => s.gl);
   const materials = useMemo(() => collectMaterials(gltf, Math.min(8, gl.capabilities.getMaxAnisotropy() || 4)), [gltf, gl]);
   const targetTint = useMemo(() => foliageTint(color), [color]);
+
+  // Extra inner layers of the same needle mesh, rotated and tucked slightly
+  // inside the outer crown. They cost almost nothing (the foliage mesh is only
+  // ~2.7k triangles) and hide see-through gaps, so the fir reads full and plush.
+  const needleLayers = useMemo(
+    () => [
+      { rotY: 1.72, sx: 0.93, sy: 0.992 },
+      { rotY: 3.42, sx: 0.86, sy: 0.975 },
+      ...(lowPower ? [] : [{ rotY: 5.05, sx: 0.8, sy: 0.955 }]),
+    ],
+    [lowPower],
+  );
 
   // A distributed set of real lights sitting on actual bulbs so the string
   // genuinely illuminates needles, ornaments, gifts and table around it.
@@ -666,6 +780,16 @@ function TreeModel({
   useLayoutEffect(() => {
     applyLights(materials, lights);
   }, [materials, lights]);
+
+  // The GLTF scene is cached across page switches; restore its original bulb
+  // material in a layout cleanup (before the next page's layout effects) so
+  // the next TreeModel starts from a clean source.
+  useLayoutEffect(
+    () => () => {
+      if (materials.bulbMesh && materials.bulbs) materials.bulbMesh.material = materials.bulbs;
+    },
+    [materials],
+  );
 
   useLayoutEffect(() => {
     if (materials.needles) materials.needles.color.copy(targetTint);
@@ -817,6 +941,23 @@ function TreeModel({
   return (
     <group ref={rootRef} position={[0, profile.y, 0]} scale={[profile.sx, profile.sy, profile.sz]}>
       <primitive object={gltf.scene} />
+      {materials.needleGeo &&
+        materials.needles &&
+        materials.needleTransform &&
+        needleLayers.map((layer, i) => (
+          <group key={`needle-layer-${i}`} rotation={[0, layer.rotY, 0]} scale={[layer.sx, layer.sy, layer.sx]}>
+            <mesh
+              geometry={materials.needleGeo!}
+              material={materials.needles!}
+              position={materials.needleTransform!.position}
+              quaternion={materials.needleTransform!.quaternion}
+              scale={materials.needleTransform!.scale}
+              castShadow={false}
+              receiveShadow={false}
+              frustumCulled={false}
+            />
+          </group>
+        ))}
       {lights !== 'ninguna' &&
         bulbAnchors.map((a, i) => (
           <pointLight
