@@ -50,19 +50,27 @@ function giftAad(treeId: string, giftId: string, field: string): string {
   return `gift:${treeId}:${giftId}:${field}`;
 }
 
-function mapTreeRow(row: TreeRow): TreeRecord {
-  return {
-    id: row.id,
-    ownerName: decryptText(row.ownerNameEnc, treeAad(row.id)) ?? "",
-    ownerKeyHash: row.ownerKeyHash,
-    createdAt: iso(row.createdAt),
-    updatedAt: iso(row.updatedAt),
-    unlockAt: iso(row.unlockAt),
-    lang: row.lang,
-    occasion: row.occasion || "navidad",
-    look: row.look || {},
-    music: Array.isArray(row.music) ? row.music.filter((id) => typeof id === "string") : [],
-  };
+function mapTreeRow(row: TreeRow): TreeRecord | null {
+  try {
+    // A row encrypted with a different/rotated key cannot be rendered; treat
+    // it as missing instead of failing the whole page with a 500.
+    const ownerName = decryptText(row.ownerNameEnc, treeAad(row.id));
+    if (ownerName === null) return null;
+    return {
+      id: row.id,
+      ownerName,
+      ownerKeyHash: row.ownerKeyHash,
+      createdAt: iso(row.createdAt),
+      updatedAt: iso(row.updatedAt),
+      unlockAt: iso(row.unlockAt),
+      lang: row.lang,
+      occasion: row.occasion || "navidad",
+      look: row.look || {},
+      music: Array.isArray(row.music) ? row.music.filter((id) => typeof id === "string") : [],
+    };
+  } catch {
+    return null;
+  }
 }
 
 function mapMusicRow(row: MusicTrackRow): MusicTrackRecord {
@@ -145,9 +153,15 @@ export async function getTreeSummary(id: string): Promise<{ n: number; name: str
     .limit(1);
   const row = rows[0];
   if (!row) return null;
+  let name: string;
+  try {
+    name = decryptText(row.ownerNameEnc, treeAad(row.id)) ?? "";
+  } catch {
+    return null;
+  }
   return {
     n: Number(row.giftCount ?? 0),
-    name: decryptText(row.ownerNameEnc, treeAad(row.id)) ?? "",
+    name,
     at: iso(row.createdAt),
   };
 }
@@ -504,16 +518,23 @@ export async function getMusicTracksByIds(ids: string[]): Promise<MusicTrackReco
 }
 
 export async function getSitemapTrees(limit = 49000): Promise<{ id: string; lastmod: string }[]> {
-  const result = await db.execute<{ id: string; lastmod: Date | string }>(sql`
-    SELECT t.id, GREATEST(t.updated_at, COALESCE(MAX(g.created_at), t.updated_at)) AS lastmod
+  const result = await db.execute<{ id: string; owner_name_enc: Buffer | Uint8Array | null; lastmod: Date | string }>(sql`
+    SELECT t.id, t.owner_name_enc, GREATEST(t.updated_at, COALESCE(MAX(g.created_at), t.updated_at)) AS lastmod
     FROM trees t
     LEFT JOIN gifts g ON g.tree_id = t.id
     GROUP BY t.id
     ORDER BY t.created_at DESC
     LIMIT ${limit}
   `);
-  return Array.from(result as unknown as Array<{ id: string; lastmod: Date | string }>).map((row) => ({
-    id: row.id,
-    lastmod: iso(row.lastmod),
-  }));
+  const out: { id: string; lastmod: string }[] = [];
+  for (const row of Array.from(result as unknown as Array<{ id: string; owner_name_enc: Buffer | Uint8Array | null; lastmod: Date | string }>)) {
+    // Only list trees that can actually render (valid owner-name ciphertext).
+    try {
+      if (decryptText(row.owner_name_enc, treeAad(row.id)) === null) continue;
+    } catch {
+      continue;
+    }
+    out.push({ id: row.id, lastmod: iso(row.lastmod) });
+  }
+  return out;
 }
