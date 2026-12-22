@@ -182,6 +182,22 @@ function anglePhase(x: number, z: number): number {
   return ((Math.atan2(x, z) / (Math.PI * 2) + 1) % 1 + 1) % 1;
 }
 
+/** Transform of `object` relative to `root`, ignoring any transform on `root`'s parents. */
+function matrixRelativeTo(object: THREE.Object3D, root: THREE.Object3D): THREE.Matrix4 {
+  const chain: THREE.Object3D[] = [];
+  let node: THREE.Object3D | null = object;
+  while (node && node !== root) {
+    chain.unshift(node);
+    node = node.parent;
+  }
+  const out = new THREE.Matrix4();
+  for (const item of chain) {
+    item.updateMatrix();
+    out.multiply(item.matrix);
+  }
+  return out;
+}
+
 /**
  * Radius in tree-model units for grouping the bulb mesh's vertices into bulbs.
  * The GLB stores all ~240 bulbs as one merged geometry (about 29 vertices each,
@@ -647,8 +663,10 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
   // Cluster the merged bulb mesh into actual bulbs: one stable hue per bulb,
   // and one halo point per bulb center instead of one per geometry vertex.
   if (result.bulbMesh && !result.bulbCenters) {
-    gltf.scene.updateMatrixWorld(true);
-    const bulbs = collectBulbs(result.bulbMesh, result.bulbMesh.matrixWorld);
+    // The cached GLTF scene can still be parented to the previous page's tree
+    // group while the next page renders. Measure the bulbs in the scene's own
+    // coordinate space so halo points always sit exactly on the tree.
+    const bulbs = collectBulbs(result.bulbMesh, matrixRelativeTo(result.bulbMesh, gltf.scene));
     if (bulbs) {
       result.bulbCenters = bulbs.centers;
       result.bulbCenterHues = bulbs.centerHues;
