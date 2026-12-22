@@ -25,6 +25,32 @@ const CSP = [
   "frame-ancestors 'self'",
 ].join("; ");
 
+// RFC 8288 / RFC 9727 agent discovery links. One comma-separated Link header
+// avoids relying on duplicate-header merging by proxies.
+const LINK_HEADER = [
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</openapi.json>; rel="service-desc"; type="application/openapi+json"',
+  '</how-it-works.md>; rel="service-doc"; type="text/markdown"',
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+].join(", ");
+
+const HOME_PATHS = [
+  "/",
+  "/es",
+  "/pt",
+  "/fr",
+  "/de",
+  "/it",
+  "/ja",
+  "/zh",
+  "/ko",
+  "/hi",
+  "/ru",
+  "/tr",
+  "/vi",
+  "/id",
+];
+
 /** @type {import("next").NextConfig} */
 const config = {
   output: "standalone",
@@ -44,6 +70,10 @@ const config = {
           { key: "Content-Security-Policy", value: CSP },
         ],
       },
+      ...HOME_PATHS.map((source) => ({
+        source,
+        headers: [{ key: "Link", value: LINK_HEADER }],
+      })),
       {
         // Loader animation archive + dotLottie WASM, both served same-origin
         // (the CSP allows 'wasm-unsafe-eval' but no third-party scripts).
