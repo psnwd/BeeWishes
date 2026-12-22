@@ -18,7 +18,6 @@ concurrency:
 env:
   NODE_VERSION: "24"
   NEXT_TELEMETRY_DISABLED: "1"
-  DATABASE_URL: postgresql://beewishes:beewishes_ci@127.0.0.1:5432/beewishes
 
 jobs:
   dependency-review:
@@ -40,6 +39,11 @@ jobs:
     name: Typecheck, migrate and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Disposable CI-only test database. Production uses the DATABASE_URL in the
+    # VPS .env file; this value never leaves the GitHub runner and is discarded
+    # when the job finishes.
+    env:
+      DATABASE_URL: postgresql://beewishes:beewishes_ci@127.0.0.1:5432/beewishes
     services:
       postgres:
         image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
@@ -171,10 +175,14 @@ jobs:
     env:
       IMAGE_NAME: ${{ needs.publish.outputs.name }}
       IMAGE_TAG: sha-${{ github.sha }}
-      VPS_HOST: ${{ vars.VPS_HOST }}
-      VPS_PORT: ${{ vars.VPS_PORT || '22' }}
-      VPS_USER: ${{ vars.VPS_USER || 'deploy' }}
-      VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH || '/opt/beewishes' }}
+      # VPS connection details live in secrets so they stay masked in logs and
+      # are hidden from repository readers. Repository/environment variables
+      # with the same names are accepted as a fallback. PORT/USER/DEPLOY_PATH
+      # are optional; an unset value falls back to the default below.
+      VPS_HOST: ${{ secrets.VPS_HOST || vars.VPS_HOST }}
+      VPS_PORT: ${{ secrets.VPS_PORT || vars.VPS_PORT || '22' }}
+      VPS_USER: ${{ secrets.VPS_USER || vars.VPS_USER || 'deploy' }}
+      VPS_DEPLOY_PATH: ${{ secrets.VPS_DEPLOY_PATH || vars.VPS_DEPLOY_PATH || '/opt/beewishes' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -187,7 +195,7 @@ jobs:
           VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
-          : "${VPS_HOST:?set repository variable VPS_HOST}"
+          : "${VPS_HOST:?set secret (or variable) VPS_HOST in the production environment or repository}"
           [[ "$VPS_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "Invalid VPS_HOST" >&2; exit 1; }
           [[ "$VPS_PORT" =~ ^[0-9]{1,5}$ ]] || { echo "Invalid VPS_PORT" >&2; exit 1; }
           [[ "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]] || { echo "Invalid VPS_USER" >&2; exit 1; }

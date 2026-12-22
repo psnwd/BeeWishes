@@ -52,7 +52,7 @@ Losing or changing `ENCRYPTION_KEY` makes existing encrypted data unreadable. Ba
 The deployment in this repository includes:
 
 - non-root app container with a read-only root filesystem, all Linux capabilities dropped and `no-new-privileges`;
-- PostgreSQL on an internal Docker network, never published to the host;
+- external PostgreSQL reached via `DATABASE_URL`; the Compose stack ships no database container or published database port;
 - Caddy-only public ingress with automatic HTTPS, HSTS, request-body limit and overwritten client-IP forwarding headers;
 - Turnstile required for tree creation and gift sending in the production Compose stack;
 - CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and no `X-Powered-By`;

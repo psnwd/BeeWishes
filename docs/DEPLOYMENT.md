@@ -1,25 +1,25 @@
 # Deployment
 
-BeeWishes ships as a single Next.js standalone container behind Caddy with PostgreSQL, orchestrated by Docker Compose and deployed from GitHub Actions to a VPS.
+BeeWishes ships as a single Next.js standalone container behind Caddy, orchestrated by Docker Compose and deployed from GitHub Actions to a VPS. PostgreSQL is an **external database** reached through `DATABASE_URL`; there is no database container in this stack.
 
 ```
 Internet :80/:443
-        │
-   ┌────▼────┐   edge network (public egress, no DB access)
-   │  Caddy  │   automatic HTTPS, body-size limit, forwarding headers
-   └────┬────┘
-        │ app:3000
-   ┌────▼──────────────────────────┐
-   │ app (Next.js standalone)      │   non-root, read-only rootfs,
-   │   └─ migrate (one-shot)       │   cap_drop ALL, persistent data volume
-   └────┬──────────────────────────┘
-        │ backend network (internal: true, no internet)
-   ┌────▼────┐
-   │  db     │   PostgreSQL 17, not published to the host
-   └─────────┘
+        |
+        v
+   +---------+   automatic HTTPS, body-size limit, client-IP forwarding
+   |  Caddy  |   (trusts Cloudflare edges or direct visitors)
+   +----+----+
+        | app:3000 on a private Docker network
+   +----v--------------------------+   non-root, read-only rootfs,
+   | app (Next.js standalone)      |   cap_drop ALL, healthcheck
+   |   +- migrate (one-shot)       |   persistent /app/data volume
+   +---------------+---------------+
+                   | DATABASE_URL (outbound TLS)
+                   v
+        external / managed PostgreSQL
 ```
 
-- `compose.yaml` defines `migrate`, `app`, `db` and `caddy`. Only Caddy publishes ports.
+- `compose.yaml` defines `migrate`, `app` and `caddy`. Only Caddy publishes ports; there is no database container, database port or database volume.
 - `Dockerfile` builds a digest-pinned, multi-stage image. The runner contains only the standalone server, static assets, Drizzle migrations and the migration script. It runs as UID/GID 1001 (`nextjs`).
 - `.dockerignore` and the Dockerfile's own cleanup steps keep `.env*`, `data/`, `.music/` and other local state out of the image.
 - CI builds `ghcr.io/<owner>/<repo>:sha-<commit>` on pushes to `main`, then the deploy job SSHes to the VPS with a pinned host key and an ephemeral GHCR token.
@@ -44,7 +44,7 @@ ssh-keyscan -H -p 22 YOUR_VPS_HOST > known_hosts.txt
 ssh-keygen -lf known_hosts.txt
 ```
 
-Firewall only the public ports. The app (3000) and PostgreSQL (5432) must never be published:
+Firewall only the public ports. The app (3000) must never be published; the external database is reached only by outbound connections from the app and migration containers:
 
 ```bash
 sudo ufw default deny incoming
@@ -75,13 +75,15 @@ Fill in:
 | `SITE_URL` | Public origin, e.g. `https://beewishes.app` (no trailing slash). |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile keys. Both are required by Compose. |
 | `TURNSTILE_HOSTNAMES` | Comma-separated hostnames returned by siteverify. Production values only — never `localhost` or `127.0.0.1`. |
-| `POSTGRES_PASSWORD` | URL-safe secret, e.g. `openssl rand -hex 24`. |
+| `DATABASE_URL` | PostgreSQL connection URL from your existing/managed database. It must be reachable from the VPS; prefer TLS (`sslmode=require` or stronger). URL-encode special characters in the password, and wrap the value in single quotes if it contains `$`. |
 | `ENCRYPTION_KEY` | 64 hex characters, e.g. `openssl rand -hex 32`. Back it up outside the VPS. |
 
 Important:
 
 - **Never rotate or lose `ENCRYPTION_KEY`.** It wraps all encrypted owner names, gift messages, thank-you notes and access-code hashes. Restoring only the database without this key leaves the data unreadable.
-- Generate `POSTGRES_PASSWORD` as hex so it is safe inside the composed `DATABASE_URL`.
+- The production database is external: point `DATABASE_URL` at it before the first deploy. The `migrate` container applies the schema before the app starts.
+- If PostgreSQL runs on the VPS host itself, use `host.docker.internal` as the hostname in `DATABASE_URL` (mapped to the host gateway in `compose.yaml`); otherwise use the provider's normal hostname and TLS settings.
+- If an earlier deployment of this repo used the bundled `db` container, its data remains in the `beewishes_db_data` Docker volume after you switch. Export it from the old container (`pg_dump`) and import it into the external database before removing that volume, or keep the old volume for rollback.
 - The `.env` file is gitignored and is only read on the VPS. It is never passed as a Docker build argument.
 - If you are migrating an existing database that used the file fallback, reuse the 64 hex characters from `data/encryption.key` as `ENCRYPTION_KEY` so old rows still decrypt.
 
@@ -102,7 +104,7 @@ Important:
      ```
      Set Cloudflare SSL/TLS encryption mode to **Full (strict)**. Caddy picks up the extra `tls` directive through `deploy/origin-ca/*.caddy`; the deploy workflow never overwrites that directory, and `certs/` plus `deploy/origin-ca/` are gitignored and excluded from Docker builds. Caddy runs as root inside its container so it can read the root-owned `600` key files.
   2. **Let Caddy obtain a public certificate.** Point the proxied DNS records at the VPS while **Always Use HTTPS is off**, so the HTTP-01 challenge reaches Caddy through Cloudflare on port 80. Once Caddy has issued its certificate (watch `docker compose --env-file .env -f compose.yaml logs caddy`), turn Always Use HTTPS back on. If validation fails, use Origin CA instead.
-- **DNS:** point only the names you serve (apex, optionally `www`) at the VPS and remove the old Porkbun parking records and unnecessary wildcard `*` record. Keep Postgres and the app unpublished.
+- **DNS:** point only the names you serve (apex, optionally `www`) at the VPS and remove the old Porkbun parking records and unnecessary wildcard `*` record. Keep the app unpublished (there is no local database container to expose).
 - **Origin firewall:** while proxying, restrict ports 80/443 to Cloudflare's published IP ranges if your firewall setup allows it; otherwise Caddy's trusted-proxy check still prevents IP spoofing. Restrict SSH to your admin addresses where possible.
 - **Edge settings:** Full (strict), Minimum TLS 1.2 (1.3 if no legacy clients), TLS 1.3 on, Automatic HTTPS Rewrites on, Always Use HTTPS + HSTS once origin TLS works, 0-RTT off. Disable Rocket Loader, Auto Minify and Email Address Obfuscation (they can break Next.js hydration). If Bot Fight Mode is enabled, exclude `/api/*` or test that browser API calls are not challenged. Turnstile widget hostnames should be only `beewishes.app` and optionally `www.beewishes.app` — never localhost.
 
@@ -114,15 +116,17 @@ Settings → **Secrets and variables → Actions**:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| Variable | `VPS_HOST` | VPS hostname or IP address |
-| Variable | `VPS_PORT` | SSH port (defaults to `22`) |
-| Variable | `VPS_USER` | `deploy` (defaults to `deploy`) |
-| Variable | `VPS_DEPLOY_PATH` | `/opt/beewishes` (defaults to `/opt/beewishes`) |
-| Variable | `APP_DOMAIN` | Public hostname, used for the environment URL |
+| Secret | `VPS_HOST` | VPS hostname or IP address (required; a repository/environment variable with the same name also works) |
+| Secret | `VPS_PORT` | SSH port (optional, defaults to `22` when unset) |
+| Secret | `VPS_USER` | SSH user (optional, defaults to `deploy` when unset) |
+| Secret | `VPS_DEPLOY_PATH` | Deployment directory (optional, defaults to `/opt/beewishes` when unset) |
 | Secret | `VPS_SSH_KEY` | Full private key generated above (`beewishes_deploy`) |
 | Secret | `VPS_KNOWN_HOSTS` | Contents of the verified `known_hosts.txt` |
+| Variable | `APP_DOMAIN` | Public hostname, used for the environment URL (not sensitive) |
 
-Store the secrets on the `production` environment (or repository-wide if you prefer). The workflow uses `StrictHostKeyChecking=yes` with this file — it never disables host-key verification.
+Store all VPS secrets on the `production` environment (recommended, so only the deploy job can read them) or repository-wide if you prefer. `VPS_PORT`, `VPS_USER` and `VPS_DEPLOY_PATH` are optional - leave them unset to use the defaults shown above. The workflow also accepts repository/environment **variables** with the same names as a fallback. The workflow uses `StrictHostKeyChecking=yes` with the verified known-hosts file - it never disables host-key verification.
+
+If the deploy job stops at **Configure SSH**, the step log names the missing setting. Add it under Settings → Environments → `production` → Environment secrets (or Settings → Secrets and variables → Actions) and re-run the workflow. Application secrets (`DATABASE_URL`, `ENCRYPTION_KEY`, Turnstile keys) do **not** belong in GitHub — they live only in `/opt/beewishes/.env` on the VPS.
 
 The first successful image job creates the `beewishes` package in GHCR and links it to the repository. During deployment the workflow logs in to GHCR on the VPS with the job's short-lived `GITHUB_TOKEN` (scoped to `packages: read`) and logs out afterwards. If you want to pull the image manually from the VPS, either make the package public (it contains no secrets) or log in with a read-only token that has `read:packages`.
 
@@ -185,36 +189,37 @@ docker compose --env-file .env -f compose.yaml up -d
 
 ### Backups
 
-Back up PostgreSQL, the app data volume and your `ENCRYPTION_KEY` (kept separately, e.g. in a password manager) on a schedule:
+Back up three things: the external PostgreSQL database, the app data volume (`app_data`) and `ENCRYPTION_KEY` (kept separately, e.g. in a password manager).
 
-```bash
-cd /opt/beewishes
-mkdir -p ~/beewishes-backups
-docker compose --env-file .env -f compose.yaml exec -T db \
-  pg_dump -U beewishes -d beewishes -Fc > ~/beewishes-backups/db-$(date -u +%Y%m%dT%H%M%SZ).dump
-docker run --rm -v beewishes_app_data:/data -v ~/beewishes-backups:/backup alpine \
-  tar czf /backup/app-data-$(date -u +%Y%m%dT%H%M%SZ).tgz -C /data .
-```
+- **Database:** use your provider's automated backups/snapshots, or run `pg_dump` against the production `DATABASE_URL` from a machine with PostgreSQL 17 client tools:
 
-Copy backups off the VPS. To restore, start only `db`, load the dump with `pg_restore --clean --if-exists`, then start the full stack (migrations run automatically). `ENCRYPTION_KEY` must be the same key that was used when the dump was created.
+  ```bash
+  pg_dump "$PRODUCTION_DATABASE_URL" -Fc -f ~/beewishes-backups/db-$(date -u +%Y%m%dT%H%M%SZ).dump
+  ```
+
+  Restore with `pg_restore --clean --if-exists -d "$PRODUCTION_DATABASE_URL" <dump>`; migrations are already tracked in the database, and `migrate` runs automatically on the next deploy.
+
+- **App data volume:** only needed for local fallback/state; back it up from the VPS:
+
+  ```bash
+  cd /opt/beewishes
+  mkdir -p ~/beewishes-backups
+  docker run --rm -v beewishes_app_data:/data -v ~/beewishes-backups:/backup alpine \
+    tar czf /backup/app-data-$(date -u +%Y%m%dT%H%M%SZ).tgz -C /data .
+  ```
+
+Copy backups off the VPS and test a restore before you need it. `ENCRYPTION_KEY` must be the same key that was used when the dump was created.
 
 ### Uploading music
 
-`UPLOADTHING_TOKEN` is only needed by the `pnpm music:upload` CLI, not by the running app, so it is intentionally not passed into the app container. Run it from a trusted development machine against the production database. Port 5432 is not published, so tunnel through the VPS to the `db` container's internal address:
+`UPLOADTHING_TOKEN` is only needed by the `pnpm music:upload` CLI, not by the running app, so it is intentionally not passed into the app container. Run it from a trusted development machine against the external production database:
 
 ```bash
-# On the VPS (or via ssh): print the db container's internal IP.
-DB_IP=$(docker compose --env-file .env -f compose.yaml ps -q db | xargs docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
-
-# On your machine: forward localhost:5433 to that address through SSH.
-ssh -N -L 5433:"$DB_IP":5432 deploy@YOUR_VPS_HOST
-
-# In another terminal, from the repo:
-DATABASE_URL='postgresql://beewishes:<POSTGRES_PASSWORD>@127.0.0.1:5433/beewishes' \
+DATABASE_URL='postgresql://user:password@db-host:5432/beewishes?sslmode=require' \
 UPLOADTHING_TOKEN='...' pnpm music:upload -- --dry-run
 ```
 
-Remove `--dry-run` once the preview looks right, and close the SSH tunnel when finished. The upload writes only to PostgreSQL and UploadThing; it does not need files on the VPS.
+Remove `--dry-run` once the preview looks right. The upload writes only to PostgreSQL and UploadThing; it does not need files on the VPS.
 
 ## 7. Public-repository security checklist
 
@@ -232,7 +237,8 @@ The repository is public, so also enable these in GitHub (Settings → Code secu
 ## 8. Troubleshooting
 
 - **`Set X in .env` / compose fails to start** — a required variable in `/opt/beewishes/.env` is missing or empty. The Compose error names the variable.
-- **App unhealthy** — check `docker compose --env-file .env -f compose.yaml logs app migrate`. Common causes: wrong `POSTGRES_PASSWORD` after the volume was initialized (Postgres ignores a later env change), migration failure, or missing `ENCRYPTION_KEY`.
+- **App unhealthy** - check `docker compose --env-file .env -f compose.yaml logs app migrate`. Common causes: `DATABASE_URL` unreachable from the container, wrong credentials or SSL mode, migration failure, or missing `ENCRYPTION_KEY`.
+- **Deploy stops at Configure SSH** - add the missing `VPS_HOST` / `VPS_SSH_KEY` / `VPS_KNOWN_HOSTS` secret (Section 3) and re-run the workflow. Application env vars are not read by GitHub Actions; they are read by Compose from `/opt/beewishes/.env` on the VPS.
 - **Caddy fails to get a certificate** — DNS does not point at the VPS, ports 80/443 are blocked, or another service is bound to 80/443. Check `docker compose --env-file .env -f compose.yaml logs caddy`.
 - **GHCR pull denied** — the `publish` job did not push (check job logs/permissions) or the package visibility/token is wrong. The workflow logs in with `packages: read` for the job and logs out after deploying.
 - **SSH host key verification failed** — regenerate `VPS_KNOWN_HOSTS` from the real VPS and update the secret; do not disable verification.

@@ -1,5 +1,8 @@
 # Production-style self-host stack for BeeWishes (pull-only for the app image).
 #
+# PostgreSQL is NOT part of this stack: point DATABASE_URL in .env at your
+# existing/managed database (make sure it is reachable from the VPS).
+#
 # Local Docker smoke test:
 #   docker build -t beewishes:local .
 #   docker compose --env-file .env.compose up -d
@@ -16,8 +19,6 @@ x-logging: &default-logging
     max-size: "10m"
     max-file: "3"
 
-x-database-url: &database-url "postgresql://${POSTGRES_USER:-beewishes}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-beewishes}"
-
 services:
   # One-shot migration runner. Uses an advisory lock so concurrent starts are
   # safe, and records applied files in beewishes_migrations.
@@ -27,11 +28,9 @@ services:
     restart: "no"
     environment:
       NODE_ENV: production
-      DATABASE_URL: *database-url
-    depends_on:
-      db:
-        condition: service_healthy
-    networks: [backend]
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     read_only: true
     tmpfs:
       - /tmp:size=32m,mode=1777
@@ -46,15 +45,13 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     depends_on:
-      db:
-        condition: service_healthy
       migrate:
         condition: service_completed_successfully
     environment:
       NODE_ENV: production
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
-      DATABASE_URL: *database-url
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
       SITE_URL: ${SITE_URL:?Set SITE_URL in .env}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?Set TURNSTILE_SITE_KEY in .env}
@@ -64,7 +61,8 @@ services:
       PG_POOL_MAX: ${PG_POOL_MAX:-10}
     volumes:
       - app_data:/app/data
-    networks: [edge, backend]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
@@ -74,29 +72,8 @@ services:
       - no-new-privileges:true
     logging: *default-logging
 
-  db:
-    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
-    restart: unless-stopped
-    stop_grace_period: 30s
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-beewishes}
-      POSTGRES_USER: ${POSTGRES_USER:-beewishes}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-    volumes:
-      - db_data:/var/lib/postgresql/data
-    networks: [backend]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 15s
-    security_opt:
-      - no-new-privileges:true
-    logging: *default-logging
-
-  # TLS-terminating edge. Only Caddy publishes ports; app and Postgres stay on
-  # private Docker networks. Caddy stores certificates in caddy_data.
+  # TLS-terminating edge. Only Caddy publishes ports; the app stays on a
+  # private Docker network and reaches the external database over TLS.
   caddy:
     image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
@@ -117,7 +94,6 @@ services:
       - ./certs:/etc/caddy/certs:ro
       - caddy_data:/data
       - caddy_config:/config
-    networks: [edge]
     read_only: true
     tmpfs:
       - /tmp:size=32m,mode=1777
@@ -134,13 +110,7 @@ services:
       start_period: 10s
     logging: *default-logging
 
-networks:
-  edge:
-  backend:
-    internal: true
-
 volumes:
-  db_data:
   app_data:
   caddy_data:
   caddy_config:
