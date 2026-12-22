@@ -6,7 +6,7 @@ import type { MusicTrack } from '../types';
 type Chime = 'tap' | 'success' | 'open' | 'error' | 'sparkle';
 
 export interface MusicState {
-  /** Tracks chosen for the current tree, in play order (max 3). */
+  /** Tracks chosen for the current tree, in play order. */
   playlist: MusicTrack[];
   index: number;
   current: MusicTrack | null;
@@ -15,6 +15,10 @@ export interface MusicState {
   setPlaylist: (tracks: MusicTrack[]) => void;
   /** Play / pause the playlist (turning sound on if needed). */
   toggle: () => void;
+  /** Temporarily pause the playlist (for in-page audio previews). */
+  pause: () => void;
+  /** Resume the playlist after pause() if sound is still on and audible. */
+  resume: () => void;
   next: () => void;
   prev: () => void;
 }
@@ -33,10 +37,44 @@ interface SoundValue {
 const SoundContext = createContext<SoundValue | null>(null);
 
 const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
-/** Track transitions: fade-in after a change, fade-out over the last second, quick dip for manual skips. */
-const MUSIC_FADE_IN = 0.5;
-const MUSIC_END_FADE = 1.1;
-const SWITCH_FADE_OUT = 0.22;
+/** Track transitions: smooth fade-in, long fade-out through the end of each song, quick dip for manual skips. */
+const MUSIC_FADE_IN = 0.7;
+const MUSIC_END_FADE = 2.2;
+const SWITCH_FADE_OUT = 0.28;
+
+/** Ease a gain in/out over several reliable linear ramps (no abrupt step). */
+function smoothRamp(
+  gain: AudioParam,
+  from: number,
+  to: number,
+  start: number,
+  duration: number,
+  steps = 8,
+  setStart = true,
+) {
+  const a = Math.max(0.0001, from);
+  const b = Math.max(0.0001, to);
+  const n = Math.max(2, Math.min(12, steps));
+  if (setStart) gain.setValueAtTime(a, start);
+  for (let i = 1; i <= n; i += 1) {
+    const t = i / n;
+    const eased = t * t * (3 - 2 * t);
+    gain.linearRampToValueAtTime(Math.max(0.0001, a + (b - a) * eased), start + duration * t);
+  }
+}
+
+function holdGainNow(gain: AudioParam, now: number) {
+  try {
+    if (typeof gain.cancelAndHoldAtTime === 'function') {
+      gain.cancelAndHoldAtTime(now);
+      return;
+    }
+  } catch {
+    /* fall through to the plain cancel fallback */
+  }
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(Math.max(0.0001, gain.value), now);
+}
 
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabledState] = useState<boolean>(() => getSoundSetting());
@@ -67,13 +105,12 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   musicPlayingRef.current = musicPlaying;
   // True when playback was paused only because the volume slider hit 0.
   const zeroPausedRef = useRef(false);
-  // Smooth track transitions: end-of-song fade armed, pending crossfade switch, delayed pause.
-  const endFadeArmedRef = useRef(false);
+  // True when the visitor paused the music deliberately (dock or speaker button);
+  // an ordinary page click must not undo that pause.
+  const userPausedRef = useRef(false);
+  // Smooth track transitions: pending crossfade switch, delayed pause.
   const pendingSwitchRef = useRef<number | null>(null);
   const pauseTimerRef = useRef<number | null>(null);
-  // Fade-in waits for the 'playing' event so it starts when the song is really
-  // audible (even if CDN buffering delayed it), never before.
-  const fadeInPendingRef = useRef(false);
   // Pending AudioContext suspend (cancel it if sound is turned back on quickly).
   const suspendTimerRef = useRef<number | null>(null);
   // Hidden preload of the next track so auto-next / skip switches start at once.
@@ -246,36 +283,67 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   /* ------------------------------- Music player ------------------------------ */
 
+  /**
+   * Schedule a complete fade-in / fade-out envelope for the current track using
+   * Web Audio automation. This is sample-accurate and keeps working in a
+   * background tab, unlike coarse `timeupdate` events.
+   */
+  const armEnvelope = useCallback((audio: HTMLAudioElement, fadeIn = MUSIC_FADE_IN) => {
+    const ctx = ctxRef.current;
+    const gain = musicGainRef.current?.gain;
+    if (!ctx || !gain) return;
+    const now = ctx.currentTime;
+    const target = Math.max(0.0001, volumeRef.current);
+    holdGainNow(gain, now);
+    const from = Math.max(0.0001, gain.value);
+    const duration = audio.duration;
+    const remaining = Number.isFinite(duration) && duration > 0 ? Math.max(0, duration - audio.currentTime) : Infinity;
+
+    if (!Number.isFinite(remaining)) {
+      if (fadeIn > 0.05) smoothRamp(gain, from, target, now, fadeIn, 6, false);
+      else gain.setValueAtTime(target, now);
+      return;
+    }
+
+    if (remaining <= 0.3) {
+      // Very close to the end (resume/skip near the boundary): just fade what is left.
+      smoothRamp(gain, from, 0.0001, now, Math.max(0.05, remaining), 4, false);
+      return;
+    }
+
+    const outDur = Math.min(MUSIC_END_FADE, remaining * 0.55);
+    const inDur = Math.max(0.05, Math.min(fadeIn, remaining - outDur - 0.05));
+    if (inDur > 0.02) smoothRamp(gain, from, target, now, inDur, 6, false);
+    else gain.setValueAtTime(target, now);
+
+    const fadeStart = now + remaining - outDur;
+    if (fadeStart > now + inDur + 0.03) {
+      smoothRamp(gain, target, 0.0001, fadeStart, outDur, 8, true);
+    } else {
+      const start = now + inDur + 0.02;
+      const dur = Math.max(0.05, now + remaining - start);
+      smoothRamp(gain, target, 0.0001, start, dur, 6, true);
+    }
+  }, []);
+
   const ensureAudio = useCallback(() => {
     if (audioRef.current) return audioRef.current;
     const audio = new Audio();
-    audio.preload = 'none';
+    audio.preload = 'auto';
     // Needed so the CDN audio can be read by the Web Audio analyser (utfs.io sends ACAO: *).
     audio.crossOrigin = 'anonymous';
     audio.volume = 1;
     audio.addEventListener('playing', () => {
       errorStreakRef.current = 0;
-      if (fadeInPendingRef.current) {
-        fadeInPendingRef.current = false;
-        const ctx = ctxRef.current;
-        const gain = musicGainRef.current?.gain;
-        if (ctx && gain) {
-          const now = ctx.currentTime;
-          gain.cancelScheduledValues(now);
-          gain.setValueAtTime(0.0001, now);
-          gain.linearRampToValueAtTime(Math.max(0.0001, volumeRef.current), now + MUSIC_FADE_IN);
-        }
-      }
+      armEnvelope(audio, MUSIC_FADE_IN);
       setMusicPlaying(true);
     });
     audio.addEventListener('play', () => {
       zeroPausedRef.current = false;
-      endFadeArmedRef.current = false;
       setMusicPlaying(true);
     });
     audio.addEventListener('pause', () => setMusicPlaying(false));
     audio.addEventListener('ended', () => {
-      endFadeArmedRef.current = false;
       if (enabledRef.current && playlistRef.current.length) stepTrackRef.current(1);
     });
     audio.addEventListener('error', () => {
@@ -284,32 +352,9 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       const len = playlistRef.current.length;
       if (enabledRef.current && len > 1 && errorStreakRef.current < len) stepTrackRef.current(1);
     });
-    // Fade the current song out over its last moments so the switch to the next
-    // track is a smooth dip instead of a hard cut at the file boundary.
-    audio.addEventListener('timeupdate', () => {
-      const ctx = ctxRef.current;
-      const gain = musicGainRef.current?.gain;
-      if (!ctx || !gain || audio.paused) return;
-      const dur = audio.duration;
-      if (!Number.isFinite(dur) || dur <= 0) return;
-      const remaining = dur - audio.currentTime;
-      const target = Math.max(0.0001, volumeRef.current);
-      if (remaining > 0.05 && remaining <= MUSIC_END_FADE) {
-        if (!endFadeArmedRef.current) {
-          endFadeArmedRef.current = true;
-          const now = ctx.currentTime;
-          gain.cancelScheduledValues(now);
-          gain.setValueAtTime(Math.max(0.0001, gain.value), now);
-          gain.linearRampToValueAtTime(0.0001, now + remaining);
-        }
-      } else if (remaining > MUSIC_END_FADE + 0.25 && endFadeArmedRef.current) {
-        // Seeking back near the start cancels the end fade.
-        endFadeArmedRef.current = false;
-        const now = ctx.currentTime;
-        gain.cancelScheduledValues(now);
-        gain.setValueAtTime(Math.max(0.0001, gain.value), now);
-        gain.linearRampToValueAtTime(target, now + 0.15);
-      }
+    // If duration metadata arrives after 'playing', refresh the end-fade schedule.
+    audio.addEventListener('durationchange', () => {
+      if (!audio.paused && audio.readyState >= 1) armEnvelope(audio, 0.02);
     });
 
     // Route the song through an AnalyserNode so the sound box can follow the
@@ -352,7 +397,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
     audioRef.current = audio;
     return audio;
-  }, [ensureContext]);
+  }, [armEnvelope, ensureContext]);
 
   const pauseMusic = useCallback(() => {
     audioRef.current?.pause();
@@ -384,6 +429,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     (index: number, opts?: { fade?: boolean }) => {
       const list = playlistRef.current;
       if (!list.length) return;
+      userPausedRef.current = false;
       if (pendingSwitchRef.current) {
         window.clearTimeout(pendingSwitchRef.current);
         pendingSwitchRef.current = null;
@@ -411,43 +457,34 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         if (audio.src !== src) {
           audio.src = src;
           errorStreakRef.current = 0;
-          endFadeArmedRef.current = false;
-          // Start silent; the 'playing' handler fades the new song in softly as
-          // soon as it is really audible, so a new track never jolts the visitor.
+          // Start silent; the 'playing' handler schedules the smooth fade-in
+          // (and the end-of-song fade) once the stream is really audible.
           if (ctx && gain) {
             const now = ctx.currentTime;
-            gain.cancelScheduledValues(now);
+            holdGainNow(gain, now);
             gain.setValueAtTime(0.0001, now);
           }
-          fadeInPendingRef.current = true;
-        } else {
-          // Same track again (resume after pause, or looping a single song).
-          fadeInPendingRef.current = false;
-          if (ctx && gain) {
-            const target = Math.max(0.0001, volumeRef.current);
-            if (gain.value < target - 0.01) {
-              const now = ctx.currentTime;
-              gain.cancelScheduledValues(now);
-              gain.setValueAtTime(Math.max(0.0001, gain.value), now);
-              gain.linearRampToValueAtTime(target, now + (audio.ended ? MUSIC_FADE_IN : 0.25));
-            }
+        } else if (audio.ended) {
+          // Single-track loop: rewind explicitly before replaying.
+          try {
+            audio.currentTime = 0;
+          } catch {
+            /* ignore */
           }
         }
         // Warm the next track while this one plays: auto-next and skips then
         // switch instantly instead of waiting for the CDN.
         preloadNext(idx);
         void audio.play().catch(() => {
-          /* Autoplay blocked: the gesture listener in the effect retries. */
+          /* Autoplay blocked: the gesture listener retries on the next click. */
         });
       };
 
       // Manual skip while a song is audible: dip the current song out, then swap
       // and fade the next one in. (End-of-song skips are already faded out.)
       if (opts?.fade && ctx && gain && !audio.paused && !audio.ended && audio.src !== src) {
-        endFadeArmedRef.current = false;
         const now = ctx.currentTime;
-        gain.cancelScheduledValues(now);
-        gain.setValueAtTime(Math.max(0.0001, gain.value), now);
+        holdGainNow(gain, now);
         gain.linearRampToValueAtTime(0.0001, now + SWITCH_FADE_OUT);
         pendingSwitchRef.current = window.setTimeout(() => {
           pendingSwitchRef.current = null;
@@ -467,13 +504,18 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     const gain = musicGainRef.current?.gain;
     if (gain && ctx) {
       if (immediate) {
-        gain.value = level;
+        holdGainNow(gain, ctx.currentTime);
+        gain.setValueAtTime(level, ctx.currentTime);
       } else {
-        gain.cancelScheduledValues(ctx.currentTime);
-        gain.setTargetAtTime(level, ctx.currentTime, 0.05);
-        // If an end-of-song fade was scheduled, let timeupdate arm it again
-        // with the new target level.
-        endFadeArmedRef.current = false;
+        const audio = audioRef.current;
+        if (audio && !audio.paused && playlistRef.current.length) {
+          // Re-arm the fade envelope around the new level so the scheduled
+          // end-of-song fade is never lost when the slider moves.
+          armEnvelope(audio, 0.08);
+        } else {
+          gain.cancelScheduledValues(ctx.currentTime);
+          gain.setTargetAtTime(level, ctx.currentTime, 0.05);
+        }
       }
     }
     const audio = audioRef.current;
@@ -487,13 +529,14 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         master.setTargetAtTime(level, ctx.currentTime, 0.06);
       }
     }
-  }, []);
+  }, [armEnvelope]);
 
   const setEnabled = useCallback(
     (on: boolean) => {
       setEnabledState(on);
       storeSoundSetting(on);
       enabledRef.current = on;
+      userPausedRef.current = !on;
       const hasMusic = playlistRef.current.length > 0;
       if (on) {
         // Cancel a pending "suspend after mute" so quick mute → unmute keeps audio running.
@@ -515,6 +558,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         if (hasMusic) {
           // A tree's chosen music replaces the ambient pad.
           stopAmbient();
+          userPausedRef.current = false;
           playIndex(indexRef.current);
           return;
         }
@@ -577,6 +621,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       if (!list.length) return;
       const len = list.length;
       const idx = (((indexRef.current + delta) % len) + len) % len;
+      userPausedRef.current = false;
       if (!enabledRef.current || volumeRef.current <= 0.001) {
         indexRef.current = idx;
         setTrackIndex(idx);
@@ -601,8 +646,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       setTrackIndex(0);
       errorStreakRef.current = 0;
       zeroPausedRef.current = false;
-      endFadeArmedRef.current = false;
-      fadeInPendingRef.current = false;
+      userPausedRef.current = false;
       if (pendingSwitchRef.current) {
         window.clearTimeout(pendingSwitchRef.current);
         pendingSwitchRef.current = null;
@@ -630,6 +674,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         // A playlist replaces the ambient pad (it may have started before the
         // library finished loading).
         stopAmbient();
+        userPausedRef.current = false;
         playIndex(0);
       } else {
         audio?.pause();
@@ -647,31 +692,57 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
     const audio = audioRef.current;
     if (enabledRef.current && audio && !audio.paused) {
-      endFadeArmedRef.current = false;
+      userPausedRef.current = true;
       const ctx = ctxRef.current;
       const gain = musicGainRef.current?.gain;
       if (ctx && gain) {
-        // Short fade before pausing so the stop feels soft, not chopped.
+        // Short smooth fade before pausing so the stop feels soft, not chopped.
         const now = ctx.currentTime;
-        gain.cancelScheduledValues(now);
-        gain.setValueAtTime(Math.max(0.0001, gain.value), now);
-        gain.linearRampToValueAtTime(0.0001, now + 0.16);
+        holdGainNow(gain, now);
+        smoothRamp(gain, Math.max(0.0001, gain.value), 0.0001, now, 0.18, 4, false);
         if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
         pauseTimerRef.current = window.setTimeout(() => {
           pauseTimerRef.current = null;
           audioRef.current?.pause();
-        }, 170);
+        }, 190);
       } else {
         audio.pause();
       }
       return;
     }
+    userPausedRef.current = false;
     if (!enabledRef.current) {
       setEnabled(true);
       return;
     }
     playIndex(indexRef.current);
   }, [setEnabled, playIndex, setVolume]);
+
+  /**
+   * Pause the background playlist immediately for a preview. Mark it as a
+   * deliberate pause so the global click-to-resume listener does not restart
+   * it while the preview audio is playing.
+   */
+  const pauseForPreview = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || audio.paused) return;
+    if (pauseTimerRef.current) {
+      window.clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = null;
+    }
+    userPausedRef.current = true;
+    audio.pause();
+  }, []);
+
+  /** Resume the background playlist after a preview. */
+  const resumeFromPreview = useCallback(() => {
+    if (!enabledRef.current || volumeRef.current <= 0.001) return;
+    if (!playlistRef.current.length) return;
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+    userPausedRef.current = false;
+    playIndex(indexRef.current);
+  }, [playIndex]);
 
   const nextTrack = useCallback(() => stepTrack(1), [stepTrack]);
   const prevTrack = useCallback(() => stepTrack(-1), [stepTrack]);
@@ -712,27 +783,17 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     [bell, ensureContext],
   );
 
-  // If sound was saved as on, resume on the first gesture (browser autoplay rules).
-  // With a tree playlist, the chosen music plays; otherwise the ambient pad does.
+  // If sound was saved as on, try to start immediately. Browsers may block
+  // autoplay until a gesture; the persistent click listener below retries.
+  // With a playlist, the chosen music plays; otherwise the ambient pad does.
   useEffect(() => {
     if (!enabled) return;
     if (playlist.length > 0) {
       const audio = ensureAudio();
-      const attempt = () => {
-        if (enabledRef.current && playlistRef.current.length) playIndex(indexRef.current);
-      };
-      if (audio.paused) attempt();
-      const wake = () => {
-        attempt();
-        window.removeEventListener('pointerdown', wake, true);
-        window.removeEventListener('keydown', wake, true);
-      };
-      window.addEventListener('pointerdown', wake, true);
-      window.addEventListener('keydown', wake, true);
-      return () => {
-        window.removeEventListener('pointerdown', wake, true);
-        window.removeEventListener('keydown', wake, true);
-      };
+      if (audio.paused && !userPausedRef.current && volumeRef.current > 0.001) {
+        playIndex(indexRef.current);
+      }
+      return;
     }
     const c = ensureContext();
     if (c?.state === 'running') {
@@ -755,6 +816,30 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('keydown', wake, true);
     };
   }, [enabled, playlist, ensureAudio, ensureContext, startAmbient, playIndex]);
+
+  // A click anywhere on the page retries a playlist that autoplay blocked.
+  // Bubble phase lets explicit controls (top-bar speaker, dock play/pause) run
+  // first, and a deliberate pause is respected until the visitor presses play.
+  useEffect(() => {
+    const resumeOnGesture = () => {
+      if (!enabledRef.current || volumeRef.current <= 0.001 || userPausedRef.current) return;
+      if (!playlistRef.current.length) return;
+      const audio = audioRef.current;
+      if (!audio || audio.paused) playIndex(indexRef.current);
+    };
+    const onClick = () => resumeOnGesture();
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest?.('button, a, input, select, textarea, [role="button"], [contenteditable="true"]')) return;
+      resumeOnGesture();
+    };
+    window.addEventListener('click', onClick);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('click', onClick);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [playIndex]);
 
   useEffect(
     () => () => {
@@ -798,10 +883,12 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       playing: musicPlaying,
       setPlaylist,
       toggle: toggleMusic,
+      pause: pauseForPreview,
+      resume: resumeFromPreview,
       next: nextTrack,
       prev: prevTrack,
     }),
-    [playlist, trackIndex, musicPlaying, setPlaylist, toggleMusic, nextTrack, prevTrack],
+    [playlist, trackIndex, musicPlaying, setPlaylist, toggleMusic, pauseForPreview, resumeFromPreview, nextTrack, prevTrack],
   );
 
   const value = useMemo<SoundValue>(

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Overlay, PanelHeader } from './ui';
 import { CheckIcon, PauseIcon, PlayIcon, SearchIcon, XIcon } from './Icons';
 import { useI18n } from '../lib/i18n';
+import { useSound } from '../lib/sound';
 import {
   MAX_TREE_MUSIC,
   filterMusicTracks,
@@ -17,7 +18,7 @@ const SEARCH_DEBOUNCE_MS = 170;
 const SERVER_SEARCH_MIN = 2;
 
 /**
- * Centered popup that lets the tree maker choose up to 3 background songs.
+ * Centered popup that lets the tree maker choose background songs.
  * Includes an instant search box (local filter immediately, indexed server
  * search as you type) and a per-row preview button.
  */
@@ -35,6 +36,11 @@ export function MusicPicker({
   max?: number;
 }) {
   const { t } = useI18n();
+  const { music } = useSound();
+  const { pause: pauseBackground, resume: resumeBackground } = music;
+  const musicPlayingRef = useRef(music.playing);
+  musicPlayingRef.current = music.playing;
+  const pausedForPickerRef = useRef(false);
   const { tracks, loading, failed, reload } = useMusicLibrary(open);
   const [draft, setDraft] = useState<string[]>(selected);
   const [previewId, setPreviewId] = useState<string | null>(null);
@@ -63,10 +69,24 @@ export function MusicPicker({
     setPreviewId(null);
   }, []);
 
-  // Stop any preview when the popup closes or unmounts.
+  // Pause the page's background playlist while the picker is open so a song
+  // preview never overlaps it. (If music starts while the picker is open, for
+  // example through the top-bar speaker, pause it again on the next render.)
   useEffect(() => {
-    if (!open) stopPreview();
-  }, [open, stopPreview]);
+    if (!open || !music.playing) return;
+    pausedForPickerRef.current = true;
+    pauseBackground();
+  }, [open, music.playing, pauseBackground]);
+
+  // Stop any preview when the popup closes or unmounts, and hand playback back
+  // to the page playlist once the picker has closed.
+  useEffect(() => {
+    if (open) return;
+    stopPreview();
+    if (!pausedForPickerRef.current) return;
+    pausedForPickerRef.current = false;
+    resumeBackground();
+  }, [open, stopPreview, resumeBackground]);
   useEffect(() => () => stopPreview(), [stopPreview]);
 
   const trimmedQuery = query.trim();
@@ -114,6 +134,11 @@ export function MusicPicker({
     if (previewId === track.id) {
       stopPreview();
       return;
+    }
+    // Pause the page playlist first; only one song plays at a time.
+    if (musicPlayingRef.current) {
+      pausedForPickerRef.current = true;
+      pauseBackground();
     }
     let audio = previewRef.current;
     if (!audio) {
@@ -189,12 +214,10 @@ export function MusicPicker({
 
         <div className="music-picker-meta">
           <span className="music-picker-count" aria-live="polite">
-            {t.music?.selected(draft.length, max)}
+            {t.music?.count ? t.music.count(draft.length) : `${draft.length} selected`}
           </span>
           <span className="music-picker-limit" aria-live="polite">
-            {trimmedQuery
-              ? (t.music?.results(resultTotal) ?? `${resultTotal} songs`)
-              : t.music?.limit}
+            {t.music?.results ? t.music.results(trimmedQuery ? resultTotal : tracks.length) : `${trimmedQuery ? resultTotal : tracks.length} songs`}
           </span>
         </div>
 

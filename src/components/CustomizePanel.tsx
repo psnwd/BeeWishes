@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Overlay, PanelHeader, useToast } from './ui';
 import { LookEditor } from './LookEditor';
 import { MusicPicker } from './MusicPicker';
@@ -27,7 +27,9 @@ export function CustomizePanel({
 }) {
   const { t } = useI18n();
   const isDesktop = useIsDesktop();
-  const { play } = useSound();
+  const { play, music } = useSound();
+  const { pause: pauseBackground, resume: resumeBackground } = music;
+  const pausedForEditRef = useRef(false);
   const { toast } = useToast();
   const [draft, setDraft] = useState<TreeLook>(tree.look);
   const [musicIds, setMusicIds] = useState<string[]>(tree.music ?? []);
@@ -48,6 +50,21 @@ export function CustomizePanel({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  // Pause the page's background playlist while the edit panel is open and
+  // resume it when the panel closes. Previews inside the music picker then
+  // play on their own without layering over the page music.
+  useEffect(() => {
+    if (!open || !music.playing) return;
+    pausedForEditRef.current = true;
+    pauseBackground();
+  }, [open, music.playing, pauseBackground]);
+
+  useEffect(() => {
+    if (open || !pausedForEditRef.current) return;
+    pausedForEditRef.current = false;
+    resumeBackground();
+  }, [open, resumeBackground]);
 
   function change(next: TreeLook) {
     setDraft(next);
