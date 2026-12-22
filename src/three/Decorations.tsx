@@ -9,7 +9,7 @@ import { candyStripeTexture, ceramicStripeTexture, gingerCookieTexture, softDotT
 const WARM_PALETTE = ['#ffb84d', '#ffc56e', '#ffd58a', '#ffab3d'];
 const COLOR_PALETTE = ['#ff7a66', '#ffd166', '#5fd7b6', '#6fb2ff', '#ff8fc4', '#b99aff', '#fff0d2'];
 const JEWEL_PALETTE = ['#b5362c', '#d8b26a', '#f2ead8', '#2f5680', '#357257', '#8c526f', '#c96f52'];
-const ANTIQUE_PALETTE = ['#c19a55', '#b06a4d', '#c2b9a6', '#4e7d68', '#72506b'];
+const ANTIQUE_PALETTE = ['#d9aa4e', '#c76f4f', '#d8ccb4', '#568a70', '#835a7a'];
 
 function clamp01(v: number) {
   return Math.min(1, Math.max(0, v));
@@ -350,7 +350,7 @@ export function Ornaments({
         const isBauble = knob === 'bauble';
         const radius =
           (isBauble
-            ? 0.058 + rand() * 0.022 + (yCanon < 1.4 ? 0.006 : 0)
+            ? 0.075 + rand() * 0.026 + (yCanon < 1.4 ? 0.008 : 0)
             : ornaments === 'bastones'
               ? 0.5 + rand() * 0.08
               : 0.52 + rand() * 0.1) * sizeScale;
@@ -465,18 +465,19 @@ export function Ornaments({
         specularIntensity: 1,
       });
     });
-    const antiqueMats = ANTIQUE_PALETTE.map(
-      (hex) =>
-        new THREE.MeshPhysicalMaterial({
-          color: hex,
-          roughness: 0.3,
-          metalness: 0.82,
-          clearcoat: 0.5,
-          clearcoatRoughness: 0.18,
-          envMapIntensity: 1.55,
-          flatShading: true,
-        }),
-    );
+    const antiqueMats = ANTIQUE_PALETTE.map((hex) => {
+      const c = new THREE.Color(hex);
+      return new THREE.MeshPhysicalMaterial({
+        color: c,
+        roughness: 0.25,
+        metalness: 0.76,
+        clearcoat: 0.62,
+        clearcoatRoughness: 0.15,
+        envMapIntensity: 2.05,
+        emissive: c.clone().multiplyScalar(0.075),
+        flatShading: true,
+      });
+    });
     const ceramicPairs: [string, string][] = [
       ['#b5362c', '#f2ead8'],
       ['#357257', '#f2ead8'],
@@ -718,10 +719,10 @@ export function Ornaments({
         <points geometry={glintGeo} frustumCulled={false} renderOrder={8}>
           <pointsMaterial
             map={softDotTexture()}
-            size={sceneLight === 'night' ? 0.36 : 0.28}
+            size={sceneLight === 'night' || sceneLight === 'dusk' ? 0.36 : 0.3}
             sizeAttenuation
             transparent
-            opacity={sceneLight === 'night' ? 0.98 : 0.9}
+            opacity={sceneLight === 'night' ? 0.98 : 0.92}
             depthWrite={false}
             blending={THREE.AdditiveBlending}
             toneMapped={false}

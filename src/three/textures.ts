@@ -542,37 +542,62 @@ export function wallPlasterTexture(): THREE.Texture {
   const key = 'wall-plaster';
   const hit = cache.get(key);
   if (hit) return hit;
-  const c = canvas(512, 512);
+  const S = 512;
+  const c = canvas(S, S);
   const ctx = c.getContext('2d')!;
-  const wallGrad = ctx.createLinearGradient(0, 0, 512, 512);
-  wallGrad.addColorStop(0, '#fbf8f1');
-  wallGrad.addColorStop(0.55, '#f2ede4');
-  wallGrad.addColorStop(1, '#e8e1d5');
-  ctx.fillStyle = wallGrad;
-  ctx.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 2400; i += 1) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const r = 1 + Math.random() * 2.8;
-    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(120,104,82,0.06)' : 'rgba(255,252,244,0.1)';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
+  ctx.fillStyle = '#f7f2e9';
+  ctx.fillRect(0, 0, S, S);
+
+  // Seamless limewash grain: every mark is repeated across the tile edges so
+  // the 512 px texture wraps without a visible seam on the large wall plane.
+  const wrapped = (x: number, y: number, reach: number, draw: (px: number, py: number) => void) => {
+    for (const dx of [-S, 0, S]) {
+      for (const dy of [-S, 0, S]) {
+        const px = x + dx;
+        const py = y + dy;
+        if (px < -reach || px > S + reach || py < -reach || py > S + reach) continue;
+        draw(px, py);
+      }
+    }
+  };
+
+  for (let i = 0; i < 2600; i += 1) {
+    const x = Math.random() * S;
+    const y = Math.random() * S;
+    const r = 1.4 + Math.random() * 4.2;
+    const dark = Math.random() > 0.52;
+    ctx.fillStyle = dark
+      ? `rgba(118,102,82,${0.018 + Math.random() * 0.035})`
+      : `rgba(255,252,244,${0.03 + Math.random() * 0.055})`;
+    wrapped(x, y, r + 1, (px, py) => {
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+    });
   }
-  // Very quiet trowel marks
-  for (let i = 0; i < 34; i += 1) {
-    const y = Math.random() * 512;
-    ctx.strokeStyle = `rgba(120,104,82,${0.015 + Math.random() * 0.025})`;
-    ctx.lineWidth = 0.8 + Math.random() * 1.6;
-    ctx.beginPath();
-    ctx.moveTo(-20, y);
-    ctx.bezierCurveTo(160, y + (Math.random() - 0.5) * 16, 340, y + (Math.random() - 0.5) * 16, 532, y + (Math.random() - 0.5) * 10);
-    ctx.stroke();
+
+  // Very quiet horizontal trowel sweeps, all wrapped so no start or end shows.
+  for (let i = 0; i < 26; i += 1) {
+    const y = Math.random() * S;
+    const x0 = Math.random() * S;
+    const len = 120 + Math.random() * 180;
+    const bend = (Math.random() - 0.5) * 18;
+    const alpha = 0.012 + Math.random() * 0.02;
+    ctx.strokeStyle = `rgba(116,98,76,${alpha})`;
+    ctx.lineWidth = 1.5 + Math.random() * 4.5;
+    ctx.lineCap = 'round';
+    for (const dx of [-S, 0, S]) {
+      ctx.beginPath();
+      ctx.moveTo(x0 + dx, y);
+      ctx.bezierCurveTo(x0 + dx + len * 0.33, y + bend, x0 + dx + len * 0.66, y - bend, x0 + dx + len, y + bend * 0.3);
+      ctx.stroke();
+    }
   }
+
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2.2, 1.6);
+  tex.repeat.set(3, 2);
   cache.set(key, tex);
   return tex;
 }

@@ -134,30 +134,30 @@ const LIGHT_PRESETS: Record<SceneLight, LightPreset> = {
     bgHue: -0.018,
   },
   dusk: {
-    key: 1.08,
-    keyColor: '#ffbb7a',
-    ambient: 0.19,
-    ambientColor: '#ffe0c4',
-    hemi: 0.26,
-    hemiSky: '#ffe2be',
+    key: 1.26,
+    keyColor: '#ffc78a',
+    ambient: 0.24,
+    ambientColor: '#ffe4c8',
+    hemi: 0.3,
+    hemiSky: '#ffe6c2',
     hemiGround: '#9b7c62',
-    fill: 0.19,
+    fill: 0.23,
     fillColor: '#a8bfda',
-    rim: 0.3,
+    rim: 0.38,
     rimColor: '#ffc48c',
-    top: 0.16,
-    topColor: '#ffd3ae',
-    back: 0.24,
+    top: 0.2,
+    topColor: '#ffd8b4',
+    back: 0.28,
     backColor: '#ffbe88',
-    bounce: 0.09,
+    bounce: 0.11,
     bounceColor: '#ffc89a',
-    point: 1.75,
+    point: 1.65,
     pointColor: '#ffc27a',
-    env: 0.25,
-    exposure: 0.85,
-    bgMul: 0.76,
-    bgSat: 0.86,
-    bgHue: -0.012,
+    env: 0.3,
+    exposure: 0.9,
+    bgMul: 0.86,
+    bgSat: 0.62,
+    bgHue: -0.01,
   },
   night: {
     key: 0.8,
@@ -437,23 +437,38 @@ function StudioWall({ wall, light }: { wall: WallTone; light: SceneLight }) {
 }
 
 /** Soft warm falloff on the plaster wall behind the tree for depth. */
-function WallGlow() {
+function WallGlow({ light }: { light: SceneLight }) {
   const material = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
         map: softHaloTexture(),
-        color: '#fff0d8',
+        color: '#ffe8c7',
         transparent: true,
-        opacity: 0.24,
+        opacity: 0.38,
         depthWrite: false,
         toneMapped: false,
       }),
     [],
   );
+  useEffect(() => {
+    if (light === 'golden') {
+      material.color.set('#ffd6a0');
+      material.opacity = 0.42;
+    } else if (light === 'dusk') {
+      material.color.set('#ffe0b4');
+      material.opacity = 0.52;
+    } else if (light === 'bright') {
+      material.color.set('#fff4e2');
+      material.opacity = 0.32;
+    } else {
+      material.color.set('#fff0d8');
+      material.opacity = 0.38;
+    }
+  }, [material, light]);
   useEffect(() => () => material.dispose(), [material]);
   return (
-    <mesh position={[2.3, 3.05, -5.72]} material={material} renderOrder={-1}>
-      <planeGeometry args={[13.5, 9.5]} />
+    <mesh position={[0.35, 3.15, -5.72]} material={material} renderOrder={-1}>
+      <planeGeometry args={[17, 11.5]} />
     </mesh>
   );
 }
@@ -728,7 +743,7 @@ export function Scene({
       <CameraRig frameW={treeProfile.frameW} frameH={treeProfile.frameH} centerY={treeProfile.centerY} />
       <Lighting light={look.light} lowPower={lowPower} />
       <StudioWall wall={look.wall} light={look.light} />
-      {look.light !== 'night' && <WallGlow />}
+      {look.light !== 'night' && <WallGlow light={look.light} />}
       {look.light === 'night' && <NightAura lights={look.lights} />}
       <WallPoster />
       <SpinningStage spin={spinOn} speed={spinSpeed}>

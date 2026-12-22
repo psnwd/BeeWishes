@@ -30,7 +30,7 @@ export const TREE_PROFILES: Record<TreeType, TreeProfile> = {
   esbelto: { sx: 1.62, sy: 2.38, sz: 1.62, y: -0.459, top: 5.414, frameW: 5.3, frameH: 6.75, centerY: 2.85 },
   // Fat: same floor line as Classic, a little shorter and noticeably fuller, so
   // the silhouette reads as a plush, round fir rather than a stretched cone.
-  gordo: { sx: 2.78, sy: 2.12, sz: 2.78, y: -0.435, top: 4.781, frameW: 6.2, frameH: 6.75, centerY: 2.58 },
+  gordo: { sx: 2.78, sy: 2.12, sz: 2.78, y: -0.435, top: 4.781, frameW: 5.75, frameH: 6.55, centerY: 2.58 },
 };
 
 export function getTreeProfile(treeType: TreeType | string | undefined | null): TreeProfile {
@@ -536,7 +536,7 @@ function collectMaterials(gltf: GLTF, maxAniso = 4): TreeMaterials {
       if (name.startsWith('tree_needles')) {
         // Soft, lush foliage: alpha-to-coverage feathering with a slightly lower
         // cutout threshold keeps the boughs full without harsh pixelated edges.
-        mat.alphaTest = 0.42;
+        mat.alphaTest = 0.5;
         mat.alphaToCoverage = true;
         mat.transparent = false;
         mat.depthWrite = true;

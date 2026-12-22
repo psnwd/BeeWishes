@@ -25,26 +25,41 @@ function makePlinthGeometry(): THREE.LatheGeometry {
   return geo;
 }
 
-function makeSkirtGeometry(): THREE.BufferGeometry {
-  const radial = 110;
-  const rings = 14;
+function makeSkirtGeometry(band = false): THREE.BufferGeometry {
+  const radial = 128;
+  const rings = band ? 6 : 26;
   const positions: number[] = [];
   const uvs: number[] = [];
   const indices: number[] = [];
   for (let j = 0; j <= rings; j += 1) {
-    const u = j / rings;
     for (let i = 0; i <= radial; i += 1) {
       const theta = (i / radial) * Math.PI * 2;
-      const scallop = 0.085 * Math.cos(theta * 9);
-      const edgeR = 2.52 + scallop;
-      const r = 0.12 + (edgeR - 0.12) * u;
+      const edgeR = 2.58 + 0.055 * Math.cos(theta * 11) + 0.022 * Math.sin(theta * 4 + 0.6);
+      // The band geometry only rebuilds the outer hem, so the cream trim follows
+      // every scallop and fold of the velvet skirt.
+      const v = band ? 0.86 + 0.14 * (j / rings) : j / rings;
+      let r: number;
       let y: number;
-      if (u < 0.68) {
-        y = 0.012 + Math.sin(theta * 18 + u * 40) * 0.002;
+
+      if (v < 0.58) {
+        // Soft cloth resting on top of the plinth.
+        const k = v / 0.58;
+        r = 0.12 + (2.31 - 0.12) * k;
+        y = 0.026 - k * 0.004 + Math.sin(theta * 10 + k * 2.5) * 0.0025;
       } else {
-        const t = (u - 0.68) / 0.32;
-        y = 0.012 + Math.pow(t, 1.75) * -0.43 + Math.sin(theta * 9) * 0.018 * t;
+        // Draped hem falling over the edge down to the tabletop.
+        const t = (v - 0.58) / 0.42;
+        const fold = Math.sin(theta * 13 + t * 0.9) * 0.018 * t;
+        const ripple = Math.sin(theta * 7 + 1.1) * 0.008 * t;
+        r = 2.31 + (edgeR - 2.31) * Math.pow(t, 0.92) + Math.sin(theta * 13 + 0.4) * 0.026 * t * t;
+        y = 0.022 - 0.236 * Math.pow(t, 1.45) + fold + ripple;
       }
+
+      if (band) {
+        r += 0.013;
+        y += 0.004;
+      }
+
       positions.push(Math.sin(theta) * r, y, Math.cos(theta) * r);
       uvs.push((Math.sin(theta) * r) / 5 + 0.5, (Math.cos(theta) * r) / 5 + 0.5);
     }
@@ -66,9 +81,32 @@ function makeSkirtGeometry(): THREE.BufferGeometry {
   return geo;
 }
 
+// The tabletop runs far toward the camera: on tall / narrow viewports the
+// camera backs up to fit the tree's width, and the bottom rays of the view
+// meet the table well in front of the plinth. A 22-unit-deep plane ended
+// before those rays landed and exposed the scene background as an empty band.
+const TABLE_W = 44;
+const TABLE_D = 120;
+const TABLE_BACK_Z = -8;
+const TABLE_Z = TABLE_BACK_Z + TABLE_D / 2;
+// Keeps the wood texture at the same scale it had on the original 34 × 22 plane.
+const TABLE_UV_SCALE: [number, number] = [TABLE_W / 34, TABLE_D / 22];
+
+function makeTableGeometry(): THREE.PlaneGeometry {
+  const geo = new THREE.PlaneGeometry(TABLE_W, TABLE_D);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i += 1) {
+    uv.setXY(i, uv.getX(i) * TABLE_UV_SCALE[0], uv.getY(i) * TABLE_UV_SCALE[1]);
+  }
+  uv.needsUpdate = true;
+  return geo;
+}
+
 export function Floor({ floor }: { floor: FloorType }) {
+  const tableGeo = useMemo(() => makeTableGeometry(), []);
   const plinthGeo = useMemo(() => makePlinthGeometry(), []);
-  const skirtGeo = useMemo(() => makeSkirtGeometry(), [floor]);
+  const skirtGeo = useMemo(() => makeSkirtGeometry(false), []);
+  const skirtHemGeo = useMemo(() => makeSkirtGeometry(true), []);
   const grassGeo = useMemo(() => new THREE.ConeGeometry(0.022, 1, 4, 1), []);
   const bladeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#5a8052', roughness: 0.9 }), []);
   const grassRef = useRef<THREE.InstancedMesh | null>(null);
@@ -164,18 +202,30 @@ export function Floor({ floor }: { floor: FloorType }) {
   const skirtMat = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#8e2f25',
-        roughness: 0.86,
+        color: '#8a2420',
+        roughness: 0.8,
         metalness: 0.0,
         sheen: 1,
-        sheenColor: new THREE.Color('#e39b88'),
-        sheenRoughness: 0.52,
+        sheenColor: new THREE.Color('#e8a28c'),
+        sheenRoughness: 0.46,
         side: THREE.DoubleSide,
-        envMapIntensity: 0.7,
+        envMapIntensity: 0.75,
       }),
     [],
   );
-  const trimMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#f0dfc4', roughness: 0.62, sheen: 0.5, sheenColor: new THREE.Color('#fff5e0') }), []);
+  const trimMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: '#f6ead6',
+        roughness: 0.86,
+        sheen: 0.75,
+        sheenColor: new THREE.Color('#fff8ea'),
+        sheenRoughness: 0.55,
+        side: THREE.DoubleSide,
+        envMapIntensity: 0.55,
+      }),
+    [],
+  );
 
   useEffect(() => {
     return () => {
@@ -184,8 +234,10 @@ export function Floor({ floor }: { floor: FloorType }) {
   }, [plinth]);
   useEffect(
     () => () => {
+      tableGeo.dispose();
       plinthGeo.dispose();
       skirtGeo.dispose();
+      skirtHemGeo.dispose();
       grassGeo.dispose();
       bladeMat.dispose();
       snowDriftGeo.dispose();
@@ -193,7 +245,7 @@ export function Floor({ floor }: { floor: FloorType }) {
       trimMat.dispose();
       floorMat.dispose();
     },
-    [plinthGeo, skirtGeo, grassGeo, bladeMat, snowDriftGeo, skirtMat, trimMat, floorMat],
+    [tableGeo, plinthGeo, skirtGeo, skirtHemGeo, grassGeo, bladeMat, snowDriftGeo, skirtMat, trimMat, floorMat],
   );
 
   // Grass tufts around the rim for the mossy plinth option.
@@ -224,9 +276,7 @@ export function Floor({ floor }: { floor: FloorType }) {
   return (
     <group>
       {/* Oak tabletop — real soft shadows on warm wood */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.235, 1.5]} receiveShadow material={floorMat}>
-        <planeGeometry args={[34, 22]} />
-      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.235, TABLE_Z]} receiveShadow material={floorMat} geometry={tableGeo} />
       {/* Contact and soft cast shadows above the runner so they stay visible. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.55, -0.2296, -0.3]} scale={[1.38, 0.92, 1]}>
         <circleGeometry args={[4.5, 48]} />
@@ -251,17 +301,7 @@ export function Floor({ floor }: { floor: FloorType }) {
       {floor === 'faldon' && (
         <group>
           <mesh geometry={skirtGeo} material={skirtMat} castShadow receiveShadow />
-          <mesh position={[0, 0.026, 0]} rotation={[Math.PI / 2, 0, 0]} material={trimMat} castShadow>
-            <torusGeometry args={[1.9, 0.016, 8, 96]} />
-          </mesh>
-          {Array.from({ length: 16 }).map((_, i) => {
-            const a = (i / 16) * Math.PI * 2;
-            return (
-              <mesh key={i} position={[Math.sin(a) * 2.06, 0.03, Math.cos(a) * 2.06]} material={trimMat}>
-                <sphereGeometry args={[0.024, 8, 6]} />
-              </mesh>
-            );
-          })}
+          <mesh geometry={skirtHemGeo} material={trimMat} castShadow receiveShadow />
         </group>
       )}
     </group>
