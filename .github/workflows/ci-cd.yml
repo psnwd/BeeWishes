@@ -224,6 +224,36 @@ jobs:
             ConnectTimeout 15
           EOF
           chmod 600 "$RUNNER_TEMP/ssh/config"
+
+          # Validate the secrets here so a bad value fails with a readable
+          # annotation instead of an opaque exit 255 later. Nothing secret is
+          # printed: only the public-key fingerprint and non-secret counts.
+          if ! ssh-keygen -y -P "" -f "$RUNNER_TEMP/ssh/vps_key" > "$RUNNER_TEMP/ssh/vps_key.pub" 2> "$RUNNER_TEMP/ssh/key.err"; then
+            reason="$(tr '\r\n' '  ' < "$RUNNER_TEMP/ssh/key.err" | cut -c1-180)"
+            echo "::error title=VPS_SSH_KEY is not usable::Re-paste the unencrypted ed25519 private key (starts with -----BEGIN OPENSSH PRIVATE KEY-----). ssh-keygen said: $reason"
+            exit 1
+          fi
+          key_fp="$(ssh-keygen -lf "$RUNNER_TEMP/ssh/vps_key.pub" | awk '{print $2}')"
+          echo "Deploy key fingerprint: $key_fp"
+          rm -f "$RUNNER_TEMP/ssh/vps_key.pub" "$RUNNER_TEMP/ssh/key.err"
+
+          if [ "$VPS_PORT" = "22" ]; then known_host="$VPS_HOST"; else known_host="[$VPS_HOST]:$VPS_PORT"; fi
+          if ! ssh-keygen -F "$known_host" -f "$RUNNER_TEMP/ssh/known_hosts" >/dev/null 2>&1; then
+            known_lines="$(grep -cE '^[^#[:space:]]' "$RUNNER_TEMP/ssh/known_hosts" || true)"
+            echo "::error title=VPS_KNOWN_HOSTS has no host key for VPS_HOST::The secret has $known_lines non-comment line(s); it must contain the hashed ssh-keyscan lines (ssh-rsa / ecdsa-sha2-nistp256 / ssh-ed25519) for $known_host, not fingerprints or # comments."
+            exit 1
+          fi
+
+          # One authenticated probe so auth/key problems surface as an annotation.
+          if ! probe="$(ssh -F "$RUNNER_TEMP/ssh/config" vps true 2>&1)"; then
+            reason="$(printf '%s\n' "$probe" | grep -m1 -E 'Host key verification failed|Permission denied|Load key|Connection refused|timed out|Could not resolve|Connection reset|Connection closed' || true)"
+            [ -n "$reason" ] || reason="ssh exited non-zero"
+            reason="${reason//$VPS_HOST/<vps-host>}"
+            reason="${reason//$VPS_USER/<vps-user>}"
+            echo "::error title=VPS SSH probe failed::Check that the VPS_SSH_KEY public key is in /home/$VPS_USER/.ssh/authorized_keys and that VPS_HOST/VPS_PORT are correct. Error: ${reason:0:180}"
+            exit 1
+          fi
+          echo "VPS SSH probe succeeded for $key_fp"
       - name: Copy compose files to VPS
         run: |
           set -euo pipefail
