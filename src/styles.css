@@ -88,6 +88,44 @@ body {
   color: var(--color-ink);
 }
 
+/* UI chrome: don't highlight control text while clicking or dragging.
+   Prose, messages, inputs and code fields stay selectable. */
+button,
+[role="button"],
+summary,
+label,
+.topbar,
+.topbar *,
+.panel-head,
+.panel-foot,
+.scene-summary,
+.scene-details,
+.look-editor,
+.music-dock,
+.music-row,
+.music-pick__btn,
+.help-filters,
+.chip,
+.letter-finale-chips,
+.pattern-row,
+.icon-btn,
+.lang-toggle,
+.legal-links,
+.guide-footer,
+.help-footer,
+.page-footer {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 h1,
 h2,
 h3,
