@@ -23,6 +23,7 @@ export interface FeatureDict {
     hint: string;
     opts: Record<Occasion, { label: string; blurb: string }>;
     opensLabel: (date: string) => string;
+    openNow: string;
   };
   story: {
     openAll: (n: number) => string;
@@ -64,6 +65,7 @@ const en: FeatureDict = {
       porque: { label: 'Just because', blurb: 'Opens tomorrow' },
     },
     opensLabel: (date) => `Opens ${date}`,
+    openNow: 'Open now',
   },
   story: {
     openAll: (n) => `Unwrap all ${n} gifts`,
@@ -105,6 +107,7 @@ const es: FeatureDict = {
       porque: { label: 'Porque sí', blurb: 'Se abre mañana' },
     },
     opensLabel: (date) => `Se abre el ${date}`,
+    openNow: 'Ya se puede abrir',
   },
   story: {
     openAll: (n) => `Abrir los ${n} regalos`,
@@ -146,6 +149,7 @@ const pt: FeatureDict = {
       porque: { label: 'Sem motivo', blurb: 'Abre amanhã' },
     },
     opensLabel: (date) => `Abre em ${date}`,
+    openNow: 'Já pode abrir',
   },
   story: {
     openAll: (n) => `Abrir os ${n} presentes`,
@@ -187,6 +191,7 @@ const fr: FeatureDict = {
       porque: { label: 'Juste comme ça', blurb: 'Ouvre demain' },
     },
     opensLabel: (date) => `Ouvre le ${date}`,
+    openNow: 'Ouvre maintenant',
   },
   story: {
     openAll: (n) => `Ouvrir les ${n} cadeaux`,
@@ -228,6 +233,7 @@ const de: FeatureDict = {
       porque: { label: 'Einfach so', blurb: 'Öffnet morgen' },
     },
     opensLabel: (date) => `Öffnet am ${date}`,
+    openNow: 'Jetzt geöffnet',
   },
   story: {
     openAll: (n) => `Alle ${n} Geschenke öffnen`,

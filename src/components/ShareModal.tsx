@@ -103,12 +103,14 @@ export function ShareModal({
   const [preview, setPreview] = useState<{ src: string; alt: string; kind: 'qr' | 'story' } | null>(null);
 
   function getShareCopy() {
-    const days = Math.max(0, Math.ceil((Date.parse(tree.unlockAt) - Date.now()) / 86400000));
+    const unlockMs = Date.parse(tree.unlockAt);
+    const unlocked = Number.isFinite(unlockMs) && Date.now() >= unlockMs;
+    const days = Number.isFinite(unlockMs) ? Math.max(0, Math.ceil((unlockMs - Date.now()) / 86400000)) : 0;
     return {
       title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
-      subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
+      subtitle: unlocked ? t.tree.canOpen : SHARE_SUBTITLES[locale] || 'It opens on December 25.',
       daysLabel:
-        days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : shareDaysLabel(days, locale) || `${days} days to go`,
+        unlocked || days <= 0 ? t.tree.opensNow : days === 1 ? t.tree.opensTomorrow : shareDaysLabel(days, locale) || `${days} days to go`,
       scanLabel: s.qrKicker ?? 'Scan to leave a gift',
       footnote: s.qrFootnote ?? 'Point your camera at the code.',
     };
@@ -237,7 +239,7 @@ export function ShareModal({
         treeName: tree.ownerName,
         link,
         title: SHARE_TITLES[locale] || 'Leave me a gift\non my tree.',
-        subtitle: SHARE_SUBTITLES[locale] || 'It opens on December 25.',
+        subtitle: getShareCopy().subtitle,
         kicker: t.tree.leaveGift(tree.ownerName),
         snapshot: snap,
       });

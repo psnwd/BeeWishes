@@ -37,6 +37,8 @@ export function CreatePanel({
   const [occasion, setOccasion] = useState<Occasion>('navidad');
   const [busy, setBusy] = useState(false);
   const fc = getFeatureCopy(locale);
+  const nextUnlockAt = () => (occasion === 'navidad' ? defaultUnlockAt() : unlockAtForOccasion(occasion));
+  const opensNow = Date.parse(nextUnlockAt()) <= Date.now();
   const comingSoon = (
     {
       en: 'Coming soon',
@@ -133,7 +135,7 @@ export function CreatePanel({
     try {
       const res = await createTree({
         ownerName,
-        unlockAt: occasion === 'navidad' ? defaultUnlockAt() : unlockAtForOccasion(occasion),
+        unlockAt: nextUnlockAt(),
         lang: locale,
         occasion,
         look,
@@ -276,7 +278,9 @@ export function CreatePanel({
                 })}
               </div>
               <p className="hint occasion-hint">
-                {fc.occasions.opensLabel(formatDate(unlockAtForOccasion(occasion), locale))} · {fc.occasions.opts[occasion].blurb}
+                {opensNow
+                  ? fc.occasions.openNow
+                  : fc.occasions.opensLabel(formatDate(nextUnlockAt(), locale))}
               </p>
             </fieldset>
             <div className="music-pick">

@@ -29,6 +29,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `${date}に開きます`,
+      openNow: "今すぐ開けます",
     },
     story: {
       openAll: (n) => `${n}のギフトをすべて開封する`,
@@ -89,6 +90,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `${date} 打开`,
+      openNow: "现在可以打开",
     },
     story: {
       openAll: (n) => `拆开所有${n}礼物`,
@@ -149,6 +151,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `${date}에 열립니다`,
+      openNow: "지금 열 수 있어요",
     },
     story: {
       openAll: (n) => `모든 ${n} 선물을 포장 풀기`,
@@ -209,6 +212,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `${date} को खुलता है`,
+      openNow: "अभी खुला है",
     },
     story: {
       openAll: (n) => `सभी ${n} गिफ़्ट्स खोलें`,
@@ -269,6 +273,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `Откроется ${date}`,
+      openNow: "Уже открыто",
     },
     story: {
       openAll: (n) => `Распакуйте все подарки ${n}`,
@@ -329,6 +334,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `Apre ${date}`,
+      openNow: "Si apre ora",
     },
     story: {
       openAll: (n) => `Apri tutti i regali ${n}`,
@@ -389,6 +395,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `${date} tarihinde açılır`,
+      openNow: "Şimdi açık",
     },
     story: {
       openAll: (n) => `Tüm ${n} hediyelerini aç`,
@@ -449,6 +456,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `Mở ${date}`,
+      openNow: "Đã mở",
     },
     story: {
       openAll: (n) => `Mở tất cả các món quà ${n}`,
@@ -509,6 +517,7 @@ export const FEATURE_LOCALES: Record<string, FeatureDict> = {
         },
       },
       opensLabel: (date) => `Membuka ${date}`,
+      openNow: "Sudah terbuka",
     },
     story: {
       openAll: (n) => `Buka semua hadiah ${n}`,
