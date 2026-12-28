@@ -20,7 +20,7 @@
   "dependencies": {
     "@fontsource-variable/edu-vic-wa-nt-hand": "^5.3.1",
     "@fontsource-variable/red-hat-display": "^5.3.1",
-    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^6.0.0",
     "@lottiefiles/dotlottie-react": "^0.22.4",
     "@react-three/fiber": "9.8.2",
     "@resvg/resvg-js": "^2.6.2",
