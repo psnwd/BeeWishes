@@ -12,8 +12,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/red-hat-display':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/be-vietnam-pro':
         specifier: ^5.3.1
         version: 5.3.1
@@ -572,8 +572,8 @@ packages:
   '@fontsource-variable/edu-vic-wa-nt-hand@5.3.1':
     resolution: {integrity: sha512-e0BuVO7CrbRrV8cpXeVORu+qvp0GjoeHYDgSJ1uPxjSoj39WHNeJLEaNdzprSoZAFRO+ncn5sn7w3D3orzhdbw==}
 
-  '@fontsource-variable/red-hat-display@5.3.1':
-    resolution: {integrity: sha512-2w7CPSrp5i+b2eNIJPuhrcsoIWw9HOF12OXxtPq9vru4HgpvwbVhIhvcUfrPF9BEtFyuxAVFWlQMbRUIF7ubOg==}
+  '@fontsource-variable/red-hat-display@6.0.0':
+    resolution: {integrity: sha512-/pAZgne12UBDPEjBe2A/+/plhspjApwLV++QqpTYuC5Fq05bl0P9UJRU2IQB+s1yG3BtdFylMM5wVvFemxwWTw==}
 
   '@fontsource/be-vietnam-pro@5.3.1':
     resolution: {integrity: sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw==}
@@ -1668,8 +1668,8 @@ packages:
       '@types/node':
         optional: true
 
-  shell-quote@1.12.0:
-    resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
+  shell-quote@1.12.1:
+    resolution: {integrity: sha512-sQ6hnTp4V2/qmAV5HniaAkzIuAO6BmdVkf4V98XJEXNP8PMDf5OLyPBGyia3cXuL24QSD3moZ36UFV3FgUyPZA==}
     engines: {node: '>= 0.4'}
 
   source-map-js@1.3.0:
@@ -2068,7 +2068,7 @@ snapshots:
 
   '@fontsource-variable/edu-vic-wa-nt-hand@5.3.1': {}
 
-  '@fontsource-variable/red-hat-display@5.3.1': {}
+  '@fontsource-variable/red-hat-display@6.0.0': {}
 
   '@fontsource/be-vietnam-pro@5.3.1': {}
 
@@ -2675,7 +2675,7 @@ snapshots:
       debug: 4.4.3
       env-paths: 3.0.0
       semver: 7.8.6
-      shell-quote: 1.12.0
+      shell-quote: 1.12.1
       which: 4.0.0
     transitivePeerDependencies:
       - supports-color
@@ -2918,7 +2918,7 @@ snapshots:
       '@types/node': 26.6.12
     optional: true
 
-  shell-quote@1.12.0:
+  shell-quote@1.12.1:
     optional: true
 
   source-map-js@1.3.0: {}
